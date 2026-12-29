@@ -1,0 +1,243 @@
+{
+  "main": {
+    "id": "e61a1b389dd8804a",
+    "type": "split",
+    "children": [
+      {
+        "id": "dea79476436e45db",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b591207862884d0e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Backlog/Merged - Product Backlog.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Merged - Product Backlog"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "782f94f82158ecb2",
+    "type": "split",
+    "children": [
+      {
+        "id": "2349184c5d340c97",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "75e2a2c8ff7c6f27",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "7171105ebeaeb869",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "112e1e7cc1ccabd4",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "bb4d6ef68e19f042",
+    "type": "split",
+    "children": [
+      {
+        "id": "7f28ae32fb7e864c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3a9ec6d0e60f24df",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "export.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes"
+            }
+          },
+          {
+            "id": "e8a2ecf11653b512",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Introducción.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes"
+            }
+          },
+          {
+            "id": "192811e55f2ca77a",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "5fd54b5a5f69b49f",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "f14e8c4f27888011",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Introducción.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false
+    }
+  },
+  "active": "b591207862884d0e",
+  "lastOpenFiles": [
+    "Backlog/Product Backlog.md",
+    "Backlog/Merged - Product Backlog.md",
+    "Backlog/US-001 Configurar proyecto base.md",
+    "Backlog/Merged - US-001 Configurar proyecto base.md",
+    "Stack tecnológico.md",
+    "Diccionario de datos.md",
+    "Introducción.md",
+    "Diseño de las interfaces de usuario.md",
+    "Modelado del sistema.md",
+    "Mantenimiento y respaldo.md",
+    "Diseño de la DB.md",
+    "Modelado del negocio.md",
+    "_TOC_.md",
+    "Sin título.md",
+    "Backlog/US-042 Seleccionar bloques de trabajo.md",
+    "Backlog/US-041 Consultar bloques de trabajo.md",
+    "Backlog/US-040 Gestionar idiomas de trabajo.md",
+    "Backlog/US-039 Consultar visitas asignadas.md",
+    "Backlog/US-038 Reubicar obras en transito.md",
+    "Backlog/US-037 Eliminar obra.md",
+    "Backlog/US-036 Actualizar obra.md",
+    "Backlog/US-035 Consultar obras.md",
+    "Backlog/US-034 Registrar obra en inventario y obras en transito.md",
+    "Backlog/US-033 Consultar convenios temporales.md",
+    "Backlog/US-032 Cerrar convenio temporal.md",
+    "Backlog/US-031 Registrar devolucion de obras prestadas.md",
+    "Backlog",
+    "assets/system-class-diagram.svg",
+    "assets/system-activity-manage-loan-agreement.svg",
+    "assets/system-sequence-purchase-ticket.svg",
+    "diagramas/system-class-diagram.drawio",
+    "diagramas/system-activity-manage-loan-agreement.drawio",
+    "diagramas/system-sequence-purchase-ticket.drawio",
+    "diagramas",
+    "scrum/backlog",
+    "scrum",
+    "Sin título.base",
+    "templates",
+    "assets/business-object-diagram-3.svg",
+    "assets/business-use-cases.svg",
+    "assets/client-use-cases-diagram.svg",
+    "assets/erd-crows-foot-diagram.svg",
+    "assets/erd-diagram.svg",
+    "assets/guide-use-cases-diagram.svg",
+    "assets/healer-use-cases.svg",
+    "toPdfViaTempFile18094-1.pdf"
+  ]
+}
