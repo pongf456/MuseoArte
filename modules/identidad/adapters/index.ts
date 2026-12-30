@@ -5,6 +5,7 @@ export {
   VARIABLE_ENTORNO_SECRETO_SESION,
   firmarTokenSesion,
   obtenerSecretoSesion,
+  revocarTokenSesion,
   validarSecretoSesion,
   verificarTokenSesion,
 } from "./token-sesion"

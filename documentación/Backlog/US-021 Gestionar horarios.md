@@ -46,11 +46,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un operador autenticado, cuando registra un horario con día válido y `end_time > start_time`, entonces se guarda en `schedules` y aparece en la lista.
-- [ ] Dado un horario con día 0 u 8, cuando se intenta guardar, entonces el sistema lo rechaza.
-- [ ] Dado un horario con hora de fin menor o igual a la de inicio, cuando se intenta guardar, entonces el sistema lo rechaza.
-- [ ] Dado un operador autenticado, cuando consulta `/admin/horarios`, entonces ve todos los horarios ordenados.
-- [ ] Dado un usuario sin rol Operador, cuando intenta gestionar horarios, entonces el sistema lo rechaza.
+- [x] Dado un operador autenticado, cuando registra un horario con día válido y `end_time > start_time`, entonces se guarda en `schedules` y aparece en la lista.
+- [x] Dado un horario con día 0 u 8, cuando se intenta guardar, entonces el sistema lo rechaza.
+- [x] Dado un horario con hora de fin menor o igual a la de inicio, cuando se intenta guardar, entonces el sistema lo rechaza.
+- [x] Dado un operador autenticado, cuando consulta `/admin/horarios`, entonces ve todos los horarios ordenados.
+- [x] Dado un usuario sin rol Operador, cuando intenta gestionar horarios, entonces el sistema lo rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 

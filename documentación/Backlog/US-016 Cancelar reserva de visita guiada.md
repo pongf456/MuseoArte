@@ -46,10 +46,10 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dada una reserva de visita guiada existente, cuando el visitante acredita sus datos y confirma la cancelación, entonces la reserva se cancela y el cupo se libera.
-- [ ] Dado un operador autenticado, cuando cancela una reserva desde el backoffice, entonces el sistema actualiza la reserva y notifica al guía.
-- [ ] Dado un boleto sin `tour_id`, cuando se intenta cancelar con este flujo, entonces el sistema lo rechaza indicando que no es una reserva de visita guiada.
-- [ ] Dada una cancelación exitosa, cuando el guía consulta sus visitas, entonces la reserva aparece cancelada o ya no figura como activa.
+- [x] Dada una reserva de visita guiada existente, cuando el visitante acredita sus datos y confirma la cancelación, entonces la reserva se cancela y el cupo se libera.
+- [x] Dado un operador autenticado, cuando cancela una reserva desde el backoffice, entonces el sistema actualiza la reserva y notifica al guía.
+- [x] Dado un boleto sin `tour_id`, cuando se intenta cancelar con este flujo, entonces el sistema lo rechaza indicando que no es una reserva de visita guiada.
+- [x] Dada una cancelación exitosa, cuando el guía consulta sus visitas, entonces la reserva aparece cancelada o ya no figura como activa.
 
 ## Notas / riesgos / decisiones pendientes
 

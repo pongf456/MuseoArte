@@ -51,12 +51,12 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un tour con cupo disponible y guía con el idioma elegido, cuando el visitante completa la reserva con pago aprobado, entonces se crea el boleto con `tour_id`, `visit_date` y precios correctos.
-- [ ] Dado un tour con cupo lleno, cuando el visitante intenta reservar, entonces el sistema impide la reserva y no lo muestra como disponible.
-- [ ] Dado un tour cuyo horario es de un día distinto a la fecha de visita, cuando se valida la disponibilidad, entonces no se ofrece.
-- [ ] Dado un pago rechazado, cuando finaliza el intento, entonces no se crea boleto ni se incrementa el cupo ocupado.
-- [ ] Dado un boleto de visita guiada emitido, cuando se muestra la confirmación, entonces incluye serial, QR y datos del tour (guía, día y horario).
-- [ ] Dada una reserva confirmada, cuando el guía consulta sus visitas asignadas, entonces la visita aparece notificada/visible.
+- [x] Dado un tour con cupo disponible y guía con el idioma elegido, cuando el visitante completa la reserva con pago aprobado, entonces se crea el boleto con `tour_id`, `visit_date` y precios correctos.
+- [x] Dado un tour con cupo lleno, cuando el visitante intenta reservar, entonces el sistema impide la reserva y no lo muestra como disponible.
+- [x] Dado un tour cuyo horario es de un día distinto a la fecha de visita, cuando se valida la disponibilidad, entonces no se ofrece.
+- [x] Dado un pago rechazado, cuando finaliza el intento, entonces no se crea boleto ni se incrementa el cupo ocupado.
+- [x] Dado un boleto de visita guiada emitido, cuando se muestra la confirmación, entonces incluye serial, QR y datos del tour (guía, día y horario).
+- [x] Dada una reserva confirmada, cuando el guía consulta sus visitas asignadas, entonces la visita aparece notificada/visible.
 
 ## Notas / riesgos / decisiones pendientes
 

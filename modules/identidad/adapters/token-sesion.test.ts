@@ -4,6 +4,7 @@ import type { UsuarioSesion } from "../domain/usuario"
 import {
   DURACION_SESION_SEGUNDOS,
   firmarTokenSesion,
+  revocarTokenSesion,
   validarSecretoSesion,
   verificarTokenSesion,
 } from "./token-sesion"
@@ -19,7 +20,8 @@ const secretoOriginal = process.env.SESSION_SECRET
 
 describe("token de sesión JWT", () => {
   beforeEach(() => {
-    process.env.SESSION_SECRET = "secreto-de-prueba"
+    process.env.SESSION_SECRET =
+      "Xk9vQ2mR7pL4tW8zB3nH6cJ1fD5sA0eG7uY2iO9rM4xP"
   })
 
   afterEach(() => {
@@ -64,5 +66,15 @@ describe("token de sesión JWT", () => {
 
     await expect(firmarTokenSesion(usuario)).rejects.toThrow(/SESSION_SECRET/)
     expect(() => validarSecretoSesion()).toThrow(/SESSION_SECRET/)
+  })
+
+  it("rechaza un token revocado y mantiene válido otro token no revocado", async () => {
+    const revocado = await firmarTokenSesion(usuario)
+    const vigente = await firmarTokenSesion(usuario)
+
+    await revocarTokenSesion(revocado)
+
+    expect(await verificarTokenSesion(revocado)).toBeNull()
+    expect(await verificarTokenSesion(vigente)).toEqual(usuario)
   })
 })

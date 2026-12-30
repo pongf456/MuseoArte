@@ -1,5 +1,5 @@
 import { tickets } from "@/database/schema";
-import { and, count, eq, inArray, sql } from "drizzle-orm";
+import { and, count, eq, gte, inArray, isNotNull, sql } from "drizzle-orm";
 import { esFechaISOValida, esIdPositivo } from "../domain/compra-entrada";
 import { ErrorCupoInsuficiente } from "../domain/reserva-visita-guiada";
 import type { Boleto, NuevoBoleto } from "../domain/compra-entrada";
@@ -49,12 +49,18 @@ function claveFechaParaBloqueo(visitDate: string): number {
 export class RepositorioBoletosDrizzle
   implements Boletos, BoletosVisitaGuiada, BoletosCancelacion
 {
-  async eliminarPorId(id: number): Promise<boolean> {
-    if (!esIdPositivo(id)) return false;
+  async reclamarPorId(id: number, hoy: string): Promise<boolean> {
+    if (!esIdPositivo(id) || !esFechaISOValida(hoy)) return false;
 
     const eliminados = await obtenerDb()
       .delete(tickets)
-      .where(eq(tickets.id, id))
+      .where(
+        and(
+          eq(tickets.id, id),
+          isNotNull(tickets.tourId),
+          gte(tickets.visitDate, hoy),
+        ),
+      )
       .returning({ id: tickets.id });
 
     return eliminados.length > 0;

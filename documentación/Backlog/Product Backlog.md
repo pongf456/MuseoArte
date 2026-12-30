@@ -147,15 +147,17 @@ Cobertura verificada: **55/55 casos de uso** (`U01`–`U55`).
 | U54 | Consultar horarios | Operador | US-021, US-022 |
 | U55 | Asignar idiomas al guía | Operador | US-020 |
 
-## Decisiones y riesgos pendientes
+## Decisiones y riesgos
 
-- **Gestión de usuarios:** no existe caso de uso para crear o administrar `users`; los usuarios internos se provisionan por seed o administración de base de datos.
-- **Cancelación de reservas (U04):** `tickets` no tiene estado/fecha de cancelación; se decidió eliminar la fila del boleto (libera el cupo automáticamente), solicitar reembolso simulado antes de borrar y bloquear la cancelación si la visita ya ocurrió (`visit_date < hoy`). No se conserva historial de la reserva cancelada.
-- **Cancelación de exposiciones (U25):** `exhibitions` no tiene estado «cancelada»; se modela como eliminación bloqueada por FK `RESTRICT` de `tickets` y `loan_agreements`.
-- **Notificación al guía (U51):** no existe tabla de notificaciones ni servicio de correo en el stack; se asume visibilidad en «Mis visitas». Definir si se requiere correo externo.
-- **Validación de ticket (U49):** `tickets` no tiene campo de estado de validación; la validación verifica autenticidad y coincidencia. Si se requiere marcar como usado, ampliar esquema.
-- **Serial firmado y QR:** secreto `TICKET_SIGNING_SECRET`; su rotación invalida QR previos. Los boletos no deben editarse tras emitirse.
-- **Verificación de obras prestadas:** el estado `verified` de `loan_items` no tiene caso de uso propio; se incluye en la recepción (US-030).
-- **Historial de ubicaciones:** solo se guarda la ubicación actual de la obra; no hay trazabilidad de movimientos.
-- **Horarios duplicados:** `schedules` no tiene restricción única de día/hora; decidir si se valida en aplicación.
-- **Eliminación de idioma del guía:** no se valida impacto en tours/reservas existentes.
+- **Gestión de usuarios (limitación vigente):** no existe caso de uso para crear o administrar `users`; los usuarios internos se provisionan por seed o administración de base de datos.
+- **Cancelación de reservas (U04, implementada en US-016):** `tickets` no tiene estado/fecha de cancelación; se elimina la fila del boleto (libera el cupo automáticamente), bloqueando la cancelación si la visita ya ocurrió (`visit_date < hoy`). El borrado se reclama de forma atómica (condicional `DELETE ... RETURNING`) y el reembolso simulado se realiza solo tras una reclamación exitosa para evitar dobles reembolsos concurrentes; si el reembolso fallara tras el borrado, la reserva queda cancelada y se informa al visitante. No se conserva historial de la reserva cancelada.
+- **Cancelación de exposiciones (U25, implementada en US-025):** `exhibitions` no tiene estado «cancelada»; se modela como eliminación bloqueada por FK `RESTRICT` de `tickets` y `loan_agreements`.
+- **Notificación al guía (U51, implementada como visibilidad en US-039):** no existe tabla de notificaciones ni servicio de correo en el stack; se resuelve con la visibilidad de las reservas en «Mis visitas». No hay correo externo.
+- **Validación de ticket (U49, decisión vigente):** `tickets` no tiene campo de estado de validación; la validación verifica autenticidad y coincidencia. Si se requiere marcar como usado, ampliar esquema.
+- **Serial firmado y QR (decisión vigente):** secreto `TICKET_SIGNING_SECRET`; su rotación invalida QR previos. Los boletos no deben editarse tras emitirse.
+- **Verificación de obras prestadas (implementada en US-030):** el estado `verified` de `loan_items` no tiene caso de uso propio; se incluye en la recepción (US-030).
+- **Historial de ubicaciones (limitación vigente):** solo se guarda la ubicación actual de la obra; no hay trazabilidad de movimientos.
+- **Horarios duplicados (decisión vigente):** `schedules` no tiene restricción única de día/hora; la aplicación valida las reglas de dominio al crear cada horario.
+- **Eliminación de idioma del guía (decisión vigente, US-040):** no se valida impacto en tours/reservas existentes.
+- **Obra en tránsito (resuelto en US-038):** se considera en tránsito toda obra con al menos un ítem de préstamo activo (`requested`, `in_transit`, `received`, `verified`); una obra con varios ítems activos aparece una sola vez y la reubicación no cambia el estado del ítem.
+- **Filtros de bloques del guía (decisión vigente, US-041):** los filtros por día y solo seleccionados son de cliente y no persisten en la URL; el listado de `schedules` se carga completo para el guía.

@@ -2,12 +2,17 @@ import "dotenv/config";
 import path from "node:path";
 import { drizzle } from "drizzle-orm/postgres";
 import { migrate } from "drizzle-orm/postgres/migrator";
+import {
+  validarSecreto,
+  validarVariableRequerida,
+} from "../lib/seguridad/secretos";
 
 async function runMigrations() {
-  const databaseUrl = process.env.DATABASE_URL?.trim();
-  if (!databaseUrl) {
-    throw new Error("Falta variable de entorno obligatoria: DATABASE_URL");
-  }
+  const databaseUrl = validarVariableRequerida(
+    process.env.DATABASE_URL,
+    "DATABASE_URL",
+  ).trim();
+  validarSecreto(process.env.POSTGRES_PASSWORD, "POSTGRES_PASSWORD", 12);
 
   const db = drizzle(databaseUrl);
   try {

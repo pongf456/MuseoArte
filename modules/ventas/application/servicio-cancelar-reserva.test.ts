@@ -5,7 +5,7 @@ import {
   aMetadatosBoleto,
 } from "../domain/consulta-boleto";
 import {
-  MENSAJE_ERROR_ELIMINACION_TRAS_REEMBOLSO,
+  MENSAJE_ERROR_CANCELACION,
   MENSAJE_NO_ES_VISITA_GUIADA,
   MENSAJE_REEMBOLSO_RECHAZADO,
   MENSAJE_RESERVA_NO_ENCONTRADA_OPERADOR,
@@ -74,7 +74,7 @@ function crearEntorno(
     reembolso?: (
       solicitud: { idTransaccion: string; monto: number },
     ) => Promise<ResultadoReembolso>;
-    eliminar?: (id: number) => Promise<boolean>;
+    reclamar?: (id: number, hoy: string) => Promise<boolean>;
   } = {},
 ) {
   let boletos = [
@@ -93,17 +93,24 @@ function crearEntorno(
     ),
     buscar: vi.fn(async () => [...boletos]),
   };
-  const eliminarPorId = vi.fn(
-    async (id: number) =>
-      opciones.eliminar
-        ? opciones.eliminar(id)
+  const reclamarPorId = vi.fn(
+    async (id: number, hoy: string) =>
+      opciones.reclamar
+        ? opciones.reclamar(id, hoy)
         : (() => {
-            const antes = boletos.length;
-            boletos = boletos.filter((boleto) => boleto.id !== id);
-            return boletos.length < antes;
+            const boleto = boletos.find((candidato) => candidato.id === id);
+            if (
+              !boleto ||
+              boleto.tourId === null ||
+              boleto.visitDate < hoy
+            ) {
+              return false;
+            }
+            boletos = boletos.filter((candidato) => candidato.id !== id);
+            return true;
           })(),
   );
-  const boletosCancelacion: BoletosCancelacion = { eliminarPorId };
+  const boletosCancelacion: BoletosCancelacion = { reclamarPorId };
   const reembolsar = vi.fn(
     async (solicitud: { idTransaccion: string; monto: number }) => {
       if (opciones.reembolso) return opciones.reembolso(solicitud);
@@ -133,7 +140,7 @@ function crearEntorno(
 
   return {
     consultaBoletos,
-    eliminarPorId,
+    reclamarPorId,
     reembolsar,
     visitante: new ServicioCancelarReservaVisitante(dependencias),
     operador: new ServicioCancelarReservaOperador(dependencias),
@@ -165,7 +172,7 @@ describe("cancelación de reserva por el visitante", () => {
       idTransaccion: idTransaccionReembolsoBoleto(boletoTour),
       monto: 20000,
     });
-    expect(entorno.eliminarPorId).toHaveBeenCalledWith(4);
+    expect(entorno.reclamarPorId).toHaveBeenCalledWith(4, HOY);
     expect(resultado).toEqual({
       estado: "cancelada",
       boletoId: 4,
@@ -196,7 +203,7 @@ describe("cancelación de reserva por el visitante", () => {
     });
 
     expect(resultado.estado).toBe("cancelada");
-    expect(entorno.eliminarPorId).toHaveBeenCalledWith(4);
+    expect(entorno.reclamarPorId).toHaveBeenCalledWith(4, HOY);
   });
 
   it("devuelve mensaje genérico con datos incorrectos sin reembolsar ni eliminar", async () => {
@@ -214,7 +221,7 @@ describe("cancelación de reserva por el visitante", () => {
       motivo: MENSAJE_BOLETO_NO_ENCONTRADO,
     });
     expect(entorno.reembolsar).not.toHaveBeenCalled();
-    expect(entorno.eliminarPorId).not.toHaveBeenCalled();
+    expect(entorno.reclamarPorId).not.toHaveBeenCalled();
     expect(entorno.existe(4)).toBe(true);
   });
 
@@ -242,7 +249,7 @@ describe("cancelación de reserva por el visitante", () => {
       });
     }
     expect(entorno.reembolsar).not.toHaveBeenCalled();
-    expect(entorno.eliminarPorId).not.toHaveBeenCalled();
+    expect(entorno.reclamarPorId).not.toHaveBeenCalled();
   });
 
   it("devuelve mensaje genérico si el boleto no existe o el comando es inválido", async () => {
@@ -292,7 +299,7 @@ describe("cancelación de reserva por el visitante", () => {
       mensaje: MENSAJE_NO_ES_VISITA_GUIADA,
     });
     expect(entorno.reembolsar).not.toHaveBeenCalled();
-    expect(entorno.eliminarPorId).not.toHaveBeenCalled();
+    expect(entorno.reclamarPorId).not.toHaveBeenCalled();
     expect(entorno.existe(2)).toBe(true);
   });
 
@@ -312,7 +319,7 @@ describe("cancelación de reserva por el visitante", () => {
       mensaje: MENSAJE_VISITA_YA_OCURRIO,
     });
     expect(entorno.reembolsar).not.toHaveBeenCalled();
-    expect(entorno.eliminarPorId).not.toHaveBeenCalled();
+    expect(entorno.reclamarPorId).not.toHaveBeenCalled();
   });
 
   it("una segunda cancelación devuelve error controlado sin segundo reembolso", async () => {
@@ -327,10 +334,38 @@ describe("cancelación de reserva por el visitante", () => {
       motivo: MENSAJE_BOLETO_NO_ENCONTRADO,
     });
     expect(entorno.reembolsar).toHaveBeenCalledTimes(1);
-    expect(entorno.eliminarPorId).toHaveBeenCalledTimes(1);
+    expect(entorno.reclamarPorId).toHaveBeenCalledTimes(1);
   });
 
-  it("si el reembolso es rechazado conserva la reserva intacta", async () => {
+  it("una cancelación concurrente que pierde el borrado atómico no reembolsa dos veces", async () => {
+    let primeraReclamacion = true;
+    const entorno = crearEntorno({
+      reclamar: async () => {
+        if (primeraReclamacion) {
+          primeraReclamacion = false;
+          return true;
+        }
+        return false;
+      },
+    });
+    // Simula que ambas solicitudes leyeron el boleto antes de reclamarlo.
+    entorno.consultaBoletos.obtenerPorId = vi.fn(async () => ({
+      ...boletoTour,
+    }));
+
+    const primera = await entorno.visitante.ejecutar(credencialesValidas);
+    const segunda = await entorno.visitante.ejecutar(credencialesValidas);
+
+    expect(primera.estado).toBe("cancelada");
+    expect(segunda).toEqual({
+      estado: "no_encontrada",
+      motivo: MENSAJE_BOLETO_NO_ENCONTRADO,
+    });
+    expect(entorno.reclamarPorId).toHaveBeenCalledTimes(2);
+    expect(entorno.reembolsar).toHaveBeenCalledTimes(1);
+  });
+
+  it("si el reembolso es rechazado informa sin ocultar que la reserva ya se canceló", async () => {
     const entorno = crearEntorno({
       reembolso: async () => ({
         estado: "rejected",
@@ -344,12 +379,12 @@ describe("cancelación de reserva por el visitante", () => {
       estado: "reembolso_rechazado",
       motivo: MENSAJE_REEMBOLSO_RECHAZADO,
     });
-    expect(entorno.eliminarPorId).not.toHaveBeenCalled();
-    expect(entorno.existe(4)).toBe(true);
-    expect(entorno.contarRestantes(2, HOY)).toBe(2);
+    expect(entorno.reclamarPorId).toHaveBeenCalledTimes(1);
+    expect(entorno.existe(4)).toBe(false);
+    expect(entorno.contarRestantes(2, HOY)).toBe(1);
   });
 
-  it("si la pasarela lanza al reembolsar conserva la reserva intacta", async () => {
+  it("si la pasarela lanza al reembolsar informa sin ocultar que la reserva ya se canceló", async () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const entorno = crearEntorno({
       reembolso: async () => {
@@ -363,15 +398,15 @@ describe("cancelación de reserva por el visitante", () => {
       estado: "reembolso_rechazado",
       motivo: MENSAJE_REEMBOLSO_RECHAZADO,
     });
-    expect(entorno.eliminarPorId).not.toHaveBeenCalled();
-    expect(entorno.existe(4)).toBe(true);
+    expect(entorno.reclamarPorId).toHaveBeenCalledTimes(1);
+    expect(entorno.existe(4)).toBe(false);
     errorSpy.mockRestore();
   });
 
-  it("si falla la eliminación tras el reembolso informa sin ocultar el hecho", async () => {
+  it("si falla el borrado atómico informa error y no reembolsa", async () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const entorno = crearEntorno({
-      eliminar: async () => {
+      reclamar: async () => {
         throw new Error("conexión perdida");
       },
     });
@@ -380,22 +415,23 @@ describe("cancelación de reserva por el visitante", () => {
 
     expect(resultado).toEqual({
       estado: "error_persistencia",
-      motivo: MENSAJE_ERROR_ELIMINACION_TRAS_REEMBOLSO,
+      motivo: MENSAJE_ERROR_CANCELACION,
     });
-    expect(entorno.reembolsar).toHaveBeenCalledTimes(1);
+    expect(entorno.reembolsar).not.toHaveBeenCalled();
+    expect(entorno.existe(4)).toBe(true);
     errorSpy.mockRestore();
   });
 
-  it("si la eliminación devuelve false tras el reembolso informa error controlado", async () => {
-    const entorno = crearEntorno({ eliminar: async () => false });
+  it("si el borrado atómico no elimina la fila devuelve no encontrada sin reembolsar", async () => {
+    const entorno = crearEntorno({ reclamar: async () => false });
 
     const resultado = await entorno.visitante.ejecutar(credencialesValidas);
 
     expect(resultado).toEqual({
-      estado: "error_persistencia",
-      motivo: MENSAJE_ERROR_ELIMINACION_TRAS_REEMBOLSO,
+      estado: "no_encontrada",
+      motivo: MENSAJE_BOLETO_NO_ENCONTRADO,
     });
-    expect(entorno.reembolsar).toHaveBeenCalledTimes(1);
+    expect(entorno.reembolsar).not.toHaveBeenCalled();
   });
 });
 
@@ -414,7 +450,7 @@ describe("cancelación de reserva por el operador", () => {
         simulado: true,
       },
     });
-    expect(entorno.eliminarPorId).toHaveBeenCalledWith(4);
+    expect(entorno.reclamarPorId).toHaveBeenCalledWith(4, HOY);
     expect(entorno.contarRestantes(2, HOY)).toBe(1);
   });
 
@@ -437,7 +473,7 @@ describe("cancelación de reserva por el operador", () => {
       });
     }
     expect(entorno.reembolsar).not.toHaveBeenCalled();
-    expect(entorno.eliminarPorId).not.toHaveBeenCalled();
+    expect(entorno.reclamarPorId).not.toHaveBeenCalled();
   });
 
   it("rechaza boletos sin visita guiada y visitas pasadas", async () => {
@@ -453,7 +489,7 @@ describe("cancelación de reserva por el operador", () => {
       motivo: "visita_pasada",
       mensaje: MENSAJE_VISITA_YA_OCURRIO,
     });
-    expect(entorno.eliminarPorId).not.toHaveBeenCalled();
+    expect(entorno.reclamarPorId).not.toHaveBeenCalled();
   });
 
   it("una segunda cancelación del operador es controlada", async () => {

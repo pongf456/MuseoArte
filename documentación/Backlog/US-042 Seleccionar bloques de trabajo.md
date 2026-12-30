@@ -50,13 +50,13 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un guía autenticado y un bloque de `schedules` no seleccionado, cuando elige el bloque e ingresa un cupo > 0, entonces se crea un `tour` con su `guide_id`, `schedule_id` y `max_capacity`.
-- [ ] Dado un guía que ya tiene un tour para un bloque, cuando intenta seleccionarlo de nuevo, entonces el sistema lo rechaza sin duplicar `(guide_id, schedule_id)`.
-- [ ] Dado un cupo menor o igual a cero, cuando intenta guardar la selección, entonces se rechaza con validación.
-- [ ] Dado un bloque seleccionado por el guía, cuando consulta «Mis bloques de trabajo», entonces aparece marcado con su cupo.
-- [ ] Dado un tour creado por el guía, cuando el operador o el visitante consultan tours, entonces está disponible para programación/reserva.
-- [ ] Dado un usuario con rol distinto de Guía, cuando intenta seleccionar bloques, entonces se rechaza.
-- [ ] Dado el proceso de selección, cuando se verifica la tabla `schedules`, entonces ningún horario fue modificado.
+- [x] Dado un guía autenticado y un bloque de `schedules` no seleccionado, cuando elige el bloque e ingresa un cupo > 0, entonces se crea un `tour` con su `guide_id`, `schedule_id` y `max_capacity`.
+- [x] Dado un guía que ya tiene un tour para un bloque, cuando intenta seleccionarlo de nuevo, entonces el sistema lo rechaza sin duplicar `(guide_id, schedule_id)`.
+- [x] Dado un cupo menor o igual a cero, cuando intenta guardar la selección, entonces se rechaza con validación.
+- [x] Dado un bloque seleccionado por el guía, cuando consulta «Mis bloques de trabajo», entonces aparece marcado con su cupo.
+- [x] Dado un tour creado por el guía, cuando el operador o el visitante consultan tours, entonces está disponible para programación/reserva.
+- [x] Dado un usuario con rol distinto de Guía, cuando intenta seleccionar bloques, entonces se rechaza.
+- [x] Dado el proceso de selección, cuando se verifica la tabla `schedules`, entonces ningún horario fue modificado.
 
 ## Notas / riesgos / decisiones pendientes
 

@@ -20,19 +20,26 @@ cp .env.example .env
 | Variable | Descripción |
 | --- | --- |
 | `POSTGRES_USER` | Usuario de PostgreSQL. |
-| `POSTGRES_PASSWORD` | Contraseña de PostgreSQL y del usuario de la app. |
+| `POSTGRES_PASSWORD` | Contraseña de PostgreSQL y del usuario de la app (obligatoria, ≥ 12 caracteres, sin placeholders). |
 | `POSTGRES_DB` | Nombre de la base de datos. |
-| `APP_PORT` | Puerto local publicado por la app (por defecto `3000`). |
-| `SEED_ADMIN_PASSWORD` | Contraseña del administrador inicial (se hashea con argon2). |
+| `APP_PORT` | Puerto local publicado por la app en `127.0.0.1` (por defecto `3000`). |
+| `SEED_ADMIN_PASSWORD` | Contraseña del administrador inicial (obligatoria, ≥ 12 caracteres, se hashea con argon2). |
 | `SEED_ADMIN_EMAIL` | Correo del administrador inicial (opcional). |
 | `SEED_ADMIN_FULL_NAME` | Nombre del administrador inicial (opcional). |
-| `SEED_DEMO_PASSWORD` | Contraseña de los usuarios demo por rol (`operador@`, `curador@`, `inventario@`, `guia@museoarte.local`); si se omite usa `SEED_ADMIN_PASSWORD`. |
+| `SEED_DEMO_PASSWORD` | Contraseña de los usuarios demo por rol (`operador@`, `curador@`, `inventario@`, `guia@museoarte.local`); obligatoria, ≥ 12 caracteres, sin placeholders y distinta de la de admin (no hay fallback). |
 | `SEED_TICKET_*_DISCOUNT` | Descuentos de los tipos de entrada (opcional). |
 | `CLOUDFLARE_TUNNEL_TOKEN` | Token del túnel de Cloudflare (opcional; vacío = solo local). |
 
 > **Seguridad:** nunca versiones `.env` ni compartas sus secretos. `.gitignore`
 > ignora `.env*` salvo `.env.example`. Rota cualquier contraseña o token que se
 > haya expuesto.
+>
+> **Secretos obligatorios:** `SESSION_SECRET` y `TICKET_SIGNING_SECRET` se validan
+> al arranque (mínimo 32 caracteres, sin placeholders ni valores repetitivos);
+> genera cada uno con `openssl rand -base64 48` y las contraseñas de seed con
+> `openssl rand -base64 24`. La app falla al iniciar si detecta valores vacíos,
+> cortos o de ejemplo. Los usuarios demo siguen activos también en producción
+> (despliegue académico), siempre con `SEED_DEMO_PASSWORD` propia y fuerte.
 
 ## Puesta en marcha con Docker Compose
 
@@ -47,7 +54,7 @@ docker compose ps
 docker compose logs -f app
 ```
 
-La app queda disponible en `http://localhost:${APP_PORT}` (por defecto `http://localhost:3000`).
+La app queda disponible en `http://127.0.0.1:${APP_PORT}` (por defecto `http://127.0.0.1:3000`; el puerto se publica solo en loopback). El acceso externo se realiza exclusivamente a través del túnel de Cloudflare, que apunta a `http://app:3000` por la red interna de Compose.
 
 Servicios:
 

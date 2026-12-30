@@ -21,7 +21,7 @@ import {
   type Boleto,
 } from "../domain";
 
-const SECRETO = "secreto-integracion-adaptadores";
+const SECRETO = "Hm4cW9pZ2xN7qR5vB1kJ8sT3yL6dF0gA2eU9iO4rM7tX";
 
 const exposicionCatalogo: ExposicionDetalle = {
   id: 3,

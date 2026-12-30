@@ -24,7 +24,8 @@ async function tokenDe(roles: UsuarioSesion["roles"]) {
 
 describe("proxy de sesión y roles", () => {
   beforeEach(() => {
-    process.env.SESSION_SECRET = "secreto-de-prueba"
+    process.env.SESSION_SECRET =
+      "Xk9vQ2mR7pL4tW8zB3nH6cJ1fD5sA0eG7uY2iO9rM4xP"
   })
 
   afterEach(() => {

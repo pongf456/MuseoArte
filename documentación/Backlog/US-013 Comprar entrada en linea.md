@@ -49,13 +49,13 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dada una exposición vendible y una fecha válida, cuando el visitante completa el asistente con pago aprobado, entonces se crean los boletos con `unit_price`, `final_price`, `tour_id` nulo y `visit_date` correctos.
-- [ ] Dado un tipo de entrada con descuento, cuando se calcula el precio final, entonces se aplica el porcentaje y se cumple `0 <= final_price <= unit_price`.
-- [ ] Dado un pago rechazado, cuando finaliza el intento, entonces no existe registro en `tickets` y se informa el rechazo.
-- [ ] Dado un cobro aprobado con fallo posterior de persistencia, cuando ocurre el error, entonces se solicita reembolso simulado y no se emite boleto.
-- [ ] Dada una exposición temporal fuera de su rango de fechas, cuando se intenta comprar para esa fecha, entonces la operación se rechaza.
-- [ ] Dado un boleto emitido, cuando se muestra la confirmación, entonces aparecen su serial y su código QR descargable/imprimible.
-- [ ] Dada una compra de N entradas, cuando se completa, entonces se emite un boleto con QR y serial por cada visitante.
+- [x] Dada una exposición vendible y una fecha válida, cuando el visitante completa el asistente con pago aprobado, entonces se crean los boletos con `unit_price`, `final_price`, `tour_id` nulo y `visit_date` correctos.
+- [x] Dado un tipo de entrada con descuento, cuando se calcula el precio final, entonces se aplica el porcentaje y se cumple `0 <= final_price <= unit_price`.
+- [x] Dado un pago rechazado, cuando finaliza el intento, entonces no existe registro en `tickets` y se informa el rechazo.
+- [x] Dado un cobro aprobado con fallo posterior de persistencia, cuando ocurre el error, entonces se solicita reembolso simulado y no se emite boleto.
+- [x] Dada una exposición temporal fuera de su rango de fechas, cuando se intenta comprar para esa fecha, entonces la operación se rechaza.
+- [x] Dado un boleto emitido, cuando se muestra la confirmación, entonces aparecen su serial y su código QR descargable/imprimible.
+- [x] Dada una compra de N entradas, cuando se completa, entonces se emite un boleto con QR y serial por cada visitante.
 
 ## Notas / riesgos / decisiones pendientes
 

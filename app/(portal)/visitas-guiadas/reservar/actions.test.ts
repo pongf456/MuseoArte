@@ -1,9 +1,18 @@
 // @vitest-environment node
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  MENSAJE_LIMITE_INTENTOS,
+  REGLA_PUBLICA_CONSULTA_TOURS_POR_IP,
+  REGLA_PUBLICA_RESERVA_POR_IP,
+  reiniciarLimitadorPublico,
+} from "@/lib/seguridad/limitador-publico";
 
+const headersMock = vi.hoisted(() => vi.fn<() => Promise<Headers>>());
 const consultarToursMock = vi.fn();
 const reservarVisitaMock = vi.fn();
 const generarQrMock = vi.fn();
+
+vi.mock("next/headers", () => ({ headers: () => headersMock() }));
 
 vi.mock("@/modules/ventas", () => ({
   consultarToursVisitaGuiada: (...args: unknown[]) =>
@@ -60,11 +69,30 @@ const tourConfirmado = {
   idioma: { id: 1, tag: "es" },
 };
 
+let secuenciaIp = 0;
+
+function ipNueva(): string {
+  secuenciaIp += 1;
+  return `198.51.100.${secuenciaIp}`;
+}
+
+function usarIp(ip: string): void {
+  headersMock.mockResolvedValue(new Headers({ "cf-connecting-ip": ip }));
+}
+
 describe("acciones de reserva de visita guiada", () => {
   beforeEach(() => {
     consultarToursMock.mockReset();
     reservarVisitaMock.mockReset();
     generarQrMock.mockReset();
+    headersMock.mockReset();
+    usarIp(ipNueva());
+    reiniciarLimitadorPublico();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it("consulta tours disponibles y valida la entrada", async () => {
@@ -230,5 +258,48 @@ describe("acciones de reserva de visita guiada", () => {
       expect(respuesta.motivo).not.toContain("TICKET_SIGNING_SECRET");
     }
     consoleSpy.mockRestore();
+  });
+
+  it("bloquea la reserva tras agotar el límite por IP sin invocar el caso de uso", async () => {
+    usarIp("203.0.113.20");
+    reservarVisitaMock.mockResolvedValue({
+      estado: "rechazada",
+      codigo: "pago_rechazado",
+      motivo: "El pago fue rechazado.",
+    });
+
+    for (let i = 0; i < REGLA_PUBLICA_RESERVA_POR_IP.limite; i++) {
+      await reservarVisitaGuiadaAction(comando);
+    }
+    reservarVisitaMock.mockClear();
+
+    const bloqueada = await reservarVisitaGuiadaAction(comando);
+    expect(bloqueada).toEqual({
+      estado: "error",
+      motivo: MENSAJE_LIMITE_INTENTOS,
+    });
+    expect(reservarVisitaMock).not.toHaveBeenCalled();
+
+    usarIp(ipNueva());
+    await reservarVisitaGuiadaAction(comando);
+    expect(reservarVisitaMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("bloquea la consulta de tours tras agotar el límite por IP", async () => {
+    usarIp("203.0.113.21");
+    consultarToursMock.mockResolvedValue([]);
+    const consulta = { visitDate: "2026-04-14", languageId: 1 };
+
+    for (let i = 0; i < REGLA_PUBLICA_CONSULTA_TOURS_POR_IP.limite; i++) {
+      await consultarToursReservaAction(consulta);
+    }
+    consultarToursMock.mockClear();
+
+    const bloqueada = await consultarToursReservaAction(consulta);
+    expect(bloqueada).toEqual({
+      estado: "error",
+      motivo: MENSAJE_LIMITE_INTENTOS,
+    });
+    expect(consultarToursMock).not.toHaveBeenCalled();
   });
 });

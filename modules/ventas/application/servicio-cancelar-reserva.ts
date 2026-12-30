@@ -1,7 +1,7 @@
 import { esIdPositivo } from "../domain/compra-entrada";
 import type { Boleto } from "../domain/compra-entrada";
 import {
-  MENSAJE_ERROR_ELIMINACION_TRAS_REEMBOLSO,
+  MENSAJE_ERROR_CANCELACION,
   MENSAJE_REEMBOLSO_RECHAZADO,
   MENSAJE_RESERVA_NO_ENCONTRADA_OPERADOR,
   evaluarCancelacionVisitaGuiada,
@@ -31,25 +31,39 @@ export interface DependenciasServicioCancelarReserva {
 }
 
 /**
- * Orden coherente de la cancelación: primero se solicita el reembolso simulado
- * (si falla, la reserva queda intacta) y luego se elimina el boleto (liberando
- * cupo). Si la eliminación falla tras el reembolso, se informa sin ocultar el hecho.
+ * Orden seguro de la cancelación: primero se reclama el boleto con un borrado
+ * atómico condicional (solo el llamador que lo elimina continúa) y luego se
+ * solicita el reembolso simulado. Así dos cancelaciones concurrentes no pueden
+ * reembolsar dos veces; la perdedora recibe "no encontrada".
  */
 async function cancelarBoleto(
   boleto: Boleto,
   dependencias: DependenciasServicioCancelarReserva,
+  mensajeNoEncontrada: string,
 ): Promise<ResultadoCancelacionReserva> {
   const ahora = dependencias.ahora ?? (() => new Date());
-  const evaluacion = evaluarCancelacionVisitaGuiada(
-    boleto,
-    fechaHoyMuseo(ahora()),
-  );
+  const hoy = fechaHoyMuseo(ahora());
+  const evaluacion = evaluarCancelacionVisitaGuiada(boleto, hoy);
   if (!evaluacion.cancelable) {
     return {
       estado: "no_cancelable",
       motivo: evaluacion.motivo,
       mensaje: evaluacion.mensaje,
     };
+  }
+
+  let reclamado: boolean;
+  try {
+    reclamado = await dependencias.boletosCancelacion.reclamarPorId(
+      boleto.id,
+      hoy,
+    );
+  } catch (error) {
+    console.error("No se pudo reclamar el boleto para cancelar la reserva", error);
+    return { estado: "error_persistencia", motivo: MENSAJE_ERROR_CANCELACION };
+  }
+  if (!reclamado) {
+    return { estado: "no_encontrada", motivo: mensajeNoEncontrada };
   }
 
   let reembolsoPasarela;
@@ -64,23 +78,6 @@ async function cancelarBoleto(
   }
   if (reembolsoPasarela.estado !== "refunded") {
     return { estado: "reembolso_rechazado", motivo: MENSAJE_REEMBOLSO_RECHAZADO };
-  }
-
-  let eliminado: boolean;
-  try {
-    eliminado = await dependencias.boletosCancelacion.eliminarPorId(boleto.id);
-  } catch (error) {
-    console.error(
-      "No se pudo eliminar el boleto tras el reembolso simulado",
-      error,
-    );
-    eliminado = false;
-  }
-  if (!eliminado) {
-    return {
-      estado: "error_persistencia",
-      motivo: MENSAJE_ERROR_ELIMINACION_TRAS_REEMBOLSO,
-    };
   }
 
   return {
@@ -111,7 +108,11 @@ export class ServicioCancelarReservaVisitante
     if (!boleto) {
       return { estado: "no_encontrada", motivo: MENSAJE_BOLETO_NO_ENCONTRADO };
     }
-    return cancelarBoleto(boleto, this.dependencias);
+    return cancelarBoleto(
+      boleto,
+      this.dependencias,
+      MENSAJE_BOLETO_NO_ENCONTRADO,
+    );
   }
 }
 
@@ -145,6 +146,10 @@ export class ServicioCancelarReservaOperador
         motivo: MENSAJE_RESERVA_NO_ENCONTRADA_OPERADOR,
       };
     }
-    return cancelarBoleto(boleto, this.dependencias);
+    return cancelarBoleto(
+      boleto,
+      this.dependencias,
+      MENSAJE_RESERVA_NO_ENCONTRADA_OPERADOR,
+    );
   }
 }

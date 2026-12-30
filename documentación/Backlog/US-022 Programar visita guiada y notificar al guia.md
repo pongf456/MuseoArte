@@ -47,11 +47,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un guía y un horario existentes, cuando el operador programa un tour con cupo > 0, entonces se crea el registro en `tours`.
-- [ ] Dado un guía que ya tiene ese horario asignado, cuando se intenta programar otro tour, entonces el sistema lo rechaza.
-- [ ] Dado un cupo menor o igual a cero, cuando se intenta guardar, entonces el sistema lo rechaza.
-- [ ] Dado un tour programado, cuando el guía consulta sus visitas asignadas, entonces el tour aparece visible como notificado.
-- [ ] Dado un usuario sin rol Operador, cuando intenta programar visitas, entonces el sistema lo rechaza.
+- [x] Dado un guía y un horario existentes, cuando el operador programa un tour con cupo > 0, entonces se crea el registro en `tours`.
+- [x] Dado un guía que ya tiene ese horario asignado, cuando se intenta programar otro tour, entonces el sistema lo rechaza.
+- [x] Dado un cupo menor o igual a cero, cuando se intenta guardar, entonces el sistema lo rechaza.
+- [x] Dado un tour programado, cuando el guía consulta sus visitas asignadas, entonces el tour aparece visible como notificado.
+- [x] Dado un usuario sin rol Operador, cuando intenta programar visitas, entonces el sistema lo rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 

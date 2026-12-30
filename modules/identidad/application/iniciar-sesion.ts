@@ -6,7 +6,10 @@ import {
 import type { FirmadorJwt } from "../ports/out/firmador-jwt"
 import type { RepositorioUsuarios } from "../ports/out/repositorio-usuarios"
 import type { VerificadorPassword } from "../ports/out/verificador-password"
-import type { CredencialesInicioSesion } from "./esquema-credenciales"
+import {
+  MAX_LONGITUD_PASSWORD,
+  type CredencialesInicioSesion,
+} from "./esquema-credenciales"
 
 export type { CredencialesInicioSesion } from "./esquema-credenciales"
 
@@ -14,6 +17,7 @@ export type MotivoFalloInicioSesion =
   | "credenciales_invalidas"
   | "usuario_inactivo"
   | "sin_roles"
+  | "demasiados_intentos"
 
 export type ResultadoInicioSesion =
   | { ok: true; token: string; usuario: UsuarioSesion }
@@ -36,6 +40,8 @@ export function mensajeErrorInicioSesion(
       return "Tu cuenta está inactiva. Contacta al administrador."
     case "sin_roles":
       return "Tu cuenta no tiene roles asignados para acceder al backoffice."
+    case "demasiados_intentos":
+      return "Demasiados intentos de inicio de sesión. Inténtalo de nuevo más tarde."
   }
 }
 
@@ -51,9 +57,14 @@ export async function iniciarSesion(
   const { repositorioUsuarios, verificadorPassword, firmadorJwt } = dependencias
   const ahora = dependencias.ahora ?? (() => new Date())
 
+  if (credenciales.password.length > MAX_LONGITUD_PASSWORD) {
+    return { ok: false, motivo: "credenciales_invalidas" }
+  }
+
   const email = normalizarEmail(credenciales.email)
   const usuario = await repositorioUsuarios.buscarPorEmail(email)
   if (!usuario) {
+    await verificadorPassword.verificarSenuelo(credenciales.password)
     return { ok: false, motivo: "credenciales_invalidas" }
   }
 

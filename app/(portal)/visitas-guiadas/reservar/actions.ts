@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import {
   consultarToursVisitaGuiada,
   esquemaComandoReservaVisitaGuiada,
@@ -7,6 +8,11 @@ import {
   generarQrDataUrlSerial,
   reservarVisitaGuiada,
 } from "@/modules/ventas";
+import { obtenerIpCliente } from "@/lib/seguridad/ip-cliente";
+import {
+  consumirIntentoPublico,
+  MENSAJE_LIMITE_INTENTOS,
+} from "@/lib/seguridad/limitador-publico";
 import type {
   RespuestaReservaUI,
   RespuestaToursUI,
@@ -15,6 +21,15 @@ import type {
 export async function consultarToursReservaAction(
   datos: unknown,
 ): Promise<RespuestaToursUI> {
+  const ip = obtenerIpCliente(await headers());
+  const limite = consumirIntentoPublico("consulta-tours", ip);
+  if (!limite.permitido) {
+    console.warn(
+      "[seguridad] Consulta pública de tours bloqueada por límite de intentos",
+    );
+    return { estado: "error", motivo: MENSAJE_LIMITE_INTENTOS };
+  }
+
   const parseo = esquemaConsultaToursVisitaGuiada.safeParse(datos);
   if (!parseo.success) {
     return {
@@ -39,6 +54,15 @@ export async function consultarToursReservaAction(
 export async function reservarVisitaGuiadaAction(
   datos: unknown,
 ): Promise<RespuestaReservaUI> {
+  const ip = obtenerIpCliente(await headers());
+  const limite = consumirIntentoPublico("reserva", ip);
+  if (!limite.permitido) {
+    console.warn(
+      "[seguridad] Reserva de visita guiada bloqueada por límite de intentos",
+    );
+    return { estado: "error", motivo: MENSAJE_LIMITE_INTENTOS };
+  }
+
   const parseo = esquemaComandoReservaVisitaGuiada.safeParse(datos);
   if (!parseo.success) {
     return {

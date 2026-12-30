@@ -44,10 +44,10 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dada una exposición existente, cuando el visitante abre su detalle, entonces ve título, tipo, fechas (si es temporal), precio y obras asociadas.
-- [ ] Dado un identificador inexistente, cuando se accede a `/exposiciones/[id]`, entonces se muestra una respuesta 404.
-- [ ] Dada una exposición sin obras asociadas, cuando se abre su detalle, entonces se muestra un estado vacío en la sección de obras.
-- [ ] Dado el detalle de una exposición, cuando el visitante elige comprar o reservar, entonces es dirigido al flujo correspondiente.
+- [x] Dada una exposición existente, cuando el visitante abre su detalle, entonces ve título, tipo, fechas (si es temporal), precio y obras asociadas.
+- [x] Dado un identificador inexistente, cuando se accede a `/exposiciones/[id]`, entonces se muestra una respuesta 404.
+- [x] Dada una exposición sin obras asociadas, cuando se abre su detalle, entonces se muestra un estado vacío en la sección de obras.
+- [x] Dado el detalle de una exposición, cuando el visitante elige comprar o reservar, entonces es dirigido al flujo correspondiente.
 
 ## Notas / riesgos / decisiones pendientes
 

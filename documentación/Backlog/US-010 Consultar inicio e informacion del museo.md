@@ -43,10 +43,10 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un visitante sin sesión, cuando abre `/`, entonces ve la información del museo y las exposiciones destacadas sin necesidad de autenticarse.
-- [ ] Dada una exposición destacada, cuando se selecciona su tarjeta, entonces navega a su detalle.
-- [ ] Dado que no existen exposiciones cargadas, cuando se abre `/`, entonces se muestra un estado vacío claro.
-- [ ] Dado el portal en móvil, cuando se visualiza la página, entonces el contenido es legible y navegable.
+- [x] Dado un visitante sin sesión, cuando abre `/`, entonces ve la información del museo y las exposiciones destacadas sin necesidad de autenticarse.
+- [x] Dada una exposición destacada, cuando se selecciona su tarjeta, entonces navega a su detalle.
+- [x] Dado que no existen exposiciones cargadas, cuando se abre `/`, entonces se muestra un estado vacío claro.
+- [x] Dado el portal en móvil, cuando se visualiza la página, entonces el contenido es legible y navegable.
 
 ## Notas / riesgos / decisiones pendientes
 

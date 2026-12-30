@@ -10,11 +10,9 @@ export const MENSAJE_VISITA_YA_OCURRIO =
 export const MENSAJE_RESERVA_NO_ENCONTRADA_OPERADOR =
   "No encontramos la reserva solicitada.";
 export const MENSAJE_REEMBOLSO_RECHAZADO =
-  "No pudimos completar el reembolso simulado. La reserva no se canceló y se conserva intacta.";
+  "La reserva fue cancelada, pero no pudimos completar el reembolso simulado. Contacta al museo.";
 export const MENSAJE_ERROR_CANCELACION =
   "No pudimos cancelar la reserva en este momento. Inténtalo de nuevo.";
-export const MENSAJE_ERROR_ELIMINACION_TRAS_REEMBOLSO =
-  "El reembolso simulado fue aprobado, pero no se pudo eliminar la reserva. Contacta al museo.";
 
 const formateadorFechaMuseo = new Intl.DateTimeFormat("en-CA", {
   timeZone: ZONA_HORARIA_MUSEO,

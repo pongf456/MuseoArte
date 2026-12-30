@@ -44,11 +44,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un boleto existente y los datos correctos del visitante, cuando consulta, entonces ve el detalle completo con serial y QR.
-- [ ] Dados datos que no coinciden, cuando el visitante intenta consultar, entonces el sistema no muestra el boleto.
-- [ ] Dado un operador autenticado, cuando busca por nombre, fecha o exposición en `/admin/reservas`, entonces obtiene los boletos que coinciden.
-- [ ] Dado un boleto con `tour_id`, cuando se consulta el detalle, entonces se muestra la visita guiada con guía y horario.
-- [ ] Dado un boleto sin `tour_id`, cuando se consulta, entonces se indica que no incluye visita guiada.
+- [x] Dado un boleto existente y los datos correctos del visitante, cuando consulta, entonces ve el detalle completo con serial y QR.
+- [x] Dados datos que no coinciden, cuando el visitante intenta consultar, entonces el sistema no muestra el boleto.
+- [x] Dado un operador autenticado, cuando busca por nombre, fecha o exposición en `/admin/reservas`, entonces obtiene los boletos que coinciden.
+- [x] Dado un boleto con `tour_id`, cuando se consulta el detalle, entonces se muestra la visita guiada con guía y horario.
+- [x] Dado un boleto sin `tour_id`, cuando se consulta, entonces se indica que no incluye visita guiada.
 
 ## Notas / riesgos / decisiones pendientes
 

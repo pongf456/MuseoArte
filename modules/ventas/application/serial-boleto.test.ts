@@ -7,7 +7,7 @@ import {
 import type { MetadatosBoleto } from "../domain/boleto";
 import type { ConsultaBoleto } from "../ports/out/consulta-boleto";
 
-const SECRETO = "secreto-de-prueba-para-firma";
+const SECRETO = "Fq8nV3rT6yH1jK5mC9xB2zL4wP7dS0gA3eU6iO8pR2tY";
 
 const boleto: MetadatosBoleto = {
   id: 42,

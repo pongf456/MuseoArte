@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { validarSecreto } from "../../../lib/seguridad/secretos";
 import type { FirmadorSerial } from "../ports/out/firmador-serial";
 
 // Uso exclusivo de servidor: depende de node:crypto y de variables de entorno.
@@ -6,13 +7,10 @@ export const VARIABLE_ENTORNO_SECRETO_FIRMA = "TICKET_SIGNING_SECRET";
 
 // Rotar TICKET_SIGNING_SECRET invalida todos los QR emitidos con el secreto anterior.
 export function obtenerSecretoFirmaSerial(): string {
-  const secreto = process.env.TICKET_SIGNING_SECRET;
-  if (!secreto || secreto.trim().length === 0) {
-    throw new Error(
-      `Falta la variable de entorno ${VARIABLE_ENTORNO_SECRETO_FIRMA}: no se puede firmar ni verificar el serial del boleto`,
-    );
-  }
-  return secreto;
+  return validarSecreto(
+    process.env[VARIABLE_ENTORNO_SECRETO_FIRMA],
+    VARIABLE_ENTORNO_SECRETO_FIRMA,
+  );
 }
 
 export function validarSecretoFirmaSerial(): void {

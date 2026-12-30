@@ -48,11 +48,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un usuario activo sin guía, cuando el operador registra el guía con nombres y apellidos, entonces se crea el registro en `guides` con `user_id` único.
-- [ ] Dado un usuario que ya es guía, cuando se intenta registrar otro guía con ese usuario, entonces el sistema lo rechaza.
-- [ ] Dado un guía registrado, cuando el operador le asigna uno o varios idiomas, entonces se crean las filas en `guides_languages` sin duplicados.
-- [ ] Dado un operador autenticado, cuando consulta guías, entonces ve el listado con sus datos e idiomas asignados.
-- [ ] Dado un usuario sin rol Operador, cuando intenta gestionar guías, entonces el sistema lo rechaza.
+- [x] Dado un usuario activo sin guía, cuando el operador registra el guía con nombres y apellidos, entonces se crea el registro en `guides` con `user_id` único.
+- [x] Dado un usuario que ya es guía, cuando se intenta registrar otro guía con ese usuario, entonces el sistema lo rechaza.
+- [x] Dado un guía registrado, cuando el operador le asigna uno o varios idiomas, entonces se crean las filas en `guides_languages` sin duplicados.
+- [x] Dado un operador autenticado, cuando consulta guías, entonces ve el listado con sus datos e idiomas asignados.
+- [x] Dado un usuario sin rol Operador, cuando intenta gestionar guías, entonces el sistema lo rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 

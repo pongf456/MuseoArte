@@ -1,8 +1,16 @@
 // @vitest-environment node
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  MENSAJE_LIMITE_INTENTOS,
+  REGLA_PUBLICA_COMPRA_POR_IP,
+  reiniciarLimitadorPublico,
+} from "@/lib/seguridad/limitador-publico";
 
+const headersMock = vi.hoisted(() => vi.fn<() => Promise<Headers>>());
 const comprarEntradaMock = vi.fn();
 const generarQrMock = vi.fn();
+
+vi.mock("next/headers", () => ({ headers: () => headersMock() }));
 
 vi.mock("@/modules/ventas", () => ({
   comprarEntrada: (...args: unknown[]) => comprarEntradaMock(...args),
@@ -31,10 +39,29 @@ const comando = {
   resultadoPagoForzado: "aprobado" as const,
 };
 
+let secuenciaIp = 0;
+
+function ipNueva(): string {
+  secuenciaIp += 1;
+  return `198.51.100.${secuenciaIp}`;
+}
+
+function usarIp(ip: string): void {
+  headersMock.mockResolvedValue(new Headers({ "cf-connecting-ip": ip }));
+}
+
 describe("acción de compra de entradas", () => {
   beforeEach(() => {
     comprarEntradaMock.mockReset();
     generarQrMock.mockReset();
+    headersMock.mockReset();
+    usarIp(ipNueva());
+    reiniciarLimitadorPublico();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it("rechaza datos con forma inválida sin invocar el caso de uso", async () => {
@@ -116,5 +143,30 @@ describe("acción de compra de entradas", () => {
     if (respuesta.estado === "error") {
       expect(respuesta.motivo).not.toContain("DATABASE_URL");
     }
+  });
+
+  it("bloquea tras agotar el límite por IP sin invocar la compra", async () => {
+    usarIp("203.0.113.10");
+    comprarEntradaMock.mockResolvedValue({
+      estado: "rechazada",
+      codigo: "pago_rechazado",
+      motivo: "El pago fue rechazado.",
+    });
+
+    for (let i = 0; i < REGLA_PUBLICA_COMPRA_POR_IP.limite; i++) {
+      await comprarEntradaAction(comando);
+    }
+    comprarEntradaMock.mockClear();
+
+    const bloqueada = await comprarEntradaAction(comando);
+    expect(bloqueada).toEqual({
+      estado: "error",
+      motivo: MENSAJE_LIMITE_INTENTOS,
+    });
+    expect(comprarEntradaMock).not.toHaveBeenCalled();
+
+    usarIp(ipNueva());
+    await comprarEntradaAction(comando);
+    expect(comprarEntradaMock).toHaveBeenCalledTimes(1);
   });
 });

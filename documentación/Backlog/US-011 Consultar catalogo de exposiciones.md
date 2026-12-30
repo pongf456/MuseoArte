@@ -44,10 +44,10 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado el catálogo con exposiciones permanentes y temporales, cuando el visitante abre `/exposiciones`, entonces se listan ambos tipos con su información principal.
-- [ ] Dado el catálogo, cuando el visitante filtra por tipo o busca por título, entonces solo ve las exposiciones que coinciden.
-- [ ] Dada una exposición permanente, cuando se muestra en el catálogo, entonces no se muestran fechas de inicio ni fin.
-- [ ] Dado un visitante sin sesión, cuando consulta el catálogo, entonces puede verlo y abrir el detalle sin autenticarse.
+- [x] Dado el catálogo con exposiciones permanentes y temporales, cuando el visitante abre `/exposiciones`, entonces se listan ambos tipos con su información principal.
+- [x] Dado el catálogo, cuando el visitante filtra por tipo o busca por título, entonces solo ve las exposiciones que coinciden.
+- [x] Dada una exposición permanente, cuando se muestra en el catálogo, entonces no se muestran fechas de inicio ni fin.
+- [x] Dado un visitante sin sesión, cuando consulta el catálogo, entonces puede verlo y abrir el detalle sin autenticarse.
 
 ## Notas / riesgos / decisiones pendientes
 

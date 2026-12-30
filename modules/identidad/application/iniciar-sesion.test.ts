@@ -3,6 +3,7 @@ import type { Usuario } from "../domain/usuario"
 import type { FirmadorJwt } from "../ports/out/firmador-jwt"
 import type { RepositorioUsuarios } from "../ports/out/repositorio-usuarios"
 import type { VerificadorPassword } from "../ports/out/verificador-password"
+import { MAX_LONGITUD_PASSWORD } from "./esquema-credenciales"
 import { iniciarSesion } from "./iniciar-sesion"
 
 const usuarioBase: Usuario = {
@@ -19,10 +20,14 @@ function crearDependencias(usuario: Usuario | null = usuarioBase) {
     buscarPorEmail: vi.fn(async (email) =>
       usuario && usuario.email === email ? usuario : null,
     ),
+    buscarPorId: vi.fn(async (id) =>
+      usuario && usuario.id === id ? usuario : null,
+    ),
     actualizarUltimoAcceso: vi.fn(async () => {}),
   }
   const verificador: VerificadorPassword = {
     verificar: vi.fn(async (hash, password) => hash === password),
+    verificarSenuelo: vi.fn(async () => {}),
   }
   const firmador: FirmadorJwt = {
     firmar: vi.fn(async () => "token-firmado"),
@@ -121,5 +126,47 @@ describe("caso de uso iniciarSesion", () => {
     )
 
     expect(resultado).toEqual({ ok: false, motivo: "sin_roles" })
+  })
+
+  it("verifica contra un hash señuelo si el correo no existe", async () => {
+    const { dependencias, verificador } = crearDependencias(null)
+
+    const resultado = await iniciarSesion(
+      { email: "nadie@museoarte.local", password: "intento" },
+      dependencias,
+    )
+
+    expect(resultado).toEqual({ ok: false, motivo: "credenciales_invalidas" })
+    expect(verificador.verificarSenuelo).toHaveBeenCalledWith("intento")
+    expect(verificador.verificar).not.toHaveBeenCalled()
+  })
+
+  it("no usa el hash señuelo cuando el correo existe", async () => {
+    const { dependencias, verificador } = crearDependencias()
+
+    await iniciarSesion(
+      { email: "admin@museoarte.local", password: "otra" },
+      dependencias,
+    )
+
+    expect(verificador.verificar).toHaveBeenCalledTimes(1)
+    expect(verificador.verificarSenuelo).not.toHaveBeenCalled()
+  })
+
+  it("rechaza contraseñas por encima del máximo sin consultar ni verificar", async () => {
+    const { dependencias, repositorio, verificador } = crearDependencias()
+
+    const resultado = await iniciarSesion(
+      {
+        email: "admin@museoarte.local",
+        password: "a".repeat(MAX_LONGITUD_PASSWORD + 1),
+      },
+      dependencias,
+    )
+
+    expect(resultado).toEqual({ ok: false, motivo: "credenciales_invalidas" })
+    expect(repositorio.buscarPorEmail).not.toHaveBeenCalled()
+    expect(verificador.verificar).not.toHaveBeenCalled()
+    expect(verificador.verificarSenuelo).not.toHaveBeenCalled()
   })
 })

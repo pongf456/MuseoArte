@@ -1,3 +1,8 @@
+import {
+  validarSecreto,
+  validarVariableRequerida,
+} from "../lib/seguridad/secretos";
+
 export const ROLES = [
   {
     code: "operator",
@@ -64,7 +69,12 @@ function parseDiscount(
 export function parseSeedEnv(
   env: Record<string, string | undefined>,
 ): SeedConfig {
-  const required = ["DATABASE_URL", "SEED_ADMIN_PASSWORD"];
+  const required = [
+    "DATABASE_URL",
+    "POSTGRES_PASSWORD",
+    "SEED_ADMIN_PASSWORD",
+    "SEED_DEMO_PASSWORD",
+  ];
   const missing = required.filter((key) => !env[key]?.trim());
   if (missing.length > 0) {
     throw new Error(
@@ -72,11 +82,28 @@ export function parseSeedEnv(
     );
   }
 
-  const databaseUrl = env.DATABASE_URL!.trim();
-  const password = env.SEED_ADMIN_PASSWORD!;
-  const demoPassword = env.SEED_DEMO_PASSWORD?.trim()
-    ? env.SEED_DEMO_PASSWORD
-    : password;
+  const databaseUrl = validarVariableRequerida(
+    env.DATABASE_URL,
+    "DATABASE_URL",
+  ).trim();
+  // Compose construye DATABASE_URL con POSTGRES_PASSWORD; se valida aquí para
+  // evitar aceptar la contraseña placeholder de .env.example.
+  validarSecreto(env.POSTGRES_PASSWORD, "POSTGRES_PASSWORD", 12);
+  const password = validarSecreto(
+    env.SEED_ADMIN_PASSWORD,
+    "SEED_ADMIN_PASSWORD",
+    12,
+  );
+  const demoPassword = validarSecreto(
+    env.SEED_DEMO_PASSWORD,
+    "SEED_DEMO_PASSWORD",
+    12,
+  );
+  if (demoPassword === password) {
+    throw new Error(
+      "SEED_DEMO_PASSWORD debe ser distinta de SEED_ADMIN_PASSWORD",
+    );
+  }
 
   const email = normalizeEmail(env.SEED_ADMIN_EMAIL ?? DEFAULT_ADMIN_EMAIL);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

@@ -1,9 +1,20 @@
 // @vitest-environment node
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  MENSAJE_LIMITE_INTENTOS,
+  REGLA_PUBLICA_CANCELACION_POR_BOLETO,
+  REGLA_PUBLICA_CANCELACION_POR_IP,
+  REGLA_PUBLICA_CONSULTA_POR_BOLETO,
+  REGLA_PUBLICA_CONSULTA_POR_IP,
+  reiniciarLimitadorPublico,
+} from "@/lib/seguridad/limitador-publico";
 
+const headersMock = vi.hoisted(() => vi.fn<() => Promise<Headers>>());
 const consultarMock = vi.fn();
 const cancelarMock = vi.fn();
 const generarQrMock = vi.fn();
+
+vi.mock("next/headers", () => ({ headers: () => headersMock() }));
 
 vi.mock("@/modules/ventas", () => ({
   MENSAJE_BOLETO_NO_ENCONTRADO:
@@ -56,10 +67,33 @@ const comando = {
   surnames: "Pérez",
 };
 
+let secuenciaIp = 0;
+
+function ipNueva(): string {
+  secuenciaIp += 1;
+  return `198.51.100.${secuenciaIp}`;
+}
+
+function usarIp(ip: string): void {
+  headersMock.mockResolvedValue(new Headers({ "cf-connecting-ip": ip }));
+}
+
+function prepararAntesDeCadaPrueba(): void {
+  headersMock.mockReset();
+  usarIp(ipNueva());
+  reiniciarLimitadorPublico();
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+}
+
 describe("acción de consulta pública de boleto", () => {
   beforeEach(() => {
     consultarMock.mockReset();
     generarQrMock.mockReset();
+    prepararAntesDeCadaPrueba();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it("rechaza datos con forma inválida con el mensaje genérico sin invocar el caso de uso", async () => {
@@ -120,11 +154,71 @@ describe("acción de consulta pública de boleto", () => {
     expect(generarQrMock).not.toHaveBeenCalled();
     errorSpy.mockRestore();
   });
+
+  it("bloquea la consulta tras agotar el límite por IP sin invocar el caso de uso", async () => {
+    usarIp("203.0.113.30");
+    consultarMock.mockResolvedValue({
+      estado: "no_encontrado",
+      motivo:
+        "No encontramos un boleto que coincida con los datos ingresados.",
+    });
+    const comandoSerial = { modo: "serial" as const, serial: "MA-1-firma" };
+
+    for (let i = 0; i < REGLA_PUBLICA_CONSULTA_POR_IP.limite; i++) {
+      await consultarBoletoVisitanteAction(comandoSerial);
+    }
+    consultarMock.mockClear();
+
+    const bloqueada = await consultarBoletoVisitanteAction(comandoSerial);
+    expect(bloqueada).toEqual({
+      estado: "error",
+      motivo: MENSAJE_LIMITE_INTENTOS,
+    });
+    expect(consultarMock).not.toHaveBeenCalled();
+  });
+
+  it("bloquea la consulta por id de boleto aunque cambie la IP", async () => {
+    consultarMock.mockResolvedValue({
+      estado: "no_encontrado",
+      motivo:
+        "No encontramos un boleto que coincida con los datos ingresados.",
+    });
+    const idObjetivo = 4321;
+    const comandoObjetivo = {
+      modo: "datos" as const,
+      boletoId: idObjetivo,
+      names: "Ana",
+      surnames: "Pérez",
+    };
+
+    for (let i = 0; i < REGLA_PUBLICA_CONSULTA_POR_BOLETO.limite; i++) {
+      usarIp(ipNueva());
+      await consultarBoletoVisitanteAction(comandoObjetivo);
+    }
+    expect(consultarMock).toHaveBeenCalledTimes(
+      REGLA_PUBLICA_CONSULTA_POR_BOLETO.limite,
+    );
+    consultarMock.mockClear();
+
+    usarIp(ipNueva());
+    const bloqueada =
+      await consultarBoletoVisitanteAction(comandoObjetivo);
+    expect(bloqueada).toEqual({
+      estado: "error",
+      motivo: MENSAJE_LIMITE_INTENTOS,
+    });
+    expect(consultarMock).not.toHaveBeenCalled();
+  });
 });
 
 describe("acción de cancelación pública de reserva de visita guiada", () => {
   beforeEach(() => {
     cancelarMock.mockReset();
+    prepararAntesDeCadaPrueba();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it("rechaza datos con forma inválida con el mensaje genérico sin invocar el caso de uso", async () => {
@@ -163,11 +257,13 @@ describe("acción de cancelación pública de reserva de visita guiada", () => {
   });
 
   it("propaga mensajes controlados de no encontrada, no cancelable y fallos de reembolso o persistencia", async () => {
+    const conId = (boletoId: number) => ({ ...comando, boletoId });
+
     cancelarMock.mockResolvedValue({
       estado: "no_encontrada",
       motivo: "No encontramos un boleto que coincida con los datos ingresados.",
     });
-    expect(await cancelarReservaVisitanteAction(comando)).toEqual({
+    expect(await cancelarReservaVisitanteAction(conId(70))).toEqual({
       estado: "error",
       motivo: "No encontramos un boleto que coincida con los datos ingresados.",
     });
@@ -177,7 +273,7 @@ describe("acción de cancelación pública de reserva de visita guiada", () => {
       motivo: "visita_pasada",
       mensaje: "Esta visita guiada ya ocurrió y no se puede cancelar.",
     });
-    expect(await cancelarReservaVisitanteAction(comando)).toEqual({
+    expect(await cancelarReservaVisitanteAction(conId(71))).toEqual({
       estado: "error",
       motivo: "Esta visita guiada ya ocurrió y no se puede cancelar.",
     });
@@ -186,19 +282,18 @@ describe("acción de cancelación pública de reserva de visita guiada", () => {
       estado: "reembolso_rechazado",
       motivo: "No pudimos completar el reembolso simulado.",
     });
-    expect(await cancelarReservaVisitanteAction(comando)).toEqual({
+    expect(await cancelarReservaVisitanteAction(conId(72))).toEqual({
       estado: "error",
       motivo: "No pudimos completar el reembolso simulado.",
     });
 
     cancelarMock.mockResolvedValue({
       estado: "error_persistencia",
-      motivo: "El reembolso simulado fue aprobado, pero no se pudo eliminar la reserva.",
+      motivo: "No pudimos cancelar la reserva en este momento.",
     });
-    expect(await cancelarReservaVisitanteAction(comando)).toEqual({
+    expect(await cancelarReservaVisitanteAction(conId(73))).toEqual({
       estado: "error",
-      motivo:
-        "El reembolso simulado fue aprobado, pero no se pudo eliminar la reserva.",
+      motivo: "No pudimos cancelar la reserva en este momento.",
     });
   });
 
@@ -217,5 +312,64 @@ describe("acción de cancelación pública de reserva de visita guiada", () => {
       expect(respuesta.motivo).not.toContain("DATABASE_URL");
     }
     errorSpy.mockRestore();
+  });
+
+  it("bloquea la cancelación tras agotar el límite por IP sin invocar el caso de uso", async () => {
+    usarIp("203.0.113.31");
+    cancelarMock.mockResolvedValue({
+      estado: "no_encontrada",
+      motivo:
+        "No encontramos un boleto que coincida con los datos ingresados.",
+    });
+
+    for (let i = 0; i < REGLA_PUBLICA_CANCELACION_POR_IP.limite; i++) {
+      await cancelarReservaVisitanteAction({
+        modo: "datos",
+        boletoId: 5000 + i,
+        names: "Ana",
+        surnames: "Pérez",
+      });
+    }
+    cancelarMock.mockClear();
+
+    const bloqueada = await cancelarReservaVisitanteAction(comando);
+    expect(bloqueada).toEqual({
+      estado: "error",
+      motivo: MENSAJE_LIMITE_INTENTOS,
+    });
+    expect(cancelarMock).not.toHaveBeenCalled();
+  });
+
+  it("bloquea la cancelación por id de boleto aunque cambie la IP", async () => {
+    cancelarMock.mockResolvedValue({
+      estado: "no_encontrada",
+      motivo:
+        "No encontramos un boleto que coincida con los datos ingresados.",
+    });
+    const idObjetivo = 4322;
+    const comandoObjetivo = {
+      modo: "datos" as const,
+      boletoId: idObjetivo,
+      names: "Ana",
+      surnames: "Pérez",
+    };
+
+    for (let i = 0; i < REGLA_PUBLICA_CANCELACION_POR_BOLETO.limite; i++) {
+      usarIp(ipNueva());
+      await cancelarReservaVisitanteAction(comandoObjetivo);
+    }
+    expect(cancelarMock).toHaveBeenCalledTimes(
+      REGLA_PUBLICA_CANCELACION_POR_BOLETO.limite,
+    );
+    cancelarMock.mockClear();
+
+    usarIp(ipNueva());
+    const bloqueada =
+      await cancelarReservaVisitanteAction(comandoObjetivo);
+    expect(bloqueada).toEqual({
+      estado: "error",
+      motivo: MENSAJE_LIMITE_INTENTOS,
+    });
+    expect(cancelarMock).not.toHaveBeenCalled();
   });
 });

@@ -1,15 +1,30 @@
 "use server";
 
+import { headers } from "next/headers";
 import {
   comprarEntrada,
   esquemaComandoCompraEntrada,
   generarQrDataUrlSerial,
 } from "@/modules/ventas";
+import { obtenerIpCliente } from "@/lib/seguridad/ip-cliente";
+import {
+  consumirIntentoPublico,
+  MENSAJE_LIMITE_INTENTOS,
+} from "@/lib/seguridad/limitador-publico";
 import type { RespuestaCompraUI } from "@/components/portal/compra-entradas/tipos";
 
 export async function comprarEntradaAction(
   datos: unknown,
 ): Promise<RespuestaCompraUI> {
+  const ip = obtenerIpCliente(await headers());
+  const limite = consumirIntentoPublico("compra", ip);
+  if (!limite.permitido) {
+    console.warn(
+      "[seguridad] Compra de entradas bloqueada por límite de intentos",
+    );
+    return { estado: "error", motivo: MENSAJE_LIMITE_INTENTOS };
+  }
+
   const parseo = esquemaComandoCompraEntrada.safeParse(datos);
   if (!parseo.success) {
     return {
