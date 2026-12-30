@@ -6,6 +6,7 @@ export type {
   FiltrosExposiciones,
   FiltrosExposicionesEntrada,
   Obra,
+  ObraAsignada,
   TipoExposicion,
   TipoObra,
 } from "./exposicion"

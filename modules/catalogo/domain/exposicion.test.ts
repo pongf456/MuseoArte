@@ -9,6 +9,7 @@ import {
   esTipoObra,
   normalizarFiltrosExposiciones,
   parsearIdExposicion,
+  parsearIdExposicionNumero,
   validarExposicion,
   type Exposicion,
   type Obra,
@@ -166,6 +167,15 @@ describe("identificadores y obras del detalle", () => {
     expect(parsearIdExposicion("-2")).toBeNull()
     expect(parsearIdExposicion(12)).toBeNull()
     expect(parsearIdExposicion("999999999999999999999")).toBeNull()
+  })
+
+  it("parsea ids numéricos de comandos administrativos", () => {
+    expect(parsearIdExposicionNumero(12)).toBe(12)
+    expect(parsearIdExposicionNumero("12")).toBeNull()
+    expect(parsearIdExposicionNumero(0)).toBeNull()
+    expect(parsearIdExposicionNumero(-2)).toBeNull()
+    expect(parsearIdExposicionNumero(1.5)).toBeNull()
+    expect(parsearIdExposicionNumero(null)).toBeNull()
   })
 })
 

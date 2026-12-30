@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Los museos externos son necesarios para registrar obras prestadas y formalizar convenios temporales."
 estimacion: 3
 dependencias: [US-008]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 5
 creada: 2026-12-29
 ---
 
@@ -44,13 +44,15 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un nombre válido no existente, cuando el curador lo registra, entonces se crea el museo externo.
-- [ ] Dado un nombre ya registrado, cuando se intenta registrar o actualizar, entonces el sistema lo rechaza.
-- [ ] Dado un museo referenciado por una obra o convenio, cuando se intenta eliminar, entonces el sistema lo bloquea mostrando el motivo.
-- [ ] Dado un museo sin referencias, cuando el curador confirma su eliminación, entonces se elimina.
-- [ ] Dado un usuario sin rol Curador, cuando intenta gestionar museos externos, entonces se rechaza.
+- [x] Dado un nombre válido no existente, cuando el curador lo registra, entonces se crea el museo externo.
+- [x] Dado un nombre ya registrado, cuando se intenta registrar o actualizar, entonces el sistema lo rechaza.
+- [x] Dado un museo referenciado por una obra o convenio, cuando se intenta eliminar, entonces el sistema lo bloquea mostrando el motivo.
+- [x] Dado un museo sin referencias, cuando el curador confirma su eliminación, entonces se elimina.
+- [x] Dado un usuario sin rol Curador, cuando intenta gestionar museos externos, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 
 - La entidad solo tiene `name`; no se modelan contacto, país ni otros datos.
 - Corresponde a UI-A09 y a los casos U10 (paraguas) y U14–U17.
+- Implementación: `/admin/museos-externos` con listado/búsqueda, alta, edición y eliminación confirmada; módulo hexagonal `modules/convenios` (puertos/servicios/adaptador Drizzle). Validación compartida con zod; duplicado detectado por comprobación previa y por `23505`; eliminación referenciada bloqueada por comprobación y `23503`. Server Actions revalidan `curator`. Se añadieron componentes shadcn `dialog`, `alert-dialog`, `empty`, `spinner`, `table`.
+- Pendiente verificación de códigos de error reales de PostgreSQL y de los diálogos en navegador real.

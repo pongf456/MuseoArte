@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Las ubicaciones (salas y bóvedas) son obligatorias para registrar obras y para reubicar obras en tránsito."
 estimacion: 3
 dependencias: [US-008]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 5
 creada: 2026-12-29
 ---
 
@@ -44,13 +44,15 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un nombre válido y un tipo `room` o `vault`, cuando el curador registra la ubicación, entonces se guarda correctamente.
-- [ ] Dado un nombre de ubicación duplicado, cuando se intenta registrar o actualizar, entonces se rechaza.
-- [ ] Dada una ubicación con obras asignadas, cuando se intenta eliminar, entonces se bloquea mostrando el motivo.
-- [ ] Dado un encargado de inventario autenticado, cuando consulta ubicaciones, entonces puede verlas pero no modificarlas.
-- [ ] Dado un usuario sin rol Curador, cuando intenta crear o modificar ubicaciones, entonces se rechaza.
+- [x] Dado un nombre válido y un tipo `room` o `vault`, cuando el curador registra la ubicación, entonces se guarda correctamente.
+- [x] Dado un nombre de ubicación duplicado, cuando se intenta registrar o actualizar, entonces se rechaza.
+- [x] Dada una ubicación con obras asignadas, cuando se intenta eliminar, entonces se bloquea mostrando el motivo.
+- [x] Dado un encargado de inventario autenticado, cuando consulta ubicaciones, entonces puede verlas pero no modificarlas.
+- [x] Dado un usuario sin rol Curador, cuando intenta crear o modificar ubicaciones, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 
 - Corresponde a UI-A10; el caso U19 también se utiliza en US-034 y US-038.
 - No se modela capacidad ni descripción de la ubicación.
+- Implementación: `/admin/ubicaciones` en `modules/inventario` (dominio de `Ubicacion`, casos de uso, puertos, adaptador Drizzle y composición). Listado/búsqueda/filtro por tipo, alta/edición con zod compartido (nombre ≤100, tipo `room`|`vault`) y eliminación confirmada bloqueada si hay obras (`23503`). El encargado de inventario accede en modo solo lectura; las Server Actions revalidan `curator`. Se conservó el permiso centralizado existente para `curator` e `inventory_manager`.
+- Pendiente verificación de códigos de error reales de PostgreSQL contra la base real.

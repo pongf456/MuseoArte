@@ -140,7 +140,7 @@ El backoffice requiere inicio de sesión y muestra en el menú lateral únicamen
 - `/admin/ubicaciones` — gestión de salas y bóvedas (curador; consulta para encargado de inventario).
 - `/admin/exposiciones` — gestión de exposiciones y asignación de obras (curador).
 - `/admin/convenios` — gestión de convenios temporales, desde la solicitud hasta el cierre (curador).
-- `/admin/obras` — gestión de obras de arte y reubicación de obras en tránsito (encargado de inventario).
+- `/admin/obras` — consulta de obras de arte (curador y encargado de inventario) y gestión/reubicación de obras en tránsito (encargado de inventario).
 - `/admin/mis-visitas` — visitas asignadas al guía (guía).
 - `/admin/mis-idiomas` — idiomas de trabajo del guía (guía).
 - `/admin/mi-horario` — bloques de trabajo del guía: consulta de horarios disponibles y bloques seleccionados, y selección de bloques (guía).
@@ -150,7 +150,7 @@ El backoffice requiere inicio de sesión y muestra en el menú lateral únicamen
 | Rol | Secciones visibles en el menú |
 |---|---|
 | Operador | Panel, Taquilla, Validar, Reservas, Guías, Horarios, Visitas guiadas |
-| Curador | Panel, Museos externos, Ubicaciones, Exposiciones, Convenios |
+| Curador | Panel, Museos externos, Ubicaciones, Exposiciones, Convenios, Obras (consulta) |
 | Encargado de inventario | Panel, Obras, Ubicaciones (consulta) |
 | Guía | Panel, Mis visitas, Mis idiomas, Mi horario |
 
@@ -185,7 +185,7 @@ El backoffice requiere inicio de sesión y muestra en el menú lateral únicamen
 | UI-A11 | Gestión de exposiciones | Curador | Gestionar exposiciones; asignar obras a exposición; consultar obras | `exhibitions`, `artworks`, `exhibitions_artworks` | Registro, consulta, actualización y cancelación |
 | UI-A12 | Gestión de convenios temporales | Curador | Solicitar préstamo de obras; registrar respuesta; formalizar convenio; registrar recepción; registrar devolución; cerrar convenio temporal; consultar obras | `loan_agreements`, `loan_items`, `external_museums`, `exhibitions`, `artworks` | Registro, consulta y actualización de estados |
 | UI-A13 | Detalle de convenio temporal | Curador | Formalizar convenio; registrar recepción; registrar devolución; cerrar convenio temporal | `loan_agreements`, `loan_items`, `artworks` | Consulta y actualización de estados |
-| UI-A14 | Gestión de obras | Encargado de inventario | Registrar obras en tránsito; consultar obras; actualizar obra; eliminar obra; consultar ubicaciones | `artworks`, `locations`, `external_museums`, `loan_items` | Registro, consulta, actualización, eliminación y registro de tránsito |
+| UI-A14 | Gestión de obras | Encargado de inventario / Curador (consulta) | Registrar obras en tránsito; consultar obras; actualizar obra; eliminar obra; consultar ubicaciones | `artworks`, `locations`, `external_museums`, `loan_items` | Registro, consulta, actualización, eliminación y registro de tránsito |
 | UI-A15 | Reubicación de obras | Encargado de inventario | Reubicar obras en tránsito; consultar ubicaciones | `artworks`, `locations`, `loan_items` | Actualización |
 | UI-A16 | Mis visitas asignadas | Guía | Consultar visitas asignadas | `tours`, `schedules`, `guides` | Consulta |
 | UI-A17 | Mis idiomas de trabajo | Guía | Consultar idiomas de trabajo; añadir idioma de trabajo; eliminar idioma de trabajo | `languages`, `guides_languages` | Consulta, registro y eliminación |

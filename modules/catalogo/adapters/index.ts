@@ -5,3 +5,12 @@ export {
   obtenerDetalleExposicion,
   obtenerExposicionesDestacadas,
 } from "./consulta-exposiciones"
+export {
+  actualizarExposicion,
+  asignarObrasExposicion,
+  consultarExposicionesGestion,
+  desasignarObraExposicion,
+  eliminarExposicion,
+  obtenerDetalleExposicionGestion,
+  registrarExposicion,
+} from "./gestion-exposiciones"

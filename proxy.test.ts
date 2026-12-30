@@ -82,6 +82,27 @@ describe("proxy de sesión y roles", () => {
     )
   })
 
+  it("restringe la consulta de obras a Curador y Encargado de inventario", async () => {
+    const curador = await tokenDe(["curator"])
+    expect((await proxy(peticion("/admin/obras", curador))).status).toBe(200)
+    expect(
+      (await proxy(peticion("/admin/obras/5", curador))).status,
+    ).toBe(200)
+
+    const encargado = await tokenDe(["inventory_manager"])
+    expect((await proxy(peticion("/admin/obras", encargado))).status).toBe(200)
+
+    const operador = await tokenDe(["operator"])
+    const guia = await tokenDe(["guide"])
+    for (const token of [operador, guia]) {
+      const denegado = await proxy(peticion("/admin/obras", token))
+      expect(denegado.status).toBe(307)
+      expect(denegado.headers.get("location")).toBe(
+        "http://localhost/admin/acceso-denegado?ruta=%2Fadmin%2Fobras",
+      )
+    }
+  })
+
   it("permite el panel con cualquier rol y varios roles", async () => {
     const token = await tokenDe(["operator", "curator"])
     const panel = await proxy(peticion("/admin", token))

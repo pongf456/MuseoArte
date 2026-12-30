@@ -1,4 +1,11 @@
 // Puertos de entrada de catalogo: interfaces consumidas por adaptadores de entrada.
+export type { ActualizarExposicion } from "./actualizar-exposicion"
+export type { AsignarObrasExposicion } from "./asignar-obras-exposicion"
 export type { ConsultarDetalleExposicion } from "./consultar-detalle-exposicion"
+export type { ConsultarDetalleExposicionGestion } from "./consultar-detalle-exposicion-gestion"
+export type { ConsultarExposicionesGestion } from "./consultar-exposiciones-gestion"
+export type { DesasignarObraExposicion } from "./desasignar-obra-exposicion"
+export type { EliminarExposicion } from "./eliminar-exposicion"
 export type { ListarExposiciones } from "./listar-exposiciones"
 export type { ListarExposicionesDestacadas } from "./listar-exposiciones-destacadas"
+export type { RegistrarExposicion } from "./registrar-exposicion"

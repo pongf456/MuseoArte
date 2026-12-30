@@ -1,2 +1,57 @@
 // Dominio de inventario: entidades y reglas de negocio sin dependencias de UI ni persistencia.
-export {};
+export type {
+  EstadoConvenio,
+  EstadoItemPrestamo,
+  ExposicionObra,
+  FiltrosObras,
+  FiltrosObrasEntrada,
+  ObraDetalle,
+  ObraFiltrable,
+  ObraInventario,
+  PrestamoObra,
+  PropiedadObra,
+  ReferenciaMuseo,
+  ReferenciaUbicacion,
+  TipoExposicionObra,
+  TipoObra,
+} from "./obra"
+export {
+  ESTADOS_CONVENIO,
+  ESTADOS_ITEM_PRESTAMO,
+  ETIQUETAS_ESTADO_CONVENIO,
+  ETIQUETAS_ESTADO_ITEM_PRESTAMO,
+  ETIQUETAS_PROPIEDAD_OBRA,
+  ETIQUETAS_TIPO_EXPOSICION_OBRA,
+  ETIQUETAS_TIPO_OBRA,
+  MENSAJE_OBRA_NO_ENCONTRADA,
+  PROPIEDADES_OBRA,
+  TIPOS_EXPOSICION_OBRA,
+  TIPOS_OBRA,
+  compararObras,
+  esIdObraValido,
+  esPropiedadObra,
+  esTipoObra,
+  filtrarObras,
+  normalizarFiltrosObras,
+  normalizarTextoObra,
+  parsearIdObra,
+} from "./obra"
+export type {
+  DatosUbicacion,
+  TipoUbicacion,
+  Ubicacion,
+} from "./ubicacion"
+export {
+  ETIQUETAS_TIPO_UBICACION,
+  ErrorNombreUbicacionDuplicado,
+  MAX_LONGITUD_NOMBRE_UBICACION,
+  MENSAJE_NOMBRE_UBICACION_DUPLICADO,
+  MENSAJE_NOMBRE_UBICACION_LARGO,
+  MENSAJE_NOMBRE_UBICACION_REQUERIDO,
+  MENSAJE_TIPO_UBICACION_INVALIDO,
+  MENSAJE_UBICACION_CON_OBRAS,
+  MENSAJE_UBICACION_NO_ENCONTRADA,
+  TIPOS_UBICACION,
+  compararUbicaciones,
+  parsearIdUbicacion,
+} from "./ubicacion"

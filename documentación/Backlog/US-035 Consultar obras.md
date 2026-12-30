@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Curador y Encargado de inventario necesitan localizar obras para asignarlas a exposiciones, convenios o gestionarlas."
 estimacion: 3
 dependencias: [US-008, US-034]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 5
 creada: 2026-12-29
 ---
 
@@ -44,13 +44,15 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un encargado o curador autenticado, cuando abre el listado de obras, entonces ve las obras con su información principal.
-- [ ] Dado el listado, cuando busca por nombre/autor o filtra por tipo, ubicación o propiedad, entonces solo ve las obras que coinciden.
-- [ ] Dada una obra existente, cuando se abre su detalle, entonces se muestran todos sus datos artísticos, ubicación y propiedad.
-- [ ] Dado un usuario con rol no autorizado (Operador o Guía), cuando intenta consultar obras, entonces se rechaza.
-- [ ] Dada una obra asociada a una exposición, cuando se consulta su detalle, entonces se muestran las exposiciones asociadas.
+- [x] Dado un encargado o curador autenticado, cuando abre el listado de obras, entonces ve las obras con su información principal.
+- [x] Dado el listado, cuando busca por nombre/autor o filtra por tipo, ubicación o propiedad, entonces solo ve las obras que coinciden.
+- [x] Dada una obra existente, cuando se abre su detalle, entonces se muestran todos sus datos artísticos, ubicación y propiedad.
+- [x] Dado un usuario con rol no autorizado (Operador o Guía), cuando intenta consultar obras, entonces se rechaza.
+- [x] Dada una obra asociada a una exposición, cuando se consulta su detalle, entonces se muestran las exposiciones asociadas.
 
 ## Notas / riesgos / decisiones pendientes
 
 - U35 es un caso incluido en varias historias (U26, U33, U42/U34); esta historia lo define como funcionalidad consultable autónoma.
 - El detalle de préstamo se apoya en `loan_items` sin exponer información de otros módulos no autorizada.
+- Implementación: `/admin/obras` (listado con búsqueda normalizada y filtros por tipo, corriente, ubicación y propiedad) y `/admin/obras/[id]` (detalle con datos artísticos, ubicación, propiedad, exposiciones asociadas y préstamo/convenio si aplica), en `modules/inventario`. `/admin/obras` permitido a `curator` e `inventory_manager` y añadido «Obras» al menú del curador. La consulta y `SelectorObras` quedan reutilizables para US-026.
+- Decisiones/pendientes: US-034 (registro de obras) sigue pendiente; el acceso para registrar la primera obra está deshabilitado/informativo. El listado filtra en memoria sin paginación (adecuado para el volumen actual). Sin prueba de integración contra PostgreSQL real.

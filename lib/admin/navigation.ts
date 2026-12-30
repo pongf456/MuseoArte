@@ -120,9 +120,9 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   {
     label: "Obras",
     href: "/admin/obras",
-    description: "Inventario de obras del museo.",
+    description: "Consulta de obras del inventario del museo.",
     icon: Frame,
-    roles: ["inventory_manager"],
+    roles: ["curator", "inventory_manager"],
   },
   {
     label: "Ubicaciones (consulta)",

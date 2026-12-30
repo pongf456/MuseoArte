@@ -1,2 +1,6 @@
 // Puertos de salida de inventario: interfaces hacia infraestructura (persistencia, servicios externos).
-export {};
+export type { RepositorioObras } from "./repositorio-obras"
+export type {
+  RepositorioUbicaciones,
+  ResultadoEliminacionUbicacionRepositorio,
+} from "./repositorio-ubicaciones"

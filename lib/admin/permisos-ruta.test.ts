@@ -24,6 +24,7 @@ describe("permisos de rutas administrativas", () => {
       "inventory_manager",
     ])
     expect(rolesRequeridosParaRuta("/admin/obras")).toEqual([
+      "curator",
       "inventory_manager",
     ])
     expect(rolesRequeridosParaRuta("/admin/mis-visitas")).toEqual(["guide"])
@@ -59,5 +60,16 @@ describe("permisos de rutas administrativas", () => {
     expect(puedeAccederRuta(["operator"], "/admin/convenios")).toBe(false)
     expect(puedeAccederRuta([], "/admin/convenios")).toBe(false)
     expect(puedeAccederRuta(["desconocido"], "/admin/taquilla")).toBe(false)
+  })
+
+  it("permite consultar obras a curador y encargado y rechaza a operador y guía", () => {
+    expect(puedeAccederRuta(["curator"], "/admin/obras")).toBe(true)
+    expect(puedeAccederRuta(["curator"], "/admin/obras/12")).toBe(true)
+    expect(puedeAccederRuta(["inventory_manager"], "/admin/obras")).toBe(true)
+    expect(puedeAccederRuta(["inventory_manager"], "/admin/obras/12")).toBe(
+      true,
+    )
+    expect(puedeAccederRuta(["operator"], "/admin/obras")).toBe(false)
+    expect(puedeAccederRuta(["guide"], "/admin/obras/12")).toBe(false)
   })
 })

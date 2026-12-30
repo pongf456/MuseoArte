@@ -9,7 +9,7 @@ justificacion_prioridad: "La venta presencial en taquilla es un canal principal 
 estimacion: 8
 dependencias: [US-006, US-007, US-008, US-012, US-013]
 estado: Completada
-sprint: 3
+sprint: 4
 creada: 2026-12-29
 ---
 

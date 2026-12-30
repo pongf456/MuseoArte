@@ -9,7 +9,7 @@ justificacion_prioridad: "El control de acceso requiere verificar boletos en la 
 estimacion: 3
 dependencias: [US-007, US-008, US-013, US-017]
 estado: Completada
-sprint: 3
+sprint: 4
 creada: 2026-12-29
 ---
 

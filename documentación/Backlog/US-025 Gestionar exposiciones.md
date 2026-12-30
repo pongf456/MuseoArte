@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Las exposiciones son el eje del catálogo, de la venta de entradas y de los convenios temporales."
 estimacion: 5
 dependencias: [US-008]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 5
 creada: 2026-12-29
 ---
 
@@ -45,15 +45,17 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un curador autenticado, cuando registra una exposición permanente sin fechas y precio no negativo, entonces se guarda correctamente.
-- [ ] Dado un curador autenticado, cuando registra una exposición temporal con fechas válidas, entonces se guarda correctamente.
-- [ ] Dada una exposición temporal con `end_date <= start_date`, cuando se intenta guardar, entonces el sistema lo rechaza.
-- [ ] Dada una exposición con boletos o convenios, cuando se intenta cancelar, entonces el sistema lo bloquea mostrando el motivo.
-- [ ] Dada una exposición sin boletos ni convenios, cuando el curador confirma la cancelación, entonces se elimina y muestra confirmación.
-- [ ] Dado el listado, cuando el curador consulta exposiciones, entonces ve tipo, fechas y precio.
+- [x] Dado un curador autenticado, cuando registra una exposición permanente sin fechas y precio no negativo, entonces se guarda correctamente.
+- [x] Dado un curador autenticado, cuando registra una exposición temporal con fechas válidas, entonces se guarda correctamente.
+- [x] Dada una exposición temporal con `end_date <= start_date`, cuando se intenta guardar, entonces el sistema lo rechaza.
+- [x] Dada una exposición con boletos o convenios, cuando se intenta cancelar, entonces el sistema lo bloquea mostrando el motivo.
+- [x] Dada una exposición sin boletos ni convenios, cuando el curador confirma la cancelación, entonces se elimina y muestra confirmación.
+- [x] Dado el listado, cuando el curador consulta exposiciones, entonces ve tipo, fechas y precio.
 
 ## Notas / riesgos / decisiones pendientes
 
 - El esquema no tiene campo de estado «cancelada»: la cancelación se modela como eliminación bloqueada por FK `RESTRICT` de `tickets` y `loan_agreements`. Si se requiere conservar historial, habría que añadir un estado.
 - `exhibitions_artworks` tiene `ON DELETE CASCADE`; al eliminar una exposición sin boletos ni convenios se eliminan sus asociaciones de obras.
 - Corresponde a UI-A11.
+- Implementación: `/admin/exposiciones` en `modules/catalogo` reutilizando `Exposicion` y el repositorio Drizzle (con puerto de gestión separado para no alterar el catálogo público). Listado con búsqueda, alta, edición y cancelación bloqueada por referencias (`23503`); validación zod compartida (título 1–200, tipo, fechas condicionadas, `end_date > start_date`, precio ≥ 0); Server Actions revalidan `curator`. Se añadió la ruta placeholder de detalle `/admin/exposiciones/[id]` para US-026.
+- Pendiente verificación de la integración con PostgreSQL real y del reflejo en el catálogo público tras cancelar.

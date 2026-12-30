@@ -9,7 +9,7 @@ justificacion_prioridad: "Permite atender reservas de visitas guiadas presencial
 estimacion: 8
 dependencias: [US-006, US-007, US-008, US-014]
 estado: Completada
-sprint: 3
+sprint: 4
 creada: 2026-12-29
 ---
 

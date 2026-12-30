@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Define qué obras componen y se exhiben en cada exposición, tanto propias como prestadas."
 estimacion: 5
 dependencias: [US-025, US-035]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 5
 creada: 2026-12-29
 ---
 
@@ -47,13 +47,15 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dadas una exposición y una obra existentes, cuando el curador las asigna, entonces se crea la fila en `exhibitions_artworks`.
-- [ ] Dada una obra ya asignada a la misma exposición, cuando se intenta asignar de nuevo, entonces el sistema lo rechaza.
-- [ ] Dada una exposición con obras asignadas, cuando el curador consulta su detalle en backoffice, entonces ve las obras asociadas.
-- [ ] Dada una obra asignada, cuando el curador la desasocia, entonces deja de mostrarse en la exposición pública.
-- [ ] Dado un usuario sin rol Curador, cuando intenta asignar obras, entonces se rechaza.
+- [x] Dadas una exposición y una obra existentes, cuando el curador las asigna, entonces se crea la fila en `exhibitions_artworks`.
+- [x] Dada una obra ya asignada a la misma exposición, cuando se intenta asignar de nuevo, entonces el sistema lo rechaza.
+- [x] Dada una exposición con obras asignadas, cuando el curador consulta su detalle en backoffice, entonces ve las obras asociadas.
+- [x] Dada una obra asignada, cuando el curador la desasocia, entonces deja de mostrarse en la exposición pública.
+- [x] Dado un usuario sin rol Curador, cuando intenta asignar obras, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 
 - No se valida en esquema que las obras asignadas estén en sala ni que la exposición sea temporal; las reglas de negocio adicionales pueden añadirse en aplicación si se requieren.
 - Corresponde a UI-A11 y a los includes U23 y U35.
+- Implementación: `/admin/exposiciones/[id]` con resumen de la exposición, obras asignadas, selector reutilizable de US-035 (con búsqueda/filtros y exclusión de obras ya asignadas), asignación múltiple transaccional y desasociación confirmada. Casos de uso y puerto `RepositorioObrasExposicion` en `modules/catalogo` sobre `exhibitions_artworks`; `catalogo` no depende de `inventario` (composición en la página). Las Server Actions revalidan `curator` y revalidan también la vista pública `/exposiciones/[id]`.
+- El catálogo público ya reflejaba `exhibitions_artworks` vía `obtenerDetalleExposicion`, sin cambios. Pendiente verificación de integración contra PostgreSQL real y revisión visual en navegador.

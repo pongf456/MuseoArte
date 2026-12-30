@@ -25,6 +25,7 @@ describe("navegación del backoffice", () => {
       "Ubicaciones",
       "Exposiciones",
       "Convenios",
+      "Obras",
     ])
   })
 
