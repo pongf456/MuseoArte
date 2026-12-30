@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Todas las pantallas dependen de los tokens, tipografías y componentes accesibles definidos en el diseño de interfaces."
 estimacion: 3
 dependencias: [US-001]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 0
 creada: 2026-12-29
 ---
 
@@ -43,10 +43,10 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado el tema configurado, cuando se revisan los tokens, entonces coinciden con la paleta y tipografías del diseño de interfaces.
-- [ ] Dado un formulario base, cuando se navega con teclado, entonces todos los campos y botones son alcanzables con foco visible.
-- [ ] Dado un estado de error o éxito, cuando se muestra en pantalla, entonces se comunica con texto y color, no solo con color.
-- [ ] Dado un componente atómico, cuando se usa en una página, entonces respeta los tokens definidos sin estilos ad hoc.
+- [x] Dado el tema configurado, cuando se revisan los tokens, entonces coinciden con la paleta y tipografías del diseño de interfaces.
+- [x] Dado un formulario base, cuando se navega con teclado, entonces todos los campos y botones son alcanzables con foco visible.
+- [x] Dado un estado de error o éxito, cuando se muestra en pantalla, entonces se comunica con texto y color, no solo con color.
+- [x] Dado un componente atómico, cuando se usa en una página, entonces respeta los tokens definidos sin estilos ad hoc.
 
 ## Notas / riesgos / decisiones pendientes
 

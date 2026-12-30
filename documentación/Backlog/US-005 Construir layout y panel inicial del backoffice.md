@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "El backoffice necesita una estructura común de navegación para que cada rol acceda a sus secciones."
 estimacion: 3
 dependencias: [US-004]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 0
 creada: 2026-12-29
 ---
 
@@ -43,11 +43,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un usuario con rol Operador, cuando entra al backoffice, entonces ve las secciones Panel, Taquilla, Reservas, Guías, Horarios y Visitas guiadas.
-- [ ] Dado un usuario con rol Curador, cuando entra al backoffice, entonces ve Panel, Museos externos, Ubicaciones, Exposiciones y Convenios.
-- [ ] Dado un usuario con rol Encargado de inventario, cuando entra al backoffice, entonces ve Panel, Obras y Ubicaciones (consulta).
-- [ ] Dado un usuario con rol Guía, cuando entra al backoffice, entonces ve Panel, Mis visitas, Mis idiomas y Mi horario.
-- [ ] Dado el backoffice en móvil, cuando se navega por el menú, entonces la navegación sigue siendo usable.
+- [x] Dado un usuario con rol Operador, cuando entra al backoffice, entonces ve las secciones Panel, Taquilla, Reservas, Guías, Horarios y Visitas guiadas.
+- [x] Dado un usuario con rol Curador, cuando entra al backoffice, entonces ve Panel, Museos externos, Ubicaciones, Exposiciones y Convenios.
+- [x] Dado un usuario con rol Encargado de inventario, cuando entra al backoffice, entonces ve Panel, Obras y Ubicaciones (consulta).
+- [x] Dado un usuario con rol Guía, cuando entra al backoffice, entonces ve Panel, Mis visitas, Mis idiomas y Mi horario.
+- [x] Dado el backoffice en móvil, cuando se navega por el menú, entonces la navegación sigue siendo usable.
 
 ## Notas / riesgos / decisiones pendientes
 

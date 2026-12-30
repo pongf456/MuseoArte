@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Es la base de datos de la que dependen todos los módulos; sin esquema, migraciones y datos mínimos no hay persistencia."
 estimacion: 5
 dependencias: [US-001]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 0
 creada: 2026-12-29
 ---
 
@@ -45,10 +45,10 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado una base vacía, cuando se ejecuta la migración y el seed, entonces se crean las 17 tablas con sus restricciones e índices.
-- [ ] Dado el seed ejecutado dos veces, cuando se consultan los catálogos, entonces no existen duplicados.
-- [ ] Dado el usuario inicial, cuando se revisa `password_hash`, entonces no se almacena la contraseña en texto plano.
-- [ ] Dado un intento de insertar valores fuera de un `CHECK` o violar una FK, cuando se ejecuta la operación, entonces PostgreSQL la rechaza.
+- [x] Dado una base vacía, cuando se ejecuta la migración y el seed, entonces se crean las 17 tablas con sus restricciones e índices.
+- [x] Dado el seed ejecutado dos veces, cuando se consultan los catálogos, entonces no existen duplicados.
+- [x] Dado el usuario inicial, cuando se revisa `password_hash`, entonces no se almacena la contraseña en texto plano.
+- [x] Dado un intento de insertar valores fuera de un `CHECK` o violar una FK, cuando se ejecuta la operación, entonces PostgreSQL la rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 

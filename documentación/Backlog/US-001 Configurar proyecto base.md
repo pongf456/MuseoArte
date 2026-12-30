@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Sin proyecto, dependencias y entorno de pruebas no se puede implementar ningún módulo del sistema."
 estimacion: 3
 dependencias: []
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 0
 creada: 2026-12-29
 ---
 
@@ -45,10 +45,10 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un clon limpio del repositorio, cuando se ejecuta `pnpm install` y `pnpm build`, entonces la aplicación compila sin errores.
-- [ ] Dado el proyecto configurado, cuando se ejecuta `pnpm test`, entonces Vitest se inicia y ejecuta las pruebas existentes.
-- [ ] Dado el código fuente, cuando se revisa la estructura, entonces existen los seis módulos definidos en la arquitectura.
-- [ ] Dado el repositorio, cuando se revisa el control de versiones, entonces no se incluyen secretos ni credenciales.
+- [x] Dado un clon limpio del repositorio, cuando se ejecuta `pnpm install` y `pnpm build`, entonces la aplicación compila sin errores.
+- [x] Dado el proyecto configurado, cuando se ejecuta `pnpm test`, entonces Vitest se inicia y ejecuta las pruebas existentes.
+- [x] Dado el código fuente, cuando se revisa la estructura, entonces existen los seis módulos definidos en la arquitectura.
+- [x] Dado el repositorio, cuando se revisa el control de versiones, entonces no se incluyen secretos ni credenciales.
 
 ## Notas / riesgos / decisiones pendientes
 

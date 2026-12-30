@@ -1,36 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MuseoArte
 
-## Getting Started
+Sistema de gestión museística construido con Next.js (App Router), TypeScript,
+Tailwind CSS, shadcn/ui y PostgreSQL con Drizzle ORM.
 
-First, run the development server:
+## Requisitos
+
+- [Docker](https://docs.docker.com/engine/install/) con el plugin `docker compose`.
+- [pnpm](https://pnpm.io/) 12.4.1 para ejecutar tareas fuera de Docker (desarrollo, tests).
+- Cuenta de Cloudflare con dominio y túnel (solo para publicación externa).
+
+## Variables de entorno
+
+Copia `.env.example` a `.env` y completa los valores reales:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | Descripción |
+| --- | --- |
+| `POSTGRES_USER` | Usuario de PostgreSQL. |
+| `POSTGRES_PASSWORD` | Contraseña de PostgreSQL y del usuario de la app. |
+| `POSTGRES_DB` | Nombre de la base de datos. |
+| `APP_PORT` | Puerto local publicado por la app (por defecto `3000`). |
+| `SEED_ADMIN_PASSWORD` | Contraseña del administrador inicial (se hashea con argon2). |
+| `SEED_ADMIN_EMAIL` | Correo del administrador inicial (opcional). |
+| `SEED_ADMIN_FULL_NAME` | Nombre del administrador inicial (opcional). |
+| `SEED_TICKET_*_DISCOUNT` | Descuentos de los tipos de entrada (opcional). |
+| `CLOUDFLARE_TUNNEL_TOKEN` | Token del túnel de Cloudflare (opcional; vacío = solo local). |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> **Seguridad:** nunca versiones `.env` ni compartas sus secretos. `.gitignore`
+> ignora `.env*` salvo `.env.example`. Rota cualquier contraseña o token que se
+> haya expuesto.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Puesta en marcha con Docker Compose
 
-## Learn More
+```bash
+# Construir y levantar todo (db, migración+seed, app y cloudflared)
+docker compose up -d --build
 
-To learn more about Next.js, take a look at the following resources:
+# Ver estado de los servicios
+docker compose ps
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Seguir logs
+docker compose logs -f app
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+La app queda disponible en `http://localhost:${APP_PORT}` (por defecto `http://localhost:3000`).
 
-## Deploy on Vercel
+Servicios:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `db`: PostgreSQL 17 con volumen persistente `db_data` y healthcheck `pg_isready`.
+- `migrate`: tarea one-shot que espera a que `db` esté sana, aplica migraciones
+  (`pnpm db:migrate`) y ejecuta el seed idempotente (`pnpm db:seed`). `app` solo
+  arranca cuando `migrate` termina con éxito.
+- `app`: imagen standalone de Next.js ejecutada como usuario no root.
+- `cloudflared`: túnel de Cloudflare. Si `CLOUDFLARE_TUNNEL_TOKEN` está vacío,
+  el servicio falla con un mensaje claro pero `db` y `app` siguen disponibles en
+  local. El token se configura en `.env`, nunca en el repositorio.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Detener y limpiar
+
+```bash
+# Detener sin borrar datos
+docker compose down
+
+# Detener y borrar también el volumen de PostgreSQL (pierde datos)
+docker compose down -v
+```
+
+## Migraciones y seed
+
+Se ejecutan automáticamente en el servicio `migrate` al levantar el entorno.
+El seed es idempotente: puede ejecutarse varias veces sin duplicar roles,
+tipos de entrada, idiomas ni el usuario inicial. Más detalle en
+[`database/README.md`](database/README.md).
+
+Reaplicar manualmente:
+
+```bash
+docker compose run --rm migrate
+```
+
+Para desarrollar fuera de Docker:
+
+```bash
+pnpm db:migrate
+pnpm db:seed
+```
+
+## Respaldo de la base de datos
+
+El servicio `db` monta `./backups` en `/backups` dentro del contenedor. Los
+respaldos se guardan en el host (ignorados por git salvo `.gitkeep`):
+
+```bash
+# Crear respaldo comprimido
+docker compose exec -T db pg_dump -U "${POSTGRES_USER:-museoarte}" "${POSTGRES_DB:-museoarte}" \
+  | gzip > backups/museoarte-$(date +%F-%H%M).sql.gz
+
+# Restaurar (con el servicio db levantado)
+gunzip -c backups/museoarte-FECHA.sql.gz \
+  | docker compose exec -T db psql -U "${POSTGRES_USER:-museoarte}" "${POSTGRES_DB:-museoarte}"
+```
+
+Se recomienda programar el `pg_dump` con cron del host según el plan de
+mantenimiento y verificar periódicamente la restauración.
+
+## Desarrollo local (sin Docker)
+
+```bash
+pnpm install
+pnpm dev
+# validaciones
+pnpm typecheck
+pnpm lint
+pnpm test --run
+pnpm build
+```

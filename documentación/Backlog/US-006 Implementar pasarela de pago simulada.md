@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Las compras y reservas incluyen el paso de pago (U48); el simulador permite demostrar aprobación y rechazo sin cobros reales."
 estimacion: 3
 dependencias: [US-001]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 0
 creada: 2026-12-29
 ---
 
@@ -44,10 +44,10 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un pago simulado marcado como aprobado, cuando se procesa, entonces devuelve `approved` con identificador de transacción simulado.
-- [ ] Dado un pago simulado marcado como rechazado, cuando se procesa, entonces devuelve `rejected` y no se crea ningún boleto.
-- [ ] Dado un cobro aprobado seguido de fallo al guardar, cuando se ejecuta la compensación, entonces se solicita el reembolso simulado y se informa el error.
-- [ ] Dada la implementación del adaptador, cuando se inspecciona el código, entonces no existe conexión real a proveedores de pago ni solicitud de datos bancarios.
+- [x] Dado un pago simulado marcado como aprobado, cuando se procesa, entonces devuelve `approved` con identificador de transacción simulado.
+- [x] Dado un pago simulado marcado como rechazado, cuando se procesa, entonces devuelve `rejected` y no se crea ningún boleto.
+- [x] Dado un cobro aprobado seguido de fallo al guardar, cuando se ejecuta la compensación, entonces se solicita el reembolso simulado y se informa el error.
+- [x] Dada la implementación del adaptador, cuando se inspecciona el código, entonces no existe conexión real a proveedores de pago ni solicitud de datos bancarios.
 
 ## Notas / riesgos / decisiones pendientes
 

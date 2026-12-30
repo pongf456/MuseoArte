@@ -1,0 +1,3179 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "2b032bed-03bc-4ccc-8567-f2cae783cb29",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "artworks"
+      ],
+      "writes": [
+        "s|tbl|public.artworks",
+        "n|tbl|public.artworks",
+        "e|tbl|public.artworks",
+        "n|rel|public.artworks",
+        "n|type|public.artworks",
+        "n|rel|public.pk_artworks"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "exhibitions"
+      ],
+      "writes": [
+        "s|tbl|public.exhibitions",
+        "n|tbl|public.exhibitions",
+        "e|tbl|public.exhibitions",
+        "n|rel|public.exhibitions",
+        "n|type|public.exhibitions",
+        "n|rel|public.pk_exhibitions"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "exhibitions_artworks"
+      ],
+      "writes": [
+        "s|tbl|public.exhibitions_artworks",
+        "n|tbl|public.exhibitions_artworks",
+        "e|tbl|public.exhibitions_artworks",
+        "n|rel|public.exhibitions_artworks",
+        "n|type|public.exhibitions_artworks",
+        "n|rel|public.pk_exhibitions_artworks"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "external_museums"
+      ],
+      "writes": [
+        "s|tbl|public.external_museums",
+        "n|tbl|public.external_museums",
+        "e|tbl|public.external_museums",
+        "n|rel|public.external_museums",
+        "n|type|public.external_museums",
+        "n|rel|public.pk_external_museums",
+        "n|rel|public.uq_external_museums_name"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "guides"
+      ],
+      "writes": [
+        "s|tbl|public.guides",
+        "n|tbl|public.guides",
+        "e|tbl|public.guides",
+        "n|rel|public.guides",
+        "n|type|public.guides",
+        "n|rel|public.pk_guides",
+        "n|rel|public.uq_guides_user_id"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "guides_languages"
+      ],
+      "writes": [
+        "s|tbl|public.guides_languages",
+        "n|tbl|public.guides_languages",
+        "e|tbl|public.guides_languages",
+        "n|rel|public.guides_languages",
+        "n|type|public.guides_languages",
+        "n|rel|public.pk_guides_languages"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "languages"
+      ],
+      "writes": [
+        "s|tbl|public.languages",
+        "n|tbl|public.languages",
+        "e|tbl|public.languages",
+        "n|rel|public.languages",
+        "n|type|public.languages",
+        "n|rel|public.pk_languages",
+        "n|rel|public.uq_languages_tag"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "loan_agreements"
+      ],
+      "writes": [
+        "s|tbl|public.loan_agreements",
+        "n|tbl|public.loan_agreements",
+        "e|tbl|public.loan_agreements",
+        "n|rel|public.loan_agreements",
+        "n|type|public.loan_agreements",
+        "n|rel|public.pk_loan_agreements",
+        "n|rel|public.uq_loan_agreements_exhibition_museum"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "loan_items"
+      ],
+      "writes": [
+        "s|tbl|public.loan_items",
+        "n|tbl|public.loan_items",
+        "e|tbl|public.loan_items",
+        "n|rel|public.loan_items",
+        "n|type|public.loan_items",
+        "n|rel|public.pk_loan_items"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "locations"
+      ],
+      "writes": [
+        "s|tbl|public.locations",
+        "n|tbl|public.locations",
+        "e|tbl|public.locations",
+        "n|rel|public.locations",
+        "n|type|public.locations",
+        "n|rel|public.pk_locations",
+        "n|rel|public.uq_locations_name"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "roles"
+      ],
+      "writes": [
+        "s|tbl|public.roles",
+        "n|tbl|public.roles",
+        "e|tbl|public.roles",
+        "n|rel|public.roles",
+        "n|type|public.roles",
+        "n|rel|public.pk_roles",
+        "n|rel|public.uq_roles_code"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "schedules"
+      ],
+      "writes": [
+        "s|tbl|public.schedules",
+        "n|tbl|public.schedules",
+        "e|tbl|public.schedules",
+        "n|rel|public.schedules",
+        "n|type|public.schedules",
+        "n|rel|public.pk_schedules"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ticket_types"
+      ],
+      "writes": [
+        "s|tbl|public.ticket_types",
+        "n|tbl|public.ticket_types",
+        "e|tbl|public.ticket_types",
+        "n|rel|public.ticket_types",
+        "n|type|public.ticket_types",
+        "n|rel|public.pk_ticket_types",
+        "n|rel|public.uq_ticket_types_tag"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tickets"
+      ],
+      "writes": [
+        "s|tbl|public.tickets",
+        "n|tbl|public.tickets",
+        "e|tbl|public.tickets",
+        "n|rel|public.tickets",
+        "n|type|public.tickets",
+        "n|rel|public.pk_tickets"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tours"
+      ],
+      "writes": [
+        "s|tbl|public.tours",
+        "n|tbl|public.tours",
+        "e|tbl|public.tours",
+        "n|rel|public.tours",
+        "n|type|public.tours",
+        "n|rel|public.pk_tours",
+        "n|rel|public.uq_tours_guide_schedule"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|public.users",
+        "n|tbl|public.users",
+        "e|tbl|public.users",
+        "n|rel|public.users",
+        "n|type|public.users",
+        "n|rel|public.pk_users",
+        "n|rel|public.uq_users_email"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "users_roles"
+      ],
+      "writes": [
+        "s|tbl|public.users_roles",
+        "n|tbl|public.users_roles",
+        "e|tbl|public.users_roles",
+        "n|rel|public.users_roles",
+        "n|type|public.users_roles",
+        "n|rel|public.pk_users_roles"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "artworks",
+        "idx_artworks_location_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_artworks_location_id",
+        "n|idx|public.idx_artworks_location_id",
+        "e|idx|public.idx_artworks_location_id",
+        "n|rel|public.idx_artworks_location_id"
+      ],
+      "reads": [
+        "n|tbl|public.artworks",
+        "n|sch|public",
+        "n|col|public.artworks.location_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "artworks",
+        "idx_artworks_owner_museum_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_artworks_owner_museum_id",
+        "n|idx|public.idx_artworks_owner_museum_id",
+        "e|idx|public.idx_artworks_owner_museum_id",
+        "n|rel|public.idx_artworks_owner_museum_id"
+      ],
+      "reads": [
+        "n|tbl|public.artworks",
+        "n|sch|public",
+        "n|col|public.artworks.owner_museum_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "exhibitions_artworks",
+        "idx_exhibitions_artworks_artwork_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_exhibitions_artworks_artwork_id",
+        "n|idx|public.idx_exhibitions_artworks_artwork_id",
+        "e|idx|public.idx_exhibitions_artworks_artwork_id",
+        "n|rel|public.idx_exhibitions_artworks_artwork_id"
+      ],
+      "reads": [
+        "n|tbl|public.exhibitions_artworks",
+        "n|sch|public",
+        "n|col|public.exhibitions_artworks.artwork_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "guides_languages",
+        "idx_guides_languages_language_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_guides_languages_language_id",
+        "n|idx|public.idx_guides_languages_language_id",
+        "e|idx|public.idx_guides_languages_language_id",
+        "n|rel|public.idx_guides_languages_language_id"
+      ],
+      "reads": [
+        "n|tbl|public.guides_languages",
+        "n|sch|public",
+        "n|col|public.guides_languages.language_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "loan_agreements",
+        "idx_loan_agreements_external_museum_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_loan_agreements_external_museum_id",
+        "n|idx|public.idx_loan_agreements_external_museum_id",
+        "e|idx|public.idx_loan_agreements_external_museum_id",
+        "n|rel|public.idx_loan_agreements_external_museum_id"
+      ],
+      "reads": [
+        "n|tbl|public.loan_agreements",
+        "n|sch|public",
+        "n|col|public.loan_agreements.external_museum_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "loan_items",
+        "idx_loan_items_artwork_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_loan_items_artwork_id",
+        "n|idx|public.idx_loan_items_artwork_id",
+        "e|idx|public.idx_loan_items_artwork_id",
+        "n|rel|public.idx_loan_items_artwork_id"
+      ],
+      "reads": [
+        "n|tbl|public.loan_items",
+        "n|sch|public",
+        "n|col|public.loan_items.artwork_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tickets",
+        "idx_tickets_exhibition_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_tickets_exhibition_id",
+        "n|idx|public.idx_tickets_exhibition_id",
+        "e|idx|public.idx_tickets_exhibition_id",
+        "n|rel|public.idx_tickets_exhibition_id"
+      ],
+      "reads": [
+        "n|tbl|public.tickets",
+        "n|sch|public",
+        "n|col|public.tickets.exhibition_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tickets",
+        "idx_tickets_ticket_type_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_tickets_ticket_type_id",
+        "n|idx|public.idx_tickets_ticket_type_id",
+        "e|idx|public.idx_tickets_ticket_type_id",
+        "n|rel|public.idx_tickets_ticket_type_id"
+      ],
+      "reads": [
+        "n|tbl|public.tickets",
+        "n|sch|public",
+        "n|col|public.tickets.ticket_type_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tickets",
+        "idx_tickets_tour_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_tickets_tour_id",
+        "n|idx|public.idx_tickets_tour_id",
+        "e|idx|public.idx_tickets_tour_id",
+        "n|rel|public.idx_tickets_tour_id"
+      ],
+      "reads": [
+        "n|tbl|public.tickets",
+        "n|sch|public",
+        "n|col|public.tickets.tour_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tours",
+        "idx_tours_schedule_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_tours_schedule_id",
+        "n|idx|public.idx_tours_schedule_id",
+        "e|idx|public.idx_tours_schedule_id",
+        "n|rel|public.idx_tours_schedule_id"
+      ],
+      "reads": [
+        "n|tbl|public.tours",
+        "n|sch|public",
+        "n|col|public.tours.schedule_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "users_roles",
+        "idx_users_roles_role_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_users_roles_role_id",
+        "n|idx|public.idx_users_roles_role_id",
+        "e|idx|public.idx_users_roles_role_id",
+        "n|rel|public.idx_users_roles_role_id"
+      ],
+      "reads": [
+        "n|tbl|public.users_roles",
+        "n|sch|public",
+        "n|col|public.users_roles.role_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "artworks"
+      ],
+      "writes": [
+        "s|fk|public.artworks.fk_artworks_location",
+        "n|fk|public.artworks.fk_artworks_location",
+        "e|fk|public.artworks.fk_artworks_location",
+        "n|con|public.artworks.fk_artworks_location"
+      ],
+      "reads": [
+        "n|tbl|public.artworks",
+        "n|sch|public",
+        "n|tbl|public.locations",
+        "n|sch|public",
+        "n|col|public.artworks.location_id",
+        "n|col|public.locations.id",
+        "e|uniqueness|public.locations.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "artworks"
+      ],
+      "writes": [
+        "s|fk|public.artworks.fk_artworks_owner_museum",
+        "n|fk|public.artworks.fk_artworks_owner_museum",
+        "e|fk|public.artworks.fk_artworks_owner_museum",
+        "n|con|public.artworks.fk_artworks_owner_museum"
+      ],
+      "reads": [
+        "n|tbl|public.artworks",
+        "n|sch|public",
+        "n|tbl|public.external_museums",
+        "n|sch|public",
+        "n|col|public.artworks.owner_museum_id",
+        "n|col|public.external_museums.id",
+        "e|uniqueness|public.external_museums.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "exhibitions_artworks"
+      ],
+      "writes": [
+        "s|fk|public.exhibitions_artworks.fk_exhibitions_artworks_exhibition",
+        "n|fk|public.exhibitions_artworks.fk_exhibitions_artworks_exhibition",
+        "e|fk|public.exhibitions_artworks.fk_exhibitions_artworks_exhibition",
+        "n|con|public.exhibitions_artworks.fk_exhibitions_artworks_exhibition"
+      ],
+      "reads": [
+        "n|tbl|public.exhibitions_artworks",
+        "n|sch|public",
+        "n|tbl|public.exhibitions",
+        "n|sch|public",
+        "n|col|public.exhibitions_artworks.exhibition_id",
+        "n|col|public.exhibitions.id",
+        "e|uniqueness|public.exhibitions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "exhibitions_artworks"
+      ],
+      "writes": [
+        "s|fk|public.exhibitions_artworks.fk_exhibitions_artworks_artwork",
+        "n|fk|public.exhibitions_artworks.fk_exhibitions_artworks_artwork",
+        "e|fk|public.exhibitions_artworks.fk_exhibitions_artworks_artwork",
+        "n|con|public.exhibitions_artworks.fk_exhibitions_artworks_artwork"
+      ],
+      "reads": [
+        "n|tbl|public.exhibitions_artworks",
+        "n|sch|public",
+        "n|tbl|public.artworks",
+        "n|sch|public",
+        "n|col|public.exhibitions_artworks.artwork_id",
+        "n|col|public.artworks.id",
+        "e|uniqueness|public.artworks.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "guides"
+      ],
+      "writes": [
+        "s|fk|public.guides.fk_guides_user",
+        "n|fk|public.guides.fk_guides_user",
+        "e|fk|public.guides.fk_guides_user",
+        "n|con|public.guides.fk_guides_user"
+      ],
+      "reads": [
+        "n|tbl|public.guides",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.guides.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "guides_languages"
+      ],
+      "writes": [
+        "s|fk|public.guides_languages.fk_guides_languages_guide",
+        "n|fk|public.guides_languages.fk_guides_languages_guide",
+        "e|fk|public.guides_languages.fk_guides_languages_guide",
+        "n|con|public.guides_languages.fk_guides_languages_guide"
+      ],
+      "reads": [
+        "n|tbl|public.guides_languages",
+        "n|sch|public",
+        "n|tbl|public.guides",
+        "n|sch|public",
+        "n|col|public.guides_languages.guide_id",
+        "n|col|public.guides.id",
+        "e|uniqueness|public.guides.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "guides_languages"
+      ],
+      "writes": [
+        "s|fk|public.guides_languages.fk_guides_languages_language",
+        "n|fk|public.guides_languages.fk_guides_languages_language",
+        "e|fk|public.guides_languages.fk_guides_languages_language",
+        "n|con|public.guides_languages.fk_guides_languages_language"
+      ],
+      "reads": [
+        "n|tbl|public.guides_languages",
+        "n|sch|public",
+        "n|tbl|public.languages",
+        "n|sch|public",
+        "n|col|public.guides_languages.language_id",
+        "n|col|public.languages.id",
+        "e|uniqueness|public.languages.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "loan_agreements"
+      ],
+      "writes": [
+        "s|fk|public.loan_agreements.fk_loan_agreements_external_museum",
+        "n|fk|public.loan_agreements.fk_loan_agreements_external_museum",
+        "e|fk|public.loan_agreements.fk_loan_agreements_external_museum",
+        "n|con|public.loan_agreements.fk_loan_agreements_external_museum"
+      ],
+      "reads": [
+        "n|tbl|public.loan_agreements",
+        "n|sch|public",
+        "n|tbl|public.external_museums",
+        "n|sch|public",
+        "n|col|public.loan_agreements.external_museum_id",
+        "n|col|public.external_museums.id",
+        "e|uniqueness|public.external_museums.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "loan_agreements"
+      ],
+      "writes": [
+        "s|fk|public.loan_agreements.fk_loan_agreements_exhibition",
+        "n|fk|public.loan_agreements.fk_loan_agreements_exhibition",
+        "e|fk|public.loan_agreements.fk_loan_agreements_exhibition",
+        "n|con|public.loan_agreements.fk_loan_agreements_exhibition"
+      ],
+      "reads": [
+        "n|tbl|public.loan_agreements",
+        "n|sch|public",
+        "n|tbl|public.exhibitions",
+        "n|sch|public",
+        "n|col|public.loan_agreements.exhibition_id",
+        "n|col|public.exhibitions.id",
+        "e|uniqueness|public.exhibitions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "loan_items"
+      ],
+      "writes": [
+        "s|fk|public.loan_items.fk_loan_items_loan_agreement",
+        "n|fk|public.loan_items.fk_loan_items_loan_agreement",
+        "e|fk|public.loan_items.fk_loan_items_loan_agreement",
+        "n|con|public.loan_items.fk_loan_items_loan_agreement"
+      ],
+      "reads": [
+        "n|tbl|public.loan_items",
+        "n|sch|public",
+        "n|tbl|public.loan_agreements",
+        "n|sch|public",
+        "n|col|public.loan_items.loan_agreement_id",
+        "n|col|public.loan_agreements.id",
+        "e|uniqueness|public.loan_agreements.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "loan_items"
+      ],
+      "writes": [
+        "s|fk|public.loan_items.fk_loan_items_artwork",
+        "n|fk|public.loan_items.fk_loan_items_artwork",
+        "e|fk|public.loan_items.fk_loan_items_artwork",
+        "n|con|public.loan_items.fk_loan_items_artwork"
+      ],
+      "reads": [
+        "n|tbl|public.loan_items",
+        "n|sch|public",
+        "n|tbl|public.artworks",
+        "n|sch|public",
+        "n|col|public.loan_items.artwork_id",
+        "n|col|public.artworks.id",
+        "e|uniqueness|public.artworks.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tickets"
+      ],
+      "writes": [
+        "s|fk|public.tickets.fk_tickets_exhibition",
+        "n|fk|public.tickets.fk_tickets_exhibition",
+        "e|fk|public.tickets.fk_tickets_exhibition",
+        "n|con|public.tickets.fk_tickets_exhibition"
+      ],
+      "reads": [
+        "n|tbl|public.tickets",
+        "n|sch|public",
+        "n|tbl|public.exhibitions",
+        "n|sch|public",
+        "n|col|public.tickets.exhibition_id",
+        "n|col|public.exhibitions.id",
+        "e|uniqueness|public.exhibitions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tickets"
+      ],
+      "writes": [
+        "s|fk|public.tickets.fk_tickets_ticket_type",
+        "n|fk|public.tickets.fk_tickets_ticket_type",
+        "e|fk|public.tickets.fk_tickets_ticket_type",
+        "n|con|public.tickets.fk_tickets_ticket_type"
+      ],
+      "reads": [
+        "n|tbl|public.tickets",
+        "n|sch|public",
+        "n|tbl|public.ticket_types",
+        "n|sch|public",
+        "n|col|public.tickets.ticket_type_id",
+        "n|col|public.ticket_types.id",
+        "e|uniqueness|public.ticket_types.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tickets"
+      ],
+      "writes": [
+        "s|fk|public.tickets.fk_tickets_tour",
+        "n|fk|public.tickets.fk_tickets_tour",
+        "e|fk|public.tickets.fk_tickets_tour",
+        "n|con|public.tickets.fk_tickets_tour"
+      ],
+      "reads": [
+        "n|tbl|public.tickets",
+        "n|sch|public",
+        "n|tbl|public.tours",
+        "n|sch|public",
+        "n|col|public.tickets.tour_id",
+        "n|col|public.tours.id",
+        "e|uniqueness|public.tours.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tours"
+      ],
+      "writes": [
+        "s|fk|public.tours.fk_tours_guide",
+        "n|fk|public.tours.fk_tours_guide",
+        "e|fk|public.tours.fk_tours_guide",
+        "n|con|public.tours.fk_tours_guide"
+      ],
+      "reads": [
+        "n|tbl|public.tours",
+        "n|sch|public",
+        "n|tbl|public.guides",
+        "n|sch|public",
+        "n|col|public.tours.guide_id",
+        "n|col|public.guides.id",
+        "e|uniqueness|public.guides.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tours"
+      ],
+      "writes": [
+        "s|fk|public.tours.fk_tours_schedule",
+        "n|fk|public.tours.fk_tours_schedule",
+        "e|fk|public.tours.fk_tours_schedule",
+        "n|con|public.tours.fk_tours_schedule"
+      ],
+      "reads": [
+        "n|tbl|public.tours",
+        "n|sch|public",
+        "n|tbl|public.schedules",
+        "n|sch|public",
+        "n|col|public.tours.schedule_id",
+        "n|col|public.schedules.id",
+        "e|uniqueness|public.schedules.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "users_roles"
+      ],
+      "writes": [
+        "s|fk|public.users_roles.fk_users_roles_user",
+        "n|fk|public.users_roles.fk_users_roles_user",
+        "e|fk|public.users_roles.fk_users_roles_user",
+        "n|con|public.users_roles.fk_users_roles_user"
+      ],
+      "reads": [
+        "n|tbl|public.users_roles",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.users_roles.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "users_roles"
+      ],
+      "writes": [
+        "s|fk|public.users_roles.fk_users_roles_role",
+        "n|fk|public.users_roles.fk_users_roles_role",
+        "e|fk|public.users_roles.fk_users_roles_role",
+        "n|con|public.users_roles.fk_users_roles_role"
+      ],
+      "reads": [
+        "n|tbl|public.users_roles",
+        "n|sch|public",
+        "n|tbl|public.roles",
+        "n|sch|public",
+        "n|col|public.users_roles.role_id",
+        "n|col|public.roles.id",
+        "e|uniqueness|public.roles.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "artworks",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "exhibitions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "exhibitions_artworks",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "external_museums",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "guides",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "guides_languages",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "languages",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "loan_agreements",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "loan_items",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "locations",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "roles",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "schedules",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "ticket_types",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tickets",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tours",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "users_roles",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "artworks_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "location_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "owner_museum_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "name",
+      "type": "varchar(200)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "type",
+      "type": "varchar(20)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "author",
+      "type": "varchar(150)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "conservation_status",
+      "type": "varchar(30)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "creation_year",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "display_date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "is_owned",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "insured_value",
+      "type": "numeric(12,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "artistic_movement",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "exhibitions_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions",
+      "name": "title",
+      "type": "varchar(200)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions",
+      "name": "type",
+      "type": "varchar(20)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions",
+      "name": "start_date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions",
+      "name": "end_date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions",
+      "name": "ticket_price",
+      "type": "numeric(10,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions_artworks",
+      "name": "exhibition_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions_artworks",
+      "name": "artwork_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "external_museums",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "external_museums_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "external_museums",
+      "name": "name",
+      "type": "varchar(150)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guides",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "guides_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guides",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guides",
+      "name": "names",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guides",
+      "name": "surnames",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guides_languages",
+      "name": "guide_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guides_languages",
+      "name": "language_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "languages",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "languages_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "languages",
+      "name": "tag",
+      "type": "varchar(30)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "loan_agreements_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "external_museum_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "exhibition_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "status",
+      "type": "varchar(20)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'requested'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "start_date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "end_date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "signed_at",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "loan_items",
+      "name": "loan_agreement_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "loan_items",
+      "name": "artwork_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "loan_items",
+      "name": "status",
+      "type": "varchar(20)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'requested'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "loan_items",
+      "name": "received_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "loan_items",
+      "name": "returned_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "locations",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "locations_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "locations",
+      "name": "name",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "locations",
+      "name": "type",
+      "type": "varchar(20)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "roles",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "roles_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "roles",
+      "name": "code",
+      "type": "varchar(30)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "roles",
+      "name": "name",
+      "type": "varchar(60)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "roles",
+      "name": "description",
+      "type": "varchar(200)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "schedules",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "schedules_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "schedules",
+      "name": "day",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "schedules",
+      "name": "start_time",
+      "type": "time",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "schedules",
+      "name": "end_time",
+      "type": "time",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "ticket_types",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "ticket_types_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "ticket_types",
+      "name": "tag",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "ticket_types",
+      "name": "discount_percentage",
+      "type": "numeric(5,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tickets_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "exhibition_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "ticket_type_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "tour_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "names",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "surnames",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "unit_price",
+      "type": "numeric(10,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "final_price",
+      "type": "numeric(10,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "purchased_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_TIMESTAMP",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "visit_date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tours",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tours_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tours",
+      "name": "guide_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tours",
+      "name": "schedule_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tours",
+      "name": "max_capacity",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "users_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "email",
+      "type": "varchar(150)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "password_hash",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "full_name",
+      "type": "varchar(200)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_TIMESTAMP",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "last_login_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users_roles",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users_roles",
+      "name": "role_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users_roles",
+      "name": "assigned_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "CURRENT_TIMESTAMP",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "idx_artworks_location_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "location_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "idx_artworks_owner_museum_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "owner_museum_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions_artworks",
+      "name": "idx_exhibitions_artworks_artwork_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "artwork_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "guides_languages",
+      "name": "idx_guides_languages_language_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "language_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "idx_loan_agreements_external_museum_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "external_museum_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "loan_items",
+      "name": "idx_loan_items_artwork_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "artwork_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "idx_tickets_exhibition_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "exhibition_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "idx_tickets_ticket_type_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "ticket_type_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "idx_tickets_tour_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tour_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tours",
+      "name": "idx_tours_schedule_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "schedule_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "users_roles",
+      "name": "idx_users_roles_role_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "role_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "fk_artworks_location",
+      "nameExplicit": true,
+      "columns": [
+        "location_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "locations",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "fk_artworks_owner_museum",
+      "nameExplicit": true,
+      "columns": [
+        "owner_museum_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "external_museums",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions_artworks",
+      "name": "fk_exhibitions_artworks_exhibition",
+      "nameExplicit": true,
+      "columns": [
+        "exhibition_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "exhibitions",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions_artworks",
+      "name": "fk_exhibitions_artworks_artwork",
+      "nameExplicit": true,
+      "columns": [
+        "artwork_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "artworks",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "guides",
+      "name": "fk_guides_user",
+      "nameExplicit": true,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "guides_languages",
+      "name": "fk_guides_languages_guide",
+      "nameExplicit": true,
+      "columns": [
+        "guide_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "guides",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "guides_languages",
+      "name": "fk_guides_languages_language",
+      "nameExplicit": true,
+      "columns": [
+        "language_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "languages",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "fk_loan_agreements_external_museum",
+      "nameExplicit": true,
+      "columns": [
+        "external_museum_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "external_museums",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "fk_loan_agreements_exhibition",
+      "nameExplicit": true,
+      "columns": [
+        "exhibition_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "exhibitions",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "loan_items",
+      "name": "fk_loan_items_loan_agreement",
+      "nameExplicit": true,
+      "columns": [
+        "loan_agreement_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "loan_agreements",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "loan_items",
+      "name": "fk_loan_items_artwork",
+      "nameExplicit": true,
+      "columns": [
+        "artwork_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "artworks",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "fk_tickets_exhibition",
+      "nameExplicit": true,
+      "columns": [
+        "exhibition_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "exhibitions",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "fk_tickets_ticket_type",
+      "nameExplicit": true,
+      "columns": [
+        "ticket_type_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "ticket_types",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "fk_tickets_tour",
+      "nameExplicit": true,
+      "columns": [
+        "tour_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "tours",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tours",
+      "name": "fk_tours_guide",
+      "nameExplicit": true,
+      "columns": [
+        "guide_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "guides",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tours",
+      "name": "fk_tours_schedule",
+      "nameExplicit": true,
+      "columns": [
+        "schedule_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "schedules",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "users_roles",
+      "name": "fk_users_roles_user",
+      "nameExplicit": true,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "users_roles",
+      "name": "fk_users_roles_role",
+      "nameExplicit": true,
+      "columns": [
+        "role_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "roles",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "pk_artworks",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions",
+      "name": "pk_exhibitions",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions_artworks",
+      "name": "pk_exhibitions_artworks",
+      "columns": [
+        "exhibition_id",
+        "artwork_id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "external_museums",
+      "name": "pk_external_museums",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "guides",
+      "name": "pk_guides",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "guides_languages",
+      "name": "pk_guides_languages",
+      "columns": [
+        "guide_id",
+        "language_id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "languages",
+      "name": "pk_languages",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "pk_loan_agreements",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "loan_items",
+      "name": "pk_loan_items",
+      "columns": [
+        "loan_agreement_id",
+        "artwork_id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "locations",
+      "name": "pk_locations",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "roles",
+      "name": "pk_roles",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "schedules",
+      "name": "pk_schedules",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "ticket_types",
+      "name": "pk_ticket_types",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "pk_tickets",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tours",
+      "name": "pk_tours",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "pk_users",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "users_roles",
+      "name": "pk_users_roles",
+      "columns": [
+        "user_id",
+        "role_id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "external_museums",
+      "name": "uq_external_museums_name",
+      "nameExplicit": true,
+      "columns": [
+        "name"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "guides",
+      "name": "uq_guides_user_id",
+      "nameExplicit": true,
+      "columns": [
+        "user_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "languages",
+      "name": "uq_languages_tag",
+      "nameExplicit": true,
+      "columns": [
+        "tag"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "uq_loan_agreements_exhibition_museum",
+      "nameExplicit": true,
+      "columns": [
+        "exhibition_id",
+        "external_museum_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "locations",
+      "name": "uq_locations_name",
+      "nameExplicit": true,
+      "columns": [
+        "name"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "roles",
+      "name": "uq_roles_code",
+      "nameExplicit": true,
+      "columns": [
+        "code"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "ticket_types",
+      "name": "uq_ticket_types_tag",
+      "nameExplicit": true,
+      "columns": [
+        "tag"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "tours",
+      "name": "uq_tours_guide_schedule",
+      "nameExplicit": true,
+      "columns": [
+        "guide_id",
+        "schedule_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "uq_users_email",
+      "nameExplicit": true,
+      "columns": [
+        "email"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "chk_artworks_type",
+      "value": "type IN ('painting', 'sculpture', 'photography')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "chk_artworks_creation_year",
+      "value": "creation_year BETWEEN 1 AND 9999",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "chk_artworks_insured_value",
+      "value": "insured_value >= 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "artworks",
+      "name": "chk_artworks_ownership",
+      "value": "(is_owned AND owner_museum_id IS NULL) OR (NOT is_owned AND owner_museum_id IS NOT NULL)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions",
+      "name": "chk_exhibitions_type",
+      "value": "type IN ('permanent', 'temporary')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions",
+      "name": "chk_exhibitions_ticket_price",
+      "value": "ticket_price >= 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "exhibitions",
+      "name": "chk_exhibitions_dates",
+      "value": "(type = 'permanent' AND start_date IS NULL AND end_date IS NULL) OR (type = 'temporary' AND start_date IS NOT NULL AND end_date IS NOT NULL AND end_date > start_date)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "chk_loan_agreements_status",
+      "value": "status IN ('requested', 'approved', 'rejected', 'formalized', 'closed')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "chk_loan_agreements_dates",
+      "value": "end_date > start_date",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "loan_agreements",
+      "name": "chk_loan_agreements_signed",
+      "value": "(status IN ('formalized', 'closed') AND signed_at IS NOT NULL) OR (status IN ('requested', 'approved', 'rejected') AND signed_at IS NULL)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "loan_items",
+      "name": "chk_loan_items_status",
+      "value": "status IN ('requested', 'in_transit', 'received', 'verified', 'returned', 'rejected')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "loan_items",
+      "name": "chk_loan_items_state_dates",
+      "value": "(status IN ('requested', 'in_transit', 'rejected') AND received_at IS NULL AND returned_at IS NULL) OR (status IN ('received', 'verified') AND received_at IS NOT NULL AND returned_at IS NULL) OR (status = 'returned' AND received_at IS NOT NULL AND returned_at IS NOT NULL AND returned_at >= received_at)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "locations",
+      "name": "chk_locations_type",
+      "value": "type IN ('room', 'vault')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "roles",
+      "name": "chk_roles_code",
+      "value": "code IN ('operator', 'curator', 'inventory_manager', 'guide')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "schedules",
+      "name": "chk_schedules_day",
+      "value": "day BETWEEN 1 AND 7",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "schedules",
+      "name": "chk_schedules_time",
+      "value": "end_time > start_time",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "ticket_types",
+      "name": "chk_ticket_types_discount",
+      "value": "discount_percentage BETWEEN 0 AND 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "tickets",
+      "name": "chk_tickets_prices",
+      "value": "unit_price >= 0 AND final_price >= 0 AND final_price <= unit_price",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "tours",
+      "name": "chk_tours_max_capacity",
+      "value": "max_capacity > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "chk_users_email_normalized",
+      "value": "email = lower(btrim(email)) AND email <> ''",
+      "entityType": "checks"
+    }
+  ]
+}

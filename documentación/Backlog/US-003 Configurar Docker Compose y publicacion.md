@@ -8,8 +8,8 @@ prioridad: Should
 justificacion_prioridad: "Permite entregar y evaluar el sistema de forma reproducible, pero no bloquea el desarrollo funcional local."
 estimacion: 3
 dependencias: [US-001, US-002]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 0
 creada: 2026-12-29
 ---
 
@@ -44,10 +44,10 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado Docker Compose configurado, cuando se ejecuta `docker compose up`, entonces inician la aplicación y PostgreSQL correctamente.
-- [ ] Dado el entorno levantado, cuando se accede desde un navegador a la URL del túnel, entonces la aplicación responde por HTTPS.
-- [ ] Dado un reinicio de los contenedores, cuando se consulta la base, entonces los datos persisten en el volumen.
-- [ ] Dado el repositorio, cuando se revisan sus archivos, entonces no contiene contraseñas ni tokens reales.
+- [x] Dado Docker Compose configurado, cuando se ejecuta `docker compose up`, entonces inician la aplicación y PostgreSQL correctamente.
+- [x] Dado el entorno levantado, cuando se accede desde un navegador a la URL del túnel, entonces la aplicación responde por HTTPS.
+- [x] Dado un reinicio de los contenedores, cuando se consulta la base, entonces los datos persisten en el volumen.
+- [x] Dado el repositorio, cuando se revisan sus archivos, entonces no contiene contraseñas ni tokens reales.
 
 ## Notas / riesgos / decisiones pendientes
 

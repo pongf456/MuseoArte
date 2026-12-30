@@ -11,10 +11,17 @@
             "id": "4770cc3be76dee06",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Backlog/US-002 Crear esquema migraciones y seed inicial.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
               "icon": "lucide-file",
-              "title": "Nueva pestaña"
+              "title": "US-002 Crear esquema migraciones y seed inicial"
             }
           }
         ]
@@ -186,11 +193,11 @@
   },
   "active": "4770cc3be76dee06",
   "lastOpenFiles": [
+    "Backlog/US-001 Configurar proyecto base.md",
     "Stack tecnológico.md",
     "Modelado del sistema.md",
     "Backlog/Product Backlog.md",
     "Backlog/Merged - Product Backlog.md",
-    "Backlog/US-001 Configurar proyecto base.md",
     "Backlog/Merged - US-001 Configurar proyecto base.md",
     "Diccionario de datos.md",
     "Introducción.md",

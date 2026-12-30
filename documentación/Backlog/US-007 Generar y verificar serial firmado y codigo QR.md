@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Todo boleto emitido debe tener un serial verificable y un QR; es requisito para comprobantes y para la validación por QR de U49."
 estimacion: 5
 dependencias: [US-002]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 0
 creada: 2026-12-29
 ---
 
@@ -45,11 +45,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un boleto emitido, cuando se genera dos veces su serial, entonces el valor es idéntico en ambos casos.
-- [ ] Dado el código QR generado, cuando se decodifica, entonces su contenido es exactamente el serial del boleto.
-- [ ] Dado un serial válido, cuando se verifica con el boleto correspondiente, entonces el sistema acepta la firma y devuelve los metadatos.
-- [ ] Dado un serial con un solo carácter alterado, cuando se verifica, entonces el sistema lo rechaza.
-- [ ] Dado el contenido del QR, cuando se inspecciona, entonces no contiene nombres, apellidos ni otros metadatos en texto legible.
+- [x] Dado un boleto emitido, cuando se genera dos veces su serial, entonces el valor es idéntico en ambos casos.
+- [x] Dado el código QR generado, cuando se decodifica, entonces su contenido es exactamente el serial del boleto.
+- [x] Dado un serial válido, cuando se verifica con el boleto correspondiente, entonces el sistema acepta la firma y devuelve los metadatos.
+- [x] Dado un serial con un solo carácter alterado, cuando se verifica, entonces el sistema lo rechaza.
+- [x] Dado el contenido del QR, cuando se inspecciona, entonces no contiene nombres, apellidos ni otros metadatos en texto legible.
 
 ## Notas / riesgos / decisiones pendientes
 
