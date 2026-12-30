@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Es la puerta de entrada al backoffice y habilita todas las operaciones internas con control por roles."
 estimacion: 3
 dependencias: [US-002, US-004, US-005]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 1
 creada: 2026-12-29
 ---
 
@@ -47,11 +47,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un usuario activo con credenciales válidas, cuando se autentica, entonces accede a `/admin` y ve el menú de sus roles.
-- [ ] Dado un usuario con contraseña incorrecta o inexistente, cuando intenta ingresar, entonces recibe un error genérico sin revelar si el correo existe.
-- [ ] Dado un usuario inactivo, cuando intenta ingresar, entonces el acceso es rechazado.
-- [ ] Dado un inicio de sesión exitoso, cuando se inspecciona la cookie, entonces es `httpOnly`, `Secure` y `SameSite`, y contiene un JWT firmado.
-- [ ] Dado un inicio de sesión exitoso, cuando se revisa `users.last_login_at`, entonces se actualizó con la fecha y hora actual.
+- [x] Dado un usuario activo con credenciales válidas, cuando se autentica, entonces accede a `/admin` y ve el menú de sus roles.
+- [x] Dado un usuario con contraseña incorrecta o inexistente, cuando intenta ingresar, entonces recibe un error genérico sin revelar si el correo existe.
+- [x] Dado un usuario inactivo, cuando intenta ingresar, entonces el acceso es rechazado.
+- [x] Dado un inicio de sesión exitoso, cuando se inspecciona la cookie, entonces es `httpOnly`, `Secure` y `SameSite`, y contiene un JWT firmado.
+- [x] Dado un inicio de sesión exitoso, cuando se revisa `users.last_login_at`, entonces se actualizó con la fecha y hora actual.
 
 ## Notas / riesgos / decisiones pendientes
 

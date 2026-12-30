@@ -1,4 +1,4 @@
-// Valida al arrancar el servidor que exista el secreto de firma de seriales.
+// Valida al arrancar el servidor que existan los secretos de firma.
 // Se omite durante `next build` para no romper la compilación sin variables de entorno.
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
@@ -8,4 +8,9 @@ export async function register() {
     "./modules/ventas/adapters/firmador-hmac"
   );
   validarSecretoFirmaSerial();
+
+  const { validarSecretoSesion } = await import(
+    "./modules/identidad/adapters/token-sesion"
+  );
+  validarSecretoSesion();
 }

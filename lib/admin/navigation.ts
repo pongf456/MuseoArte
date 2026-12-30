@@ -15,13 +15,9 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react"
+import { ROLES_SISTEMA } from "@/modules/identidad/domain/usuario"
 
-export const ADMIN_ROLES = [
-  "operator",
-  "curator",
-  "inventory_manager",
-  "guide",
-] as const
+export const ADMIN_ROLES = ROLES_SISTEMA
 
 export type AdminRole = (typeof ADMIN_ROLES)[number]
 
@@ -150,25 +146,39 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   },
 ]
 
-export function isAdminRole(value: string | null | undefined): value is AdminRole {
-  return typeof value === "string" && (ADMIN_ROLES as readonly string[]).includes(value)
-}
-
-/** Devuelve el rol activo; en producción ignora siempre el parámetro de URL. */
-export function resolveAdminRole(
+export function isAdminRole(
   value: string | null | undefined,
-  isDevelopment: boolean
-): AdminRole | null {
-  if (!isDevelopment) return null
-  return isAdminRole(value) ? value : null
+): value is AdminRole {
+  return (
+    typeof value === "string" &&
+    (ADMIN_ROLES as readonly string[]).includes(value)
+  )
 }
 
-/** El panel siempre existe; el resto de secciones depende del rol activo. */
-export function getNavItems(role: AdminRole | null): AdminNavItem[] {
-  if (!role) {
+/**
+ * Secciones permitidas por los roles del usuario. Sin roles solo queda el Panel.
+ * Si varios roles comparten la misma ruta se muestra una sola vez.
+ */
+export function getNavItems(
+  roles: AdminRole | readonly AdminRole[] | null | undefined,
+): AdminNavItem[] {
+  const activos: readonly AdminRole[] = roles
+    ? Array.isArray(roles)
+      ? roles
+      : [roles as AdminRole]
+    : []
+
+  if (activos.length === 0) {
     return ADMIN_NAV_ITEMS.filter((item) => item.href === "/admin")
   }
-  return ADMIN_NAV_ITEMS.filter((item) => item.roles.includes(role))
+
+  const vistos = new Set<string>()
+  return ADMIN_NAV_ITEMS.filter((item) => {
+    const permitido = item.roles.some((rol) => activos.includes(rol))
+    if (!permitido || vistos.has(item.href)) return false
+    vistos.add(item.href)
+    return true
+  })
 }
 
 export function isActiveHref(pathname: string, href: string): boolean {

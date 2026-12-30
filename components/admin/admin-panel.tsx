@@ -12,18 +12,19 @@ import { useAdminSession } from "@/components/admin/admin-session"
 import { ROLE_LABELS, getNavItems } from "@/lib/admin/navigation"
 
 function AdminPanel() {
-  const { role, roleParam, isDevelopment } = useAdminSession()
-  const sections = getNavItems(role).filter((item) => item.href !== "/admin")
+  const { usuario, roles } = useAdminSession()
+  const sections = getNavItems(roles).filter((item) => item.href !== "/admin")
 
   return (
     <div className="flex max-w-5xl flex-col gap-8">
       <header className="flex flex-col gap-2">
         <h1 className="font-heading text-3xl font-semibold">Panel</h1>
-        {role ? (
+        {roles.length > 0 ? (
           <p className="text-muted-foreground">
-            Accesos disponibles para el rol{" "}
+            Hola, {usuario.fullName}. Accesos disponibles para{" "}
+            {roles.length === 1 ? "el rol" : "los roles"}{" "}
             <span className="font-medium text-foreground">
-              {ROLE_LABELS[role]}
+              {roles.map((role) => ROLE_LABELS[role]).join(", ")}
             </span>
             .
           </p>
@@ -34,7 +35,7 @@ function AdminPanel() {
         )}
       </header>
 
-      {!role && (
+      {roles.length === 0 && (
         <Card role="status" className="border border-accent/40 bg-muted/50 ring-0">
           <CardHeader className="flex flex-row items-start gap-3">
             <CircleAlert
@@ -44,32 +45,8 @@ function AdminPanel() {
             <div className="flex flex-col gap-1.5">
               <CardTitle>Rol no reconocido</CardTitle>
               <CardDescription>
-                {isDevelopment ? (
-                  <>
-                    {roleParam
-                      ? `El rol «${roleParam}» no es válido. `
-                      : ""}
-                    En desarrollo puedes elegir un rol añadiendo{" "}
-                    <code className="rounded bg-background px-1 py-0.5 font-mono text-xs">
-                      ?rol=operator
-                    </code>
-                    ,{" "}
-                    <code className="rounded bg-background px-1 py-0.5 font-mono text-xs">
-                      ?rol=curator
-                    </code>
-                    ,{" "}
-                    <code className="rounded bg-background px-1 py-0.5 font-mono text-xs">
-                      ?rol=inventory_manager
-                    </code>{" "}
-                    o{" "}
-                    <code className="rounded bg-background px-1 py-0.5 font-mono text-xs">
-                      ?rol=guide
-                    </code>{" "}
-                    a la URL.
-                  </>
-                ) : (
-                  "Inicia sesión para acceder a las secciones de tu rol."
-                )}
+                Tu cuenta no tiene roles asignados para acceder a las secciones
+                del backoffice. Contacta al administrador.
               </CardDescription>
             </div>
           </CardHeader>
@@ -88,7 +65,7 @@ function AdminPanel() {
             {sections.map((item) => {
               const Icon = item.icon
               return (
-                <li key={item.href}>
+                <li key={`${item.href}-${item.label}`}>
                   <Link
                     href={item.href}
                     className="group block h-full rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"

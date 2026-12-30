@@ -3,7 +3,6 @@ import {
   getNavItems,
   isActiveHref,
   isAdminRole,
-  resolveAdminRole,
 } from "./navigation"
 
 describe("navegación del backoffice", () => {
@@ -51,6 +50,19 @@ describe("navegación del backoffice", () => {
 
   it("sin rol solo deja el Panel", () => {
     expect(getNavItems(null).map((item) => item.label)).toEqual(["Panel"])
+    expect(getNavItems([]).map((item) => item.label)).toEqual(["Panel"])
+  })
+
+  it("combina secciones de varios roles sin rutas duplicadas", () => {
+    const items = getNavItems(["operator", "guide"])
+    expect(items.map((item) => item.label)).toContain("Taquilla")
+    expect(items.map((item) => item.label)).toContain("Mis visitas")
+
+    const conUbicaciones = getNavItems(["curator", "inventory_manager"])
+    const rutas = conUbicaciones.filter(
+      (item) => item.href === "/admin/ubicaciones"
+    )
+    expect(rutas).toHaveLength(1)
   })
 
   it("valida roles conocidos", () => {
@@ -58,13 +70,6 @@ describe("navegación del backoffice", () => {
     expect(isAdminRole("guide")).toBe(true)
     expect(isAdminRole("desconocido")).toBe(false)
     expect(isAdminRole(null)).toBe(false)
-  })
-
-  it("resuelve el rol solo en desarrollo", () => {
-    expect(resolveAdminRole("operator", true)).toBe("operator")
-    expect(resolveAdminRole("desconocido", true)).toBeNull()
-    expect(resolveAdminRole(null, true)).toBeNull()
-    expect(resolveAdminRole("operator", false)).toBeNull()
   })
 
   it("detecta la ruta activa", () => {

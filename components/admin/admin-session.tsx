@@ -1,30 +1,28 @@
 "use client"
 
 import { createContext, useContext, type ReactNode } from "react"
-import { useSearchParams } from "next/navigation"
-import {
-  resolveAdminRole,
-  type AdminRole,
-} from "@/lib/admin/navigation"
+import type { AdminRole } from "@/lib/admin/navigation"
+
+export type UsuarioAdmin = {
+  id: number
+  email: string
+  fullName: string
+}
 
 type AdminSessionValue = {
-  role: AdminRole | null
-  /** Valor crudo de `?rol=` en desarrollo; null en producción. */
-  roleParam: string | null
-  isDevelopment: boolean
+  usuario: UsuarioAdmin
+  roles: AdminRole[]
 }
 
 const AdminSessionContext = createContext<AdminSessionValue | null>(null)
 
-// shortcut: rol tomado de ?rol= solo en desarrollo; sustituir por sesión JWT en US-008/US-009.
-function AdminSessionProvider({ children }: { children: ReactNode }) {
-  const searchParams = useSearchParams()
-  const isDevelopment = process.env.NODE_ENV !== "production"
-  const roleParam = isDevelopment ? searchParams.get("rol") : null
-  const role = resolveAdminRole(roleParam, isDevelopment)
-
+function AdminSessionProvider({
+  usuario,
+  roles,
+  children,
+}: AdminSessionValue & { children: ReactNode }) {
   return (
-    <AdminSessionContext.Provider value={{ role, roleParam, isDevelopment }}>
+    <AdminSessionContext.Provider value={{ usuario, roles }}>
       {children}
     </AdminSessionContext.Provider>
   )

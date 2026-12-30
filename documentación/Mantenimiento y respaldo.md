@@ -82,4 +82,4 @@ Procedimiento general:
 | Administrador de la base de datos | Restringir el acceso a `users` y `users_roles` y resguardar los hashes de contraseña. |
 | Desarrollador / equipo del proyecto | Solicitar un respaldo manual antes de cambios estructurales. |
 
-> Nota: el esquema se encuentra en `database/schema.sql` e incluye las 17 tablas (las 14 de negocio más `roles`, `users` y `users_roles`). El catálogo de roles se carga con `database/seed.sql`; el primer usuario y los catálogos por defecto (3 tipos de entrada e idiomas) se incorporarán a los scripts de seeding en el Sprint 0 de la fase 5, junto con la inicialización de la instancia y la configuración definitiva del entorno de ejecución.
+> Nota: el esquema se encuentra en `database/schema.sql` e incluye las 17 tablas (las 14 de negocio más `roles`, `users` y `users_roles`). El catálogo de roles se carga con `database/seed.sql`; el primer usuario y los catálogos por defecto (3 tipos de entrada e idiomas) se cargan con el seed idempotente del Sprint 0 de la fase 5 (`database/seed.ts`, Drizzle ORM), junto con la inicialización de la instancia y la configuración definitiva del entorno de ejecución (Docker Compose).

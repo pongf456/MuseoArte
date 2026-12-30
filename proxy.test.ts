@@ -1,0 +1,92 @@
+// @vitest-environment node
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { NextRequest } from "next/server"
+import { firmarTokenSesion, NOMBRE_COOKIE_SESION } from "@/modules/identidad/adapters/token-sesion"
+import type { UsuarioSesion } from "@/modules/identidad/domain/usuario"
+import { proxy } from "./proxy"
+
+const secretoOriginal = process.env.SESSION_SECRET
+
+function peticion(ruta: string, token?: string) {
+  const headers = new Headers()
+  if (token) headers.set("cookie", `${NOMBRE_COOKIE_SESION}=${token}`)
+  return new NextRequest(new URL(ruta, "http://localhost"), { headers })
+}
+
+async function tokenDe(roles: UsuarioSesion["roles"]) {
+  return firmarTokenSesion({
+    id: 1,
+    email: "usuario@museoarte.local",
+    fullName: "Usuario",
+    roles,
+  })
+}
+
+describe("proxy de sesión y roles", () => {
+  beforeEach(() => {
+    process.env.SESSION_SECRET = "secreto-de-prueba"
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+    if (secretoOriginal === undefined) delete process.env.SESSION_SECRET
+    else process.env.SESSION_SECRET = secretoOriginal
+  })
+
+  it("sin sesión redirige al login", async () => {
+    const res = await proxy(peticion("/admin/taquilla"))
+    expect(res.status).toBe(307)
+    expect(res.headers.get("location")).toBe("http://localhost/admin/login")
+  })
+
+  it("con token inválido redirige al login", async () => {
+    const res = await proxy(peticion("/admin/taquilla", "token-invalido"))
+    expect(res.headers.get("location")).toBe("http://localhost/admin/login")
+  })
+
+  it("con sesión expirada redirige al login", async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date("2026-01-01T00:00:00Z"))
+    const token = await tokenDe(["operator"])
+    vi.setSystemTime(new Date("2026-01-01T09:00:00Z"))
+
+    const res = await proxy(peticion("/admin/taquilla", token))
+    expect(res.headers.get("location")).toBe("http://localhost/admin/login")
+  })
+
+  it("con sesión y rol permitido deja pasar", async () => {
+    const token = await tokenDe(["operator"])
+    const res = await proxy(peticion("/admin/taquilla", token))
+    expect(res.status).toBe(200)
+    expect(res.headers.get("x-middleware-next")).toBe("1")
+  })
+
+  it("con sesión y rol no permitido redirige a acceso denegado", async () => {
+    const token = await tokenDe(["operator"])
+    const res = await proxy(peticion("/admin/convenios", token))
+    expect(res.status).toBe(307)
+    expect(res.headers.get("location")).toBe(
+      "http://localhost/admin/acceso-denegado?ruta=%2Fadmin%2Fconvenios",
+    )
+  })
+
+  it("permite el panel con cualquier rol y varios roles", async () => {
+    const token = await tokenDe(["operator", "curator"])
+    const panel = await proxy(peticion("/admin", token))
+    expect(panel.status).toBe(200)
+
+    const convenios = await proxy(peticion("/admin/convenios", token))
+    expect(convenios.status).toBe(200)
+  })
+
+  it("con sesión válida en el login redirige al panel", async () => {
+    const token = await tokenDe(["guide"])
+    const res = await proxy(peticion("/admin/login", token))
+    expect(res.headers.get("location")).toBe("http://localhost/admin")
+  })
+
+  it("sin sesión permite ver el login", async () => {
+    const res = await proxy(peticion("/admin/login"))
+    expect(res.status).toBe(200)
+  })
+})

@@ -1,17 +1,19 @@
 import { fireEvent, render, screen, within } from "@testing-library/react"
 import type { AnchorHTMLAttributes, ReactNode } from "react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import type { AdminRole } from "@/lib/admin/navigation"
 import { AdminPanel } from "./admin-panel"
 import { AdminSessionProvider } from "./admin-session"
 import { AdminShell } from "./admin-shell"
 
 let mockPathname = "/admin"
-let mockRoleParam: string | null = null
 
 vi.mock("next/navigation", () => ({
   usePathname: () => mockPathname,
-  useSearchParams: () =>
-    new URLSearchParams(mockRoleParam ? { rol: mockRoleParam } : {}),
+}))
+
+vi.mock("@/app/admin/cerrar-sesion-action", () => ({
+  cerrarSesionAction: vi.fn(),
 }))
 
 vi.mock("next/link", () => ({
@@ -26,16 +28,23 @@ vi.mock("next/link", () => ({
   ),
 }))
 
-function renderWithSession(ui: ReactNode) {
+const usuario = {
+  id: 1,
+  email: "admin@museoarte.local",
+  fullName: "Administrador",
+}
+
+function renderWithSession(ui: ReactNode, roles: AdminRole[] = ["operator"]) {
   return render(
-    <AdminSessionProvider>{ui}</AdminSessionProvider>
+    <AdminSessionProvider usuario={usuario} roles={roles}>
+      {ui}
+    </AdminSessionProvider>
   )
 }
 
 describe("AdminShell", () => {
   beforeEach(() => {
     mockPathname = "/admin"
-    mockRoleParam = "operator"
   })
 
   it("muestra solo las secciones del rol activo", () => {
@@ -56,6 +65,33 @@ describe("AdminShell", () => {
       within(nav).queryByRole("link", { name: "Obras" })
     ).toBeNull()
     expect(screen.getByText("Contenido")).toBeTruthy()
+  })
+
+  it("muestra el nombre y correo del usuario en el encabezado", () => {
+    renderWithSession(
+      <AdminShell>
+        <p>Contenido</p>
+      </AdminShell>
+    )
+
+    expect(screen.getByText("Administrador")).toBeTruthy()
+    expect(screen.getByText("admin@museoarte.local")).toBeTruthy()
+  })
+
+  it("combina las secciones de varios roles", () => {
+    renderWithSession(
+      <AdminShell>
+        <p>Contenido</p>
+      </AdminShell>,
+      ["operator", "guide"]
+    )
+
+    const nav = screen.getByRole("navigation", {
+      name: "Navegación del backoffice",
+    })
+    expect(within(nav).getByRole("link", { name: "Taquilla" })).toBeTruthy()
+    expect(within(nav).getByRole("link", { name: "Mis visitas" })).toBeTruthy()
+    expect(within(nav).queryByRole("link", { name: "Obras" })).toBeNull()
   })
 
   it("marca la sección activa con aria-current", () => {
@@ -111,18 +147,20 @@ describe("AdminShell", () => {
     ).toBe("false")
   })
 
-  it("muestra el aviso cuando el rol no es reconocido", () => {
-    mockRoleParam = "desconocido"
-    renderWithSession(<AdminPanel />)
+  it("muestra el botón Cerrar sesión en un formulario accesible", () => {
+    renderWithSession(
+      <AdminShell>
+        <p>Contenido</p>
+      </AdminShell>
+    )
 
-    expect(screen.getByText("Rol no reconocido")).toBeTruthy()
-    expect(screen.getByText(/no es válido/)).toBeTruthy()
-    expect(screen.queryByText("Accesos directos")).toBeNull()
+    const boton = screen.getByRole("button", { name: "Cerrar sesión" })
+    expect(boton.getAttribute("type")).toBe("submit")
+    expect(boton.closest("form")).toBeTruthy()
   })
 
-  it("muestra el aviso cuando no hay rol", () => {
-    mockRoleParam = null
-    renderWithSession(<AdminPanel />)
+  it("muestra el aviso cuando la sesión no tiene roles", () => {
+    renderWithSession(<AdminPanel />, [])
 
     expect(screen.getByText("Rol no reconocido")).toBeTruthy()
     expect(screen.getByText(/No hay un rol activo/)).toBeTruthy()
@@ -130,10 +168,10 @@ describe("AdminShell", () => {
   })
 
   it("renderiza los accesos del rol Curador en el panel", () => {
-    mockRoleParam = "curator"
-    renderWithSession(<AdminPanel />)
+    renderWithSession(<AdminPanel />, ["curator"])
 
     expect(screen.getByRole("heading", { name: "Panel" })).toBeTruthy()
+    expect(screen.getByText(/Hola, Administrador/)).toBeTruthy()
     expect(screen.getByRole("link", { name: /Museos externos/ })).toBeTruthy()
     expect(screen.getByRole("link", { name: /Convenios/ })).toBeTruthy()
     expect(screen.queryByRole("link", { name: /Taquilla/ })).toBeNull()

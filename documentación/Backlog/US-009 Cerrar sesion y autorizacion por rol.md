@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Protege las secciones y acciones administrativas según los cuatro roles definidos y permite finalizar la sesión."
 estimacion: 3
 dependencias: [US-008]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 1
 creada: 2026-12-29
 ---
 
@@ -44,11 +44,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un usuario autenticado, cuando cierra sesión, entonces la cookie se elimina y es redirigido a `/admin/login`.
-- [ ] Dado un visitante sin sesión, cuando intenta abrir cualquier ruta `/admin/*` protegida, entonces es redirigido al login.
-- [ ] Dado un usuario con rol Operador, cuando intenta acceder a una ruta de Curador, entonces el acceso es denegado.
-- [ ] Dado un rol que no corresponde a una acción de servidor, cuando se invoca directamente, entonces el servidor la rechaza.
-- [ ] Dado un usuario autenticado, cuando navega por el backoffice, entonces solo ve las secciones de sus roles.
+- [x] Dado un usuario autenticado, cuando cierra sesión, entonces la cookie se elimina y es redirigido a `/admin/login`.
+- [x] Dado un visitante sin sesión, cuando intenta abrir cualquier ruta `/admin/*` protegida, entonces es redirigido al login.
+- [x] Dado un usuario con rol Operador, cuando intenta acceder a una ruta de Curador, entonces el acceso es denegado.
+- [x] Dado un rol que no corresponde a una acción de servidor, cuando se invoca directamente, entonces el servidor la rechaza.
+- [x] Dado un usuario autenticado, cuando navega por el backoffice, entonces solo ve las secciones de sus roles.
 
 ## Notas / riesgos / decisiones pendientes
 

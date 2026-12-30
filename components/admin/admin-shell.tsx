@@ -3,7 +3,8 @@
 import { useEffect, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { MenuIcon, XIcon } from "lucide-react"
+import { LogOutIcon, MenuIcon, XIcon } from "lucide-react"
+import { cerrarSesionAction } from "@/app/admin/cerrar-sesion-action"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { useAdminSession } from "@/components/admin/admin-session"
@@ -16,9 +17,9 @@ import { cn } from "@/lib/utils"
 
 function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
-  const { role } = useAdminSession()
+  const { usuario, roles } = useAdminSession()
   const [menuOpen, setMenuOpen] = useState(false)
-  const items = getNavItems(role)
+  const items = getNavItems(roles)
 
   useEffect(() => {
     if (!menuOpen) return
@@ -60,11 +61,33 @@ function AdminShell({ children }: { children: ReactNode }) {
           Backoffice
         </Badge>
         <div className="ml-auto flex items-center gap-2">
-          {role ? (
-            <Badge variant="outline">{ROLE_LABELS[role]}</Badge>
+          <div className="hidden flex-col items-end leading-tight sm:flex">
+            <span className="text-sm font-medium">{usuario.fullName}</span>
+            <span className="text-xs text-muted-foreground">
+              {usuario.email}
+            </span>
+          </div>
+          {roles.length > 0 ? (
+            roles.map((role) => (
+              <Badge key={role} variant="outline" className="hidden md:inline-flex">
+                {ROLE_LABELS[role]}
+              </Badge>
+            ))
           ) : (
             <Badge variant="outline">Sin rol</Badge>
           )}
+          <form action={cerrarSesionAction}>
+            <Button
+              type="submit"
+              variant="ghost"
+              size="sm"
+              aria-label="Cerrar sesión"
+            >
+              <LogOutIcon aria-hidden="true" />
+              <span className="hidden sm:inline">Cerrar sesión</span>
+              <span className="sr-only sm:hidden">Cerrar sesión</span>
+            </Button>
+          </form>
         </div>
       </header>
 

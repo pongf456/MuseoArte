@@ -17,7 +17,7 @@ El museo organiza **exposiciones temporales** que agrupan **obras propias** y **
 - [x] Identificar las claves foráneas y nuevas relaciones generadas
 - [x] Representar en forma de tablas el resultado obtenido (usaré ERD Crow's foot)
 - [x] Realizar el diccionario de datos
-- [x] Implementar el SGDB en PostgreSQL *(esquema definido en `database/schema.sql`; la instancia se inicializa en el Sprint 0 de la fase 5)*
+- [x] Implementar el SGDB en PostgreSQL *(esquema definido en `database/schema.sql`; inicializado en el Sprint 0 de la fase 5 con Drizzle ORM y Docker Compose)*
 - [x] Llenar la tabla con datos para luego ser visualizados (seeding) *(completado en el Sprint 0 de la fase 5 con Drizzle ORM y seed idempotente)*
 - [x] Realizar el diagrama de DB usando Graphical Query Builder *(no se utilizará esta herramienta)*
 - [x] Generar los scripts de la base de datos

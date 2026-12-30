@@ -1,2 +1,9 @@
-// Dominio de identidad: entidades y reglas de negocio sin dependencias de UI ni persistencia.
-export {};
+// Dominio de identidad: entidades y reglas del usuario y sus roles.
+export type { RolSistema, Usuario, UsuarioSesion } from "./usuario"
+export {
+  ROLES_SISTEMA,
+  aUsuarioSesion,
+  esRolSistema,
+  filtrarRolesValidos,
+  normalizarEmail,
+} from "./usuario"
