@@ -46,6 +46,51 @@ export function validarVariableRequerida(
   return valor!
 }
 
+const CARACTERES_RESERVADOS_CLAVE = /[@:+/#]/
+
+function errorDatabaseUrl(motivo: string): Error {
+  return new Error(
+    `DATABASE_URL no es una URL de conexión válida (${motivo}). Los caracteres reservados de la contraseña deben ir percent-encoded: @→%40, :→%3A, /→%2F, #→%23, +→%2B`,
+  )
+}
+
+export function validarDatabaseUrl(
+  valor: string | undefined,
+): string | undefined {
+  const recortado = valor?.trim() ?? ""
+  if (recortado.length === 0) return undefined
+
+  let url: URL
+  try {
+    url = new URL(recortado)
+  } catch {
+    throw errorDatabaseUrl("no se puede parsear")
+  }
+  if (url.protocol !== "postgres:" && url.protocol !== "postgresql:") {
+    throw errorDatabaseUrl("el protocolo debe ser postgres:// o postgresql://")
+  }
+  if (!url.username) throw errorDatabaseUrl("falta el usuario")
+  if (!url.password) throw errorDatabaseUrl("falta la contraseña")
+  if (!url.hostname) throw errorDatabaseUrl("falta el host")
+  if (!url.port) throw errorDatabaseUrl("falta el puerto")
+  if (!url.pathname || url.pathname === "/") {
+    throw errorDatabaseUrl("falta el nombre de la base de datos")
+  }
+
+  // `new URL` normaliza @ y : crudos dentro de la contraseña; hay que detectarlos
+  // en la cadena original porque el parser de conexión de Postgres sí falla.
+  const resto = recortado.slice(recortado.indexOf("://") + 3)
+  const autoridad = resto.split(/[/?#]/, 1)[0]
+  const credenciales = autoridad.slice(0, autoridad.lastIndexOf("@"))
+  const separador = credenciales.indexOf(":")
+  const claveCruda = separador >= 0 ? credenciales.slice(separador + 1) : ""
+  if (CARACTERES_RESERVADOS_CLAVE.test(claveCruda)) {
+    throw errorDatabaseUrl("la contraseña contiene caracteres reservados sin codificar")
+  }
+
+  return valor!
+}
+
 export function validarSecreto(
   valor: string | undefined,
   variable: string,

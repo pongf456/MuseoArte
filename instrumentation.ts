@@ -4,10 +4,12 @@ export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   if (process.env.NEXT_PHASE === "phase-production-build") return;
 
-  const { validarVariableRequerida } = await import(
+  const { validarDatabaseUrl, validarVariableRequerida } = await import(
     "./lib/seguridad/secretos"
   );
-  validarVariableRequerida(process.env.DATABASE_URL, "DATABASE_URL");
+  validarDatabaseUrl(
+    validarVariableRequerida(process.env.DATABASE_URL, "DATABASE_URL"),
+  );
 
   const { validarSecretoFirmaSerial } = await import(
     "./modules/ventas/adapters/firmador-hmac"

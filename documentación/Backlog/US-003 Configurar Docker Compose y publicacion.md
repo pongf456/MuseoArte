@@ -53,3 +53,4 @@ creada: 2026-12-29
 
 - La publicación depende de una cuenta y dominio de Cloudflare configurados.
 - Se aplica el plan de respaldo y mantenimiento documentado en `Mantenimiento y respaldo.md`.
+- `DATABASE_URL` no se escribe en el `.env` para Docker Compose: `POSTGRES_PASSWORD` se guarda en claro y el entrypoint de los contenedores (`docker/entrypoint.sh` + `scripts/construir-database-url.mjs`) construye la URL con percent-encoding a partir de `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_HOST` y `POSTGRES_PORT`. Así contraseñas generadas con `openssl rand -base64 24` (que incluyen `+`, `/`, `=`) no rompen la conexión. Una `DATABASE_URL` escrita a mano (desarrollo local) debe ir percent-encoded y se valida al arrancar.
