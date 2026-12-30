@@ -1,3 +1,20 @@
+<!-- BEGIN:repo-guidance -->
+
+## Repo-specific guidance (MuseoArte)
+
+- Academic museum system (Spanish-language domain/docs). Current code is the bare create-next-app scaffold; `documentación/` (especially `Stack tecnológico.md`, `Diseño de la DB.md`, `Modelado del sistema.md`) describes the **target** design, not implemented code. Read it before modeling features.
+- Package manager is **pnpm** (`pnpm@12.4.1`). Use `pnpm`, not npm/yarn. `pnpm-workspace.yaml` sets `allowBuilds` with `argon2: false` and `sharp: false`; don't assume native postinstall builds run.
+- Commands: `pnpm dev`, `pnpm build`, `pnpm lint` (ESLint only), `pnpm test` (Vitest, jsdom, watch mode — use `pnpm test --run` for CI-style runs; single file/name: `pnpm vitest run <file> -t "<text>"`). There is no typecheck script: `pnpm exec tsc --noEmit`. No CI workflows exist.
+- TypeScript path alias `@/*` maps to the **repo root** (`./*`), not `src/`. App Router lives in `app/`, shadcn/ui in `components/ui/`, helpers in `lib/`.
+- UI stack is **Base UI** (`@base-ui/react`), not Radix, via shadcn `base-nova` style (`components.json`). `lib/utils.ts` re-exports `cn` from the `cn` package. Tailwind v4 has no config file; CSS is loaded through `@tailwindcss/turbopack` in `next.config.ts` (`turbopack.rules`).
+- Database: PostgreSQL schema/seed are raw SQL in `database/schema.sql` and `database/seed.sql` (apply with `psql -U <user> -d museoarte -f ...`). Drizzle ORM/drizzle-kit are installed, but no Drizzle schema/config or repositories exist yet.
+- Installed key libs (some not yet used): `drizzle-orm` 1.0.0-rc.6, `jose` + `argon2` (JWT auth), `react-hook-form` + `zod`, `lucide-react`. Targeted stack also includes `date-fns`, `sonner`, `qrcode`, `@zxing/browser`, Docker Compose/Cloudflare Tunnel — not yet in `package.json`.
+- Auth design: JWT in httpOnly cookie, passwords hashed with argon2, roles `operator|curator|inventory_manager|guide`; public portal under `/`, backoffice under `/admin` with login at `/admin/login`. Ticket serials are HMAC-SHA256 signed with `TICKET_SIGNING_SECRET` (see `Stack tecnológico.md`).
+- No tests or Vitest setup file exist yet; tests are expected under Vitest with jsdom and `@testing-library/react`.
+- Keep the `BEGIN:nextjs-*` blocks below: `next dev` regenerates them and expects `AGENTS.md` to be committed with changes.
+
+<!-- END:repo-guidance -->
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
