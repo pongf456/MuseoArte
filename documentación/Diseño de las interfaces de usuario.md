@@ -131,6 +131,7 @@ El backoffice requiere inicio de sesión y muestra en el menú lateral únicamen
 - `/admin/login` — inicio de sesión (todos los roles).
 - `/admin` — panel inicial con accesos según el rol.
 - `/admin/taquilla` — venta de entradas y reserva de visita guiada en taquilla (operador).
+- `/admin/validar` — validación de boletos por QR o por ID + nombres + apellidos (operador).
 - `/admin/reservas` — consulta de reservas (operador).
 - `/admin/guias` — registro y consulta de guías y asignación de idiomas (operador).
 - `/admin/horarios` — registro y consulta de horarios (operador).
@@ -148,7 +149,7 @@ El backoffice requiere inicio de sesión y muestra en el menú lateral únicamen
 
 | Rol | Secciones visibles en el menú |
 |---|---|
-| Operador | Panel, Taquilla, Reservas, Guías, Horarios, Visitas guiadas |
+| Operador | Panel, Taquilla, Validar, Reservas, Guías, Horarios, Visitas guiadas |
 | Curador | Panel, Museos externos, Ubicaciones, Exposiciones, Convenios |
 | Encargado de inventario | Panel, Obras, Ubicaciones (consulta) |
 | Guía | Panel, Mis visitas, Mis idiomas, Mi horario |

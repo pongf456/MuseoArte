@@ -8,7 +8,7 @@ prioridad: Must
 justificacion_prioridad: "Sin guías registrados y con idiomas asignados no se pueden programar ni reservar visitas guiadas."
 estimacion: 5
 dependencias: [US-002, US-008]
-estado: Backlog
+estado: Completada
 sprint: 3
 creada: 2026-12-29
 ---

@@ -10,6 +10,7 @@ export {
   registrarGuia,
 } from "./gestion-guias"
 export { consultarHorarios, registrarHorario } from "./gestion-horarios"
+export { consultarMisVisitas } from "./consulta-mis-visitas"
 export {
   consultarVisitasGuiadas,
   programarVisitaGuiada,

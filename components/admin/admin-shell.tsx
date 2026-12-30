@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { LogOutIcon, MenuIcon, XIcon } from "lucide-react"
+import { Toaster } from "sonner"
 import { cerrarSesionAction } from "@/app/admin/cerrar-sesion-action"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -155,6 +156,7 @@ function AdminShell({ children }: { children: ReactNode }) {
 
         <main className="min-w-0 flex-1 px-4 py-6 md:px-8">{children}</main>
       </div>
+      <Toaster position="top-right" richColors />
     </div>
   )
 }

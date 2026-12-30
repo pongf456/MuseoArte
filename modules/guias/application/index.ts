@@ -68,6 +68,8 @@ export {
   ServicioConsultarToursReservables,
   ServicioObtenerTourReserva,
 } from "./servicio-consultar-tours-reservables"
+export type { DependenciasServicioConsultarMisVisitas } from "./servicio-consultar-mis-visitas"
+export { ServicioConsultarMisVisitas } from "./servicio-consultar-mis-visitas"
 export type { DependenciasServicioConsultarVisitasGuiadas } from "./servicio-consultar-visitas-guiadas"
 export { ServicioConsultarVisitasGuiadas } from "./servicio-consultar-visitas-guiadas"
 export type { DependenciasServicioProgramarVisitaGuiada } from "./servicio-programar-visita-guiada"

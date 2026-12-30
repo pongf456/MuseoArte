@@ -23,6 +23,8 @@ type ResumenCompraProps = {
   fechaVisita: string;
   tipoEntrada: TipoEntrada | null;
   cantidad: number;
+  titulo?: string;
+  detalles?: { etiqueta: string; valor: string }[];
 };
 
 function ResumenCompra({
@@ -30,6 +32,8 @@ function ResumenCompra({
   fechaVisita,
   tipoEntrada,
   cantidad,
+  titulo = "Resumen de la compra",
+  detalles = [],
 }: ResumenCompraProps) {
   let precio = null;
   if (exposicion && tipoEntrada) {
@@ -59,7 +63,7 @@ function ResumenCompra({
             aria-level={2}
             className="text-xl font-semibold"
           >
-            Resumen de la compra
+            {titulo}
           </CardTitle>
           <CardDescription>
             Revisa tu selección antes de confirmar el pago.
@@ -87,6 +91,15 @@ function ResumenCompra({
                 {fechaVisita ? formatearFecha(fechaVisita) : "Sin seleccionar"}
               </dd>
             </div>
+            {detalles.map((detalle) => (
+              <div
+                key={detalle.etiqueta}
+                className="flex items-baseline justify-between gap-3"
+              >
+                <dt className="text-muted-foreground">{detalle.etiqueta}</dt>
+                <dd className="text-right font-medium">{detalle.valor}</dd>
+              </div>
+            ))}
             <div className="flex items-baseline justify-between gap-3">
               <dt className="text-muted-foreground">Tipo de entrada</dt>
               <dd className="text-right font-medium">

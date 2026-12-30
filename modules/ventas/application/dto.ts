@@ -269,6 +269,28 @@ export type ResultadoConsultaBoletoVisitante =
   | { estado: "encontrado"; boleto: BoletoDetalleDTO }
   | { estado: "no_encontrado"; motivo: string };
 
+// --- Validación de boleto en taquilla (US-019 / UI-A08) ---
+
+/** Misma entrada que la consulta del visitante: datos del visitante o serial firmado. */
+export type ComandoValidarBoleto = ComandoConsultaBoletoVisitante;
+
+export interface BoletoValidadoDTO {
+  id: number;
+  names: string;
+  surnames: string;
+  exhibition: ExhibicionBoletoDTO;
+  ticketType: TipoEntradaBoletoDTO;
+  /** `YYYY-MM-DD`. */
+  visitDate: string;
+  tour: DetalleTourBoletoDTO | null;
+  /** Serial verificado por QR; null cuando la validación fue manual. */
+  serial: string | null;
+}
+
+export type ResultadoValidacionBoleto =
+  | { estado: "valido"; boleto: BoletoValidadoDTO }
+  | { estado: "invalido" };
+
 // --- Cancelación de reserva de visita guiada (US-016) ---
 
 /** Comando para cancelar una reserva: el visitante se acredita como en la consulta. */

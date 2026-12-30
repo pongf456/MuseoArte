@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "La venta presencial en taquilla es un canal principal del museo y debe emitir boletos igual de válidos que la venta web."
 estimacion: 8
 dependencias: [US-006, US-007, US-008, US-012, US-013]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 3
 creada: 2026-12-29
 ---
 
@@ -49,14 +49,16 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un operador autenticado y una exposición vigente, cuando completa la venta con pago aprobado, entonces se crean los boletos con los precios y datos del visitante correctos.
-- [ ] Dado un pago rechazado, cuando finaliza la operación, entonces no se crea ningún boleto.
-- [ ] Dado un boleto emitido en taquilla, cuando se muestra el comprobante, entonces incluye serial y QR descargable/imprimible.
-- [ ] Dado un usuario sin rol Operador, cuando intenta acceder a la taquilla, entonces el sistema lo rechaza.
-- [ ] Dada una venta con cantidad N, cuando se completa, entonces se emite un boleto con QR y serial por visitante.
+- [x] Dado un operador autenticado y una exposición vigente, cuando completa la venta con pago aprobado, entonces se crean los boletos con los precios y datos del visitante correctos.
+- [x] Dado un pago rechazado, cuando finaliza la operación, entonces no se crea ningún boleto.
+- [x] Dado un boleto emitido en taquilla, cuando se muestra el comprobante, entonces incluye serial y QR descargable/imprimible.
+- [x] Dado un usuario sin rol Operador, cuando intenta acceder a la taquilla, entonces el sistema lo rechaza.
+- [x] Dada una venta con cantidad N, cuando se completa, entonces se emite un boleto con QR y serial por visitante.
 
 ## Notas / riesgos / decisiones pendientes
 
 - Reutiliza el caso de uso y servicio de dominio de compra de US-013, con una entrada adaptada al backoffice.
 - El pago es simulado y no procesa cobros reales.
 - Corresponde a UI-A03.
+- Implementación: `/admin/taquilla` con asistente de 6 pasos (exposición/fecha, tipo/cantidad, visitantes, resumen, pago simulado, comprobante). Server Action `venderEntradaTaquillaAction` revalida rol `operator` y usa `ComprarEntrada`/`ServicioCompraEntrada` de `modules/ventas`; el resumen de compra se extrajo a `components/resumen-compra.tsx` y `sonner` se añadió como dependencia y `<Toaster />` en el shell del backoffice.
+- Pendiente de verificación manual en navegador real (QR/descarga/impresión) y contra PostgreSQL real.

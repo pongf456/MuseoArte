@@ -8,7 +8,7 @@ prioridad: Must
 justificacion_prioridad: "Es el segundo flujo de valor del portal: reservar visitas guiadas con guías, idiomas y horarios disponibles."
 estimacion: 8
 dependencias: [US-006, US-007, US-012, US-020, US-021, US-022, US-042]
-estado: Backlog
+estado: Completada
 sprint: 3
 creada: 2026-12-29
 ---

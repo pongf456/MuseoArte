@@ -15,6 +15,7 @@ export {
   consultarBoletosOperador,
   consultarBoletoVisitante,
   consultarDetalleBoletoOperador,
+  validarBoleto,
 } from "./composicion-consulta-boletos";
 export {
   cancelarReservaOperador,

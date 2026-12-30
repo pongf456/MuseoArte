@@ -3,6 +3,7 @@ export type {
   BoletoDetalleDTO,
   BoletoEmitido,
   BoletoResumenDTO,
+  BoletoValidadoDTO,
   CodigoRechazoCompra,
   CodigoRechazoReserva,
   ComandoCancelarReservaOperador,
@@ -10,6 +11,7 @@ export type {
   ComandoCompraEntrada,
   ComandoConsultaBoletoVisitante,
   ComandoReservaVisitaGuiada,
+  ComandoValidarBoleto,
   DatosTourConfirmado,
   DetalleTourBoletoDTO,
   ExhibicionBoletoDTO,
@@ -23,6 +25,7 @@ export type {
   ResultadoConsultaBoletoVisitante,
   ResultadoConsultaToursReserva,
   ResultadoReservaVisitaGuiada,
+  ResultadoValidacionBoleto,
   SolicitudCobro,
   SolicitudReembolso,
   TipoEntradaBoletoDTO,
@@ -34,6 +37,7 @@ export {
   esquemaConsultaBoletoVisitante,
   esquemaConsultaDetalleBoleto,
 } from "./esquema-consulta-boleto";
+export { esquemaValidarBoleto } from "./esquema-validar-boleto";
 export type {
   DependenciasServicioCompraEntrada,
 } from "./servicio-compra-entrada";
@@ -57,6 +61,10 @@ export type {
   DependenciasServicioConsultarBoletosOperador,
 } from "./servicio-consultar-boletos-operador";
 export { ServicioConsultarBoletosOperador } from "./servicio-consultar-boletos-operador";
+export type {
+  DependenciasServicioValidarBoleto,
+} from "./servicio-validar-boleto";
+export { ServicioValidarBoleto } from "./servicio-validar-boleto";
 export type {
   DependenciasServicioConsultarToursVisitaGuiada,
 } from "./servicio-consultar-tours-visita-guiada";

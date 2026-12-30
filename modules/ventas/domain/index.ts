@@ -18,6 +18,7 @@ export type {
   FiltrosBoletosOperadorEntrada,
 } from "./consulta-boleto";
 export {
+  MENSAJE_BOLETO_INVALIDO,
   MENSAJE_BOLETO_NO_ENCONTRADO,
   aMetadatosBoleto,
   coincidenNombresVisitante,

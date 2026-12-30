@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   MapPin,
   Palette,
+  ScanLine,
   Ticket,
   Users,
   type LucideIcon,
@@ -51,6 +52,13 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
     href: "/admin/taquilla",
     description: "Venta y emisión de entradas.",
     icon: Ticket,
+    roles: ["operator"],
+  },
+  {
+    label: "Validar boleto",
+    href: "/admin/validar",
+    description: "Validación de boletos por QR o datos del visitante.",
+    icon: ScanLine,
     roles: ["operator"],
   },
   {

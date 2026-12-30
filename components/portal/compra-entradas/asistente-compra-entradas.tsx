@@ -39,7 +39,7 @@ import {
   type TipoEntrada,
 } from "@/modules/ventas/domain";
 import { ConfirmacionBoletos } from "./confirmacion-boletos";
-import { ResumenCompra } from "./resumen-compra";
+import { ResumenCompra } from "@/components/resumen-compra";
 import type {
   AccionComprarEntrada,
   BoletoConfirmacionUI,

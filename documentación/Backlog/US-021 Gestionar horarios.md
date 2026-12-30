@@ -8,7 +8,7 @@ prioridad: Must
 justificacion_prioridad: "Los horarios son los bloques base para programar tours y para que el guía seleccione sus bloques de trabajo."
 estimacion: 3
 dependencias: [US-008]
-estado: Backlog
+estado: Completada
 sprint: 3
 creada: 2026-12-29
 ---

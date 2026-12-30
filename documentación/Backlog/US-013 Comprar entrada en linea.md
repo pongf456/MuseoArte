@@ -8,7 +8,7 @@ prioridad: Must
 justificacion_prioridad: "Es el flujo de valor principal del portal público: vender entradas en línea y emitir boletos válidos."
 estimacion: 8
 dependencias: [US-006, US-007, US-011, US-012]
-estado: Backlog
+estado: Completada
 sprint: 3
 creada: 2026-12-29
 ---

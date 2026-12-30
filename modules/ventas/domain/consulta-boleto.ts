@@ -12,9 +12,11 @@ import {
 export const MENSAJE_BOLETO_NO_ENCONTRADO =
   "No encontramos un boleto que coincida con los datos ingresados. Verifica la información e inténtalo de nuevo.";
 
-/** Normaliza nombres/apellidos para comparar sin distinguir mayúsculas ni espacios externos. */
+export const MENSAJE_BOLETO_INVALIDO = "Boleto inválido";
+
+/** Normaliza nombres/apellidos: recorta, colapsa espacios internos y usa minúsculas. */
 export function normalizarTextoNombre(valor: string): string {
-  return valor.trim().toLocaleLowerCase("es");
+  return valor.trim().replace(/\s+/g, " ").toLocaleLowerCase("es");
 }
 
 /** Compara nombres y apellidos del visitante contra los guardados en el boleto. */

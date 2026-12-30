@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "El control de acceso requiere verificar boletos en la entrada del museo de forma confiable y rápida."
 estimacion: 3
 dependencias: [US-007, US-008, US-013, US-017]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 3
 creada: 2026-12-29
 ---
 
@@ -48,15 +48,17 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un operador autenticado y un boleto con QR válido, cuando escanea el código, entonces el sistema valida la firma y muestra «Boleto válido» con sus datos.
-- [ ] Dado un QR con serial alterado o firma inválida, cuando se escanea, entonces el sistema lo rechaza.
-- [ ] Dados ID, nombres y apellidos correctos, cuando se usa la validación manual, entonces el sistema acepta el boleto.
-- [ ] Dado un ID existente con nombres o apellidos incorrectos, cuando se valida manualmente, entonces el sistema rechaza sin mostrar datos del boleto.
-- [ ] Dado un código ilegible o cámara no disponible, cuando el operador opta por la vía manual, entonces puede completar la validación manual.
-- [ ] Dado un usuario sin rol Operador, cuando intenta acceder a la validación, entonces el sistema lo rechaza.
+- [x] Dado un operador autenticado y un boleto con QR válido, cuando escanea el código, entonces el sistema valida la firma y muestra «Boleto válido» con sus datos.
+- [x] Dado un QR con serial alterado o firma inválida, cuando se escanea, entonces el sistema lo rechaza.
+- [x] Dados ID, nombres y apellidos correctos, cuando se usa la validación manual, entonces el sistema acepta el boleto.
+- [x] Dado un ID existente con nombres o apellidos incorrectos, cuando se valida manualmente, entonces el sistema rechaza sin mostrar datos del boleto.
+- [x] Dado un código ilegible o cámara no disponible, cuando el operador opta por la vía manual, entonces puede completar la validación manual.
+- [x] Dado un usuario sin rol Operador, cuando intenta acceder a la validación, entonces el sistema lo rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 
 - `tickets` no tiene campo de estado de validación (`validated_at`/`used`); si se desea impedir reutilización del boleto, se requerirá cambio de esquema. Por ahora la validación es una verificación de autenticidad y coincidencia.
 - La lectura de QR en navegador se realizará con `@zxing/browser`; se debe contemplar el permiso de cámara.
 - Corresponde a UI-A08; los datos manuales son ID + nombres + apellidos, según decisión del producto.
+- Implementación: `/admin/validar` con escaneo QR (`@zxing/browser`) y validación manual (ID + nombres + apellidos normalizados); caso de uso `ValidarBoleto`/`ServicioValidarBoleto` en `modules/ventas` reutilizando serial de US-007 y la acreditación de US-015; resultado inválido genérico sin datos sensibles; ruta y menú del operador actualizados en `lib/admin/permisos-ruta.ts` y `lib/admin/navigation.ts`.
+- Pendiente de verificación manual de cámara/QR real en navegador/dispositivo con HTTPS y permisos de cámara.

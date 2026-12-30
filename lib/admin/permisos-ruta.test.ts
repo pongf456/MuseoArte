@@ -7,6 +7,7 @@ import {
 describe("permisos de rutas administrativas", () => {
   it("mapea cada ruta con los roles permitidos", () => {
     expect(rolesRequeridosParaRuta("/admin/taquilla")).toEqual(["operator"])
+    expect(rolesRequeridosParaRuta("/admin/validar")).toEqual(["operator"])
     expect(rolesRequeridosParaRuta("/admin/reservas")).toEqual(["operator"])
     expect(rolesRequeridosParaRuta("/admin/guias")).toEqual(["operator"])
     expect(rolesRequeridosParaRuta("/admin/horarios")).toEqual(["operator"])

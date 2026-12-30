@@ -1,4 +1,3 @@
-import { parsearSerialBoleto, serializarMetadatosBoleto } from "../domain/boleto";
 import {
   aMetadatosBoleto,
   coincidenNombresVisitante,
@@ -7,8 +6,10 @@ import {
 } from "../domain/consulta-boleto";
 import type { Boleto } from "../domain/compra-entrada";
 import type { BoletosConsulta } from "../ports/out/boletos-consulta";
+import type { ConsultaBoleto } from "../ports/out/consulta-boleto";
 import type { FirmadorSerial } from "../ports/out/firmador-serial";
 import type { ComandoConsultaBoletoVisitante } from "./dto";
+import { verificarSerialBoletoConFirmador } from "./serial-boleto";
 
 export interface DependenciasAcreditacionVisitante {
   consultaBoletos: BoletosConsulta;
@@ -21,18 +22,22 @@ async function obtenerBoletoPorSerial(
 ): Promise<Boleto | null> {
   if (typeof serial !== "string") return null;
 
-  const partes = parsearSerialBoleto(serial.trim());
-  if (!partes) return null;
+  const encontrado: { boleto: Boleto | null } = { boleto: null };
+  const consulta: ConsultaBoleto = {
+    obtenerPorId: async (id) => {
+      encontrado.boleto = await dependencias.consultaBoletos.obtenerPorId(id);
+      return encontrado.boleto ? aMetadatosBoleto(encontrado.boleto) : null;
+    },
+  };
 
-  const boleto = await dependencias.consultaBoletos.obtenerPorId(partes.id);
-  if (!boleto || boleto.id !== partes.id) return null;
+  const resultado = await verificarSerialBoletoConFirmador(
+    serial.trim(),
+    consulta,
+    dependencias.firmadorSerial,
+  );
+  if (!resultado.valido) return null;
 
-  const contenido = serializarMetadatosBoleto(aMetadatosBoleto(boleto));
-  if (!dependencias.firmadorSerial.verificar(contenido, partes.firma)) {
-    return null;
-  }
-
-  return boleto;
+  return encontrado.boleto;
 }
 
 /**

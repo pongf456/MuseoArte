@@ -70,6 +70,18 @@ describe("proxy de sesión y roles", () => {
     )
   })
 
+  it("restringe la validación de boletos al rol Operador", async () => {
+    const operador = await tokenDe(["operator"])
+    expect((await proxy(peticion("/admin/validar", operador))).status).toBe(200)
+
+    const curador = await tokenDe(["curator"])
+    const denegado = await proxy(peticion("/admin/validar", curador))
+    expect(denegado.status).toBe(307)
+    expect(denegado.headers.get("location")).toBe(
+      "http://localhost/admin/acceso-denegado?ruta=%2Fadmin%2Fvalidar",
+    )
+  })
+
   it("permite el panel con cualquier rol y varios roles", async () => {
     const token = await tokenDe(["operator", "curator"])
     const panel = await proxy(peticion("/admin", token))

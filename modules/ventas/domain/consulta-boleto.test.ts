@@ -25,13 +25,20 @@ const boletoBase: Boleto = {
 };
 
 describe("acreditación del visitante", () => {
-  it("normaliza recorte y mayúsculas/minúsculas para comparar nombres", () => {
+  it("normaliza recorte, espacios internos y mayúsculas/minúsculas para comparar nombres", () => {
     expect(normalizarTextoNombre("  aNA  ")).toBe("ana");
+    expect(normalizarTextoNombre("  ana   MARÍA  ")).toBe("ana maría");
     expect(
       coincidenNombresVisitante(boletoBase, {
         names: "  ana ",
         surnames: "PÉREZ ",
       }),
+    ).toBe(true);
+    expect(
+      coincidenNombresVisitante(
+        { ...boletoBase, names: "Ana María", surnames: "Pérez Gómez" },
+        { names: " ana   MARÍA ", surnames: "pérez  gómez" },
+      ),
     ).toBe(true);
   });
 

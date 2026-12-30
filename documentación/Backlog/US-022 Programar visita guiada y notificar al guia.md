@@ -8,7 +8,7 @@ prioridad: Must
 justificacion_prioridad: "Permite ofertar visitas guiadas combinando guía, horario y cupo, y avisar al guía de su asignación."
 estimacion: 5
 dependencias: [US-008, US-020, US-021]
-estado: Backlog
+estado: Completada
 sprint: 3
 creada: 2026-12-29
 ---

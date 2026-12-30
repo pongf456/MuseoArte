@@ -8,7 +8,7 @@ prioridad: Must
 justificacion_prioridad: "Permite al guía autoseleccionar sus bloques de trabajo a partir de horarios ya definidos por el operador, creando los tours con su cupo."
 estimacion: 5
 dependencias: [US-008, US-020, US-021]
-estado: Backlog
+estado: Completada
 sprint: 3
 creada: 2026-12-29
 ---

@@ -10,6 +10,7 @@ describe("navegación del backoffice", () => {
     expect(getNavItems("operator").map((item) => item.label)).toEqual([
       "Panel",
       "Taquilla",
+      "Validar boleto",
       "Reservas",
       "Guías",
       "Horarios",

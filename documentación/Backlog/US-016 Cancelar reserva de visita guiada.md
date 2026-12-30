@@ -8,7 +8,7 @@ prioridad: Should
 justificacion_prioridad: "Da soporte postventa a las reservas de visitas guiadas y libera cupo; no es imprescindible para el camino feliz de compra."
 estimacion: 3
 dependencias: [US-014, US-015]
-estado: Backlog
+estado: Completada
 sprint: 3
 creada: 2026-12-29
 ---

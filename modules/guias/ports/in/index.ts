@@ -8,6 +8,7 @@ export type {
   ConsultarToursReservables,
   ObtenerTourReserva,
 } from "./consultar-tours-reservables"
+export type { ConsultarMisVisitas } from "./consultar-mis-visitas"
 export type { ConsultarVisitasGuiadas } from "./consultar-visitas-guiadas"
 export type { ProgramarVisitaGuiada } from "./programar-visita-guiada"
 export type { RegistrarGuia } from "./registrar-guia"

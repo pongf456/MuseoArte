@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Permite atender reservas de visitas guiadas presencialmente con las mismas garantías de cupo, precio y boleto válido."
 estimacion: 8
 dependencias: [US-006, US-007, US-008, US-014]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 3
 creada: 2026-12-29
 ---
 
@@ -50,14 +50,16 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un operador autenticado y un tour disponible, cuando completa la reserva con pago aprobado, entonces se crea el boleto con `tour_id` y precio correcto.
-- [ ] Dado un tour con cupo lleno, cuando el operador intenta reservar, entonces el sistema lo impide.
-- [ ] Dada una reserva exitosa, cuando se muestra el comprobante, entonces incluye serial y QR del boleto.
-- [ ] Dada una reserva exitosa, cuando el guía consulta sus visitas asignadas, entonces la visita está disponible.
-- [ ] Dado un pago rechazado, cuando finaliza el intento, entonces no se crea boleto ni se ocupa cupo.
+- [x] Dado un operador autenticado y un tour disponible, cuando completa la reserva con pago aprobado, entonces se crea el boleto con `tour_id` y precio correcto.
+- [x] Dado un tour con cupo lleno, cuando el operador intenta reservar, entonces el sistema lo impide.
+- [x] Dada una reserva exitosa, cuando se muestra el comprobante, entonces incluye serial y QR del boleto.
+- [x] Dada una reserva exitosa, cuando el guía consulta sus visitas asignadas, entonces la visita está disponible.
+- [x] Dado un pago rechazado, cuando finaliza el intento, entonces no se crea boleto ni se ocupa cupo.
 
 ## Notas / riesgos / decisiones pendientes
 
 - El diseño de interfaces no tenía pantalla específica para U06; se propone añadir UI-A19 «Reserva de visita guiada en taquilla» (ver actualización del documento de interfaces).
 - Mecanismo de notificación al guía pendiente de definición (aviso en aplicación visible en Mis visitas).
 - Debe usarse transacción para reservar cupo sin sobreventa.
+- Implementación: `/admin/taquilla?modo=visita-guiada` (UI-A19) con asistente de 6 pasos y acciones `consultarToursTaquillaAction`/`reservarVisitaTaquillaAction`; reutiliza `reservarVisitaGuiada`/`consultarToursVisitaGuiada` de `modules/ventas` (cupo atómico por `(tour_id, visit_date)`). Se implementó `/admin/mis-visitas` para el guía (listado de tours asignados como aviso U51) y el comprobante enlaza a `/admin/reservas`.
+- Pendiente de verificación manual en navegador real y contra PostgreSQL real.

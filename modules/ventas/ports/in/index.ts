@@ -7,5 +7,6 @@ export type {
   ConsultarBoletosOperador,
   ConsultarDetalleBoletoOperador,
 } from "./consultar-boletos-operador";
+export type { ValidarBoleto } from "./validar-boleto";
 export type { CancelarReservaVisitante } from "./cancelar-reserva-visitante";
 export type { CancelarReservaOperador } from "./cancelar-reserva-operador";

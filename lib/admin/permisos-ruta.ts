@@ -6,6 +6,7 @@ import {
 // Rutas administrativas y los roles que pueden acceder a cada una.
 export const ROLES_POR_RUTA: Record<string, readonly RolSistema[]> = {
   "/admin/taquilla": ["operator"],
+  "/admin/validar": ["operator"],
   "/admin/reservas": ["operator"],
   "/admin/guias": ["operator"],
   "/admin/horarios": ["operator"],
