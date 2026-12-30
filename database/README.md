@@ -13,6 +13,7 @@ se conservan como referencia del diseño original.
 | `SEED_ADMIN_PASSWORD` | Sí (solo seed) | Contraseña en texto plano del usuario inicial; se hashea con argon2 antes de guardarla. |
 | `SEED_ADMIN_EMAIL` | No | Correo del usuario inicial. Por defecto `admin@museoarte.local`. Se normaliza a minúsculas. |
 | `SEED_ADMIN_FULL_NAME` | No | Nombre completo del usuario inicial. Por defecto `Administrador`. |
+| `SEED_DEMO_PASSWORD` | No | Contraseña en texto plano de los usuarios demo (operador, curador, inventario y guía); se hashea con argon2. Si se omite o está vacía, usa `SEED_ADMIN_PASSWORD`. |
 | `SEED_TICKET_GENERAL_DISCOUNT` | No | Descuento (%) de General. Por defecto `0`. |
 | `SEED_TICKET_STUDENT_DISCOUNT` | No | Descuento (%) de Estudiante. Por defecto `20`. |
 | `SEED_TICKET_SENIOR_DISCOUNT` | No | Descuento (%) de Tercera edad. Por defecto `50`. |
@@ -38,3 +39,17 @@ entrada, idiomas y usuario inicial usan `ON CONFLICT DO NOTHING`, y la asignaci�
 de roles del administrador se inserta con `ON CONFLICT DO NOTHING` sobre la PK
 compuesta `(user_id, role_id)`. Si el usuario ya existe, su contraseña no se
 sobrescribe.
+
+El seed también crea cuatro usuarios demo activos con sus roles, si faltan:
+
+| Correo | Rol |
+| --- | --- |
+| `operador@museoarte.local` | `operator` |
+| `curador@museoarte.local` | `curator` |
+| `inventario@museoarte.local` | `inventory_manager` |
+| `guia@museoarte.local` | `guide` |
+
+Comparten la contraseña definida en `SEED_DEMO_PASSWORD` (o
+`SEED_ADMIN_PASSWORD` como respaldo). La siembra es no destructiva: si un correo
+demo ya existe no se modifica ni se elimina, y solo se insertan los usuarios y
+asignaciones de rol ausentes.

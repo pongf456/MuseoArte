@@ -23,9 +23,11 @@ export const INFORMACION_MUSEO = {
     exposiciones: "/exposiciones",
     comprarEntradas: "/entradas/comprar",
     reservarVisitas: "/visitas-guiadas/reservar",
+    consultarReserva: "/reservas/consultar",
   },
   navegacion: [
     { etiqueta: "Inicio", href: "/" },
     { etiqueta: "Exposiciones", href: "/exposiciones" },
+    { etiqueta: "Consultar reserva", href: "/reservas/consultar" },
   ],
 } as const

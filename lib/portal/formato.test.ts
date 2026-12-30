@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import {
   fechaISOaDate,
   formatearFecha,
+  formatearFechaHora,
   formatearPrecioBase,
   formatearRangoFechas,
 } from "./formato"
@@ -40,5 +41,13 @@ describe("formato de fechas del portal", () => {
   it("formatea precios base en pesos colombianos y marca precio cero", () => {
     expect(formatearPrecioBase(25000)).toMatch(/\$\s?25\.000/)
     expect(formatearPrecioBase(0)).toBe("Gratuita")
+  })
+
+  it("formatea instantes de compra en formato legible y conserva textos inválidos", () => {
+    expect(formatearFechaHora("2026-04-01T15:30:00.000Z")).toMatch(
+      /1 de abril de 2026/,
+    )
+    expect(formatearFechaHora("no-es-fecha")).toBe("no-es-fecha")
+    expect(formatearFechaHora("")).toBe("")
   })
 })

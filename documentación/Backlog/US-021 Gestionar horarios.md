@@ -9,7 +9,7 @@ justificacion_prioridad: "Los horarios son los bloques base para programar tours
 estimacion: 3
 dependencias: [US-008]
 estado: Backlog
-sprint:
+sprint: 3
 creada: 2026-12-29
 ---
 

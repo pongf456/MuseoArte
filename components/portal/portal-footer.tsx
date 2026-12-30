@@ -11,10 +11,11 @@ function PortalFooter() {
     { etiqueta: "Exposiciones", href: enlaces.exposiciones },
     { etiqueta: "Comprar entradas", href: enlaces.comprarEntradas },
     { etiqueta: "Visitas guiadas", href: enlaces.reservarVisitas },
+    { etiqueta: "Consultar reserva", href: enlaces.consultarReserva },
   ]
 
   return (
-    <footer className="border-t bg-secondary/40">
+    <footer className="border-t bg-secondary/40 print:hidden">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
         <div className="flex flex-col gap-2">
           <p className="font-heading text-xl font-semibold text-primary">

@@ -9,7 +9,7 @@ justificacion_prioridad: "Da soporte postventa a las reservas de visitas guiadas
 estimacion: 3
 dependencias: [US-014, US-015]
 estado: Backlog
-sprint:
+sprint: 3
 creada: 2026-12-29
 ---
 
@@ -53,6 +53,6 @@ creada: 2026-12-29
 
 ## Notas / riesgos / decisiones pendientes
 
-- El esquema `tickets` no tiene campo de estado ni de cancelación; se debe decidir si cancelar elimina la fila o si se añade un estado/fecha de cancelación para conservar historial. Impacto en cupo y reembolso debe definirse junto con la decisión.
-- Política de reembolso y plazo límite de cancelación: pendiente de definir.
+- Decisiones tomadas (al implementar): la cancelación elimina la fila de `tickets` (libera el cupo por `(tour_id, visit_date)`), solicita reembolso simulado por `PasarelaPago` antes de borrar y se bloquea si la visita ya ocurrió (`visit_date < hoy`, zona `America/Bogota`). No hay estado de cancelación ni historial del boleto.
+- Política de reembolso y plazo límite de cancelación: reembolso simulado en toda cancelación válida; sin límite adicional salvo que la visita no haya ocurrido.
 - Corresponde a U04 en los diagramas de cliente y operador; el diseño de interfaces no la asigna a una pantalla específica.

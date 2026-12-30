@@ -36,6 +36,11 @@ describe("PortalHeader", () => {
         .getByRole("link", { name: "Exposiciones" })
         .getAttribute("href"),
     ).toBe("/exposiciones")
+    expect(
+      within(nav)
+        .getByRole("link", { name: "Consultar reserva" })
+        .getAttribute("href"),
+    ).toBe("/reservas/consultar")
   })
 })
 

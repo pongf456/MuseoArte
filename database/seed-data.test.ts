@@ -71,6 +71,27 @@ describe("parseSeedEnv", () => {
     ).toThrow("SEED_TICKET_STUDENT_DISCOUNT");
   });
 
+  it("falls back to the admin password for demo users when SEED_DEMO_PASSWORD is absent or empty", () => {
+    const base = {
+      DATABASE_URL: "postgres://localhost/db",
+      SEED_ADMIN_PASSWORD: "secret-admin",
+    };
+    expect(parseSeedEnv(base).demoPassword).toBe("secret-admin");
+    expect(
+      parseSeedEnv({ ...base, SEED_DEMO_PASSWORD: "   " }).demoPassword,
+    ).toBe("secret-admin");
+  });
+
+  it("uses SEED_DEMO_PASSWORD when provided", () => {
+    const config = parseSeedEnv({
+      DATABASE_URL: "postgres://localhost/db",
+      SEED_ADMIN_PASSWORD: "secret-admin",
+      SEED_DEMO_PASSWORD: "secret-demo",
+    });
+    expect(config.demoPassword).toBe("secret-demo");
+    expect(config.admin.password).toBe("secret-admin");
+  });
+
   it("rejects invalid admin email", () => {
     expect(() =>
       parseSeedEnv({

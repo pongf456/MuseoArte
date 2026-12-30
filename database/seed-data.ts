@@ -38,6 +38,7 @@ const TICKET_TYPE_DEFAULTS = [
 export type SeedConfig = {
   databaseUrl: string;
   admin: { email: string; password: string; fullName: string };
+  demoPassword: string;
   ticketTypes: { tag: string; discountPercentage: number }[];
 };
 
@@ -73,6 +74,9 @@ export function parseSeedEnv(
 
   const databaseUrl = env.DATABASE_URL!.trim();
   const password = env.SEED_ADMIN_PASSWORD!;
+  const demoPassword = env.SEED_DEMO_PASSWORD?.trim()
+    ? env.SEED_DEMO_PASSWORD
+    : password;
 
   const email = normalizeEmail(env.SEED_ADMIN_EMAIL ?? DEFAULT_ADMIN_EMAIL);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -94,6 +98,7 @@ export function parseSeedEnv(
   return {
     databaseUrl,
     admin: { email, password, fullName },
+    demoPassword,
     ticketTypes,
   };
 }

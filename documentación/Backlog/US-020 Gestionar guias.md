@@ -9,7 +9,7 @@ justificacion_prioridad: "Sin guías registrados y con idiomas asignados no se p
 estimacion: 5
 dependencias: [US-002, US-008]
 estado: Backlog
-sprint:
+sprint: 3
 creada: 2026-12-29
 ---
 

@@ -26,6 +26,7 @@ cp .env.example .env
 | `SEED_ADMIN_PASSWORD` | Contraseña del administrador inicial (se hashea con argon2). |
 | `SEED_ADMIN_EMAIL` | Correo del administrador inicial (opcional). |
 | `SEED_ADMIN_FULL_NAME` | Nombre del administrador inicial (opcional). |
+| `SEED_DEMO_PASSWORD` | Contraseña de los usuarios demo por rol (`operador@`, `curador@`, `inventario@`, `guia@museoarte.local`); si se omite usa `SEED_ADMIN_PASSWORD`. |
 | `SEED_TICKET_*_DISCOUNT` | Descuentos de los tipos de entrada (opcional). |
 | `CLOUDFLARE_TUNNEL_TOKEN` | Token del túnel de Cloudflare (opcional; vacío = solo local). |
 
@@ -75,8 +76,9 @@ Se ejecutan automáticamente en el servicio `migrate` al levantar el entorno.
 El seed es idempotente: puede ejecutarse varias veces sin duplicar roles,
 tipos de entrada, idiomas ni el usuario inicial. Además carga un catálogo demo
 determinista y no destructivo (ubicaciones, museos externos, obras, exposiciones
-y asociaciones) para que el portal público tenga datos visibles desde el primer
-arranque. Más detalle en [`database/README.md`](database/README.md).
+y asociaciones) y usuarios demo activos para los cuatro roles (operador, curador,
+encargado de inventario y guía) para que el portal público y el backoffice
+tengan datos visibles desde el primer arranque. Más detalle en [`database/README.md`](database/README.md).
 
 Reaplicar manualmente:
 

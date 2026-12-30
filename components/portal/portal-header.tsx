@@ -5,7 +5,7 @@ function PortalHeader() {
   const { nombre, navegacion } = INFORMACION_MUSEO
 
   return (
-    <header className="border-b bg-background/95">
+    <header className="border-b bg-background/95 print:hidden">
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
         <Link
           href={INFORMACION_MUSEO.enlaces.inicio}
@@ -16,7 +16,7 @@ function PortalHeader() {
           </span>
         </Link>
         <nav aria-label="Navegación principal">
-          <ul className="flex items-center gap-1">
+          <ul className="flex flex-wrap items-center gap-1">
             {navegacion.map((item) => (
               <li key={item.href}>
                 <Link

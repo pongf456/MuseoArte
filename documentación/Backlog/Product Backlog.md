@@ -150,7 +150,7 @@ Cobertura verificada: **55/55 casos de uso** (`U01`–`U55`).
 ## Decisiones y riesgos pendientes
 
 - **Gestión de usuarios:** no existe caso de uso para crear o administrar `users`; los usuarios internos se provisionan por seed o administración de base de datos.
-- **Cancelación de reservas (U04):** `tickets` no tiene estado/fecha de cancelación; definir si se elimina la fila o se amplía el esquema, y la política de reembolso.
+- **Cancelación de reservas (U04):** `tickets` no tiene estado/fecha de cancelación; se decidió eliminar la fila del boleto (libera el cupo automáticamente), solicitar reembolso simulado antes de borrar y bloquear la cancelación si la visita ya ocurrió (`visit_date < hoy`). No se conserva historial de la reserva cancelada.
 - **Cancelación de exposiciones (U25):** `exhibitions` no tiene estado «cancelada»; se modela como eliminación bloqueada por FK `RESTRICT` de `tickets` y `loan_agreements`.
 - **Notificación al guía (U51):** no existe tabla de notificaciones ni servicio de correo en el stack; se asume visibilidad en «Mis visitas». Definir si se requiere correo externo.
 - **Validación de ticket (U49):** `tickets` no tiene campo de estado de validación; la validación verifica autenticidad y coincidencia. Si se requiere marcar como usado, ampliar esquema.

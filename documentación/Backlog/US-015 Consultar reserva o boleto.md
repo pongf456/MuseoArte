@@ -9,7 +9,7 @@ justificacion_prioridad: "Permite al visitante recuperar su boleto y al operador
 estimacion: 3
 dependencias: [US-007, US-013, US-014]
 estado: Backlog
-sprint:
+sprint: 3
 creada: 2026-12-29
 ---
 

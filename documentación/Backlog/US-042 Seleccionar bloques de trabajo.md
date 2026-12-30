@@ -9,7 +9,7 @@ justificacion_prioridad: "Permite al guía autoseleccionar sus bloques de trabaj
 estimacion: 5
 dependencias: [US-008, US-020, US-021]
 estado: Backlog
-sprint:
+sprint: 3
 creada: 2026-12-29
 ---
 

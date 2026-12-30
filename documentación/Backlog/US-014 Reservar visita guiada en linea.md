@@ -9,7 +9,7 @@ justificacion_prioridad: "Es el segundo flujo de valor del portal: reservar visi
 estimacion: 8
 dependencias: [US-006, US-007, US-012, US-020, US-021, US-022, US-042]
 estado: Backlog
-sprint:
+sprint: 3
 creada: 2026-12-29
 ---
 

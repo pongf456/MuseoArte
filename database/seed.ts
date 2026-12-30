@@ -20,6 +20,11 @@ import {
   type RepositorioCatalogoSeed,
 } from "./seed-catalogo";
 import { claveObra, generarCatalogoDemo } from "./seed-demo-data";
+import {
+  sembrarUsuariosDemo,
+  USUARIOS_DEMO,
+  type RepositorioUsuariosDemo,
+} from "./seed-usuarios-demo";
 
 async function seed() {
   const config = parseSeedEnv(process.env);
@@ -27,7 +32,7 @@ async function seed() {
   const demoCatalogo = generarCatalogoDemo();
 
   try {
-    const resumenDemo = await db.transaction(async (tx) => {
+    const resumen = await db.transaction(async (tx) => {
       await tx
         .insert(roles)
         .values([...ROLES])
@@ -85,6 +90,54 @@ async function seed() {
         .insert(usersRoles)
         .values(roleRows.map((role) => ({ userId: admin.id, roleId: role.id })))
         .onConflictDoNothing();
+
+      const repositorioUsuarios: RepositorioUsuariosDemo = {
+        async listarUsuariosPorEmail(emails) {
+          const filas = await tx
+            .select({ id: users.id, email: users.email })
+            .from(users)
+            .where(inArray(users.email, emails));
+          return new Map(filas.map((fila) => [fila.email, fila.id]));
+        },
+        async listarRolesPorCodigo(codigos) {
+          const filas = await tx
+            .select({ id: roles.id, code: roles.code })
+            .from(roles)
+            .where(inArray(roles.code, codigos));
+          return new Map(filas.map((fila) => [fila.code, fila.id]));
+        },
+        async listarAsignacionesDeRoles(userIds) {
+          const filas = await tx
+            .select({
+              userId: usersRoles.userId,
+              roleId: usersRoles.roleId,
+            })
+            .from(usersRoles)
+            .where(inArray(usersRoles.userId, userIds));
+          return new Set(
+            filas.map((fila) => `${fila.userId}:${fila.roleId}`),
+          );
+        },
+        async insertarUsuarios(usuariosNuevos) {
+          await tx
+            .insert(users)
+            .values(usuariosNuevos)
+            .onConflictDoNothing({ target: users.email });
+        },
+        async insertarAsignaciones(asignacionesNuevas) {
+          if (asignacionesNuevas.length === 0) return;
+          await tx
+            .insert(usersRoles)
+            .values(asignacionesNuevas)
+            .onConflictDoNothing();
+        },
+      };
+
+      const resumenUsuariosDemo = await sembrarUsuariosDemo(
+        repositorioUsuarios,
+        USUARIOS_DEMO,
+        config.demoPassword,
+      );
 
       const repositorioCatalogo: RepositorioCatalogoSeed = {
         async listarUbicaciones() {
@@ -164,12 +217,19 @@ async function seed() {
         },
       };
 
-      return sembrarCatalogoDemo(repositorioCatalogo, demoCatalogo);
+      const resumenDemo = await sembrarCatalogoDemo(
+        repositorioCatalogo,
+        demoCatalogo,
+      );
+      return { resumenDemo, resumenUsuariosDemo };
     });
 
     console.log("Seed aplicado correctamente");
     console.log(
-      `Catálogo demo: ${resumenDemo.ubicaciones} ubicaciones, ${resumenDemo.museosExternos} museos externos, ${resumenDemo.obras} obras y ${resumenDemo.exposiciones} exposiciones nuevas`,
+      `Usuarios demo: ${resumen.resumenUsuariosDemo.usuarios} usuarios nuevos y ${resumen.resumenUsuariosDemo.asignaciones} asignaciones de rol nuevas`,
+    );
+    console.log(
+      `Catálogo demo: ${resumen.resumenDemo.ubicaciones} ubicaciones, ${resumen.resumenDemo.museosExternos} museos externos, ${resumen.resumenDemo.obras} obras y ${resumen.resumenDemo.exposiciones} exposiciones nuevas`,
     );
   } finally {
     await db.$client.end();
