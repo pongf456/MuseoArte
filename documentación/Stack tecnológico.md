@@ -17,20 +17,20 @@ Las tecnologías se evaluaron con los siguientes criterios:
 
 ## Resumen del stack
 
-| Capa | Tecnología | Propósito en MuseoArte |
-|---|---|---|
-| Lenguaje | TypeScript | Tipado de entidades, reglas de negocio y contratos entre módulos |
-| Aplicación fullstack | Next.js | Interfaz, rutas y lógica de servidor en un solo proyecto |
-| Gestión de paquetes | pnpm | Instalación de dependencias y ejecución de tareas del proyecto |
-| Estilos e interfaz | Tailwind CSS y shadcn/ui | Sistema visual consistente y componentes accesibles |
-| Base de datos | PostgreSQL | Persistencia de la información según el esquema de la fase 2 |
-| Acceso a datos | Drizzle ORM | Consultas tipadas y control de cambios del esquema |
-| Autenticación | JWT con `jose` y `argon2` | Sesiones seguras, protección de contraseñas y control por roles |
-| Formularios y validación | React Hook Form y Zod | Captura de datos y validación reutilizable |
-| Utilidades | `date-fns`, `lucide-react` y `sonner` | Manejo de fechas, iconografía y notificaciones |
-| Códigos QR | `qrcode` y `@zxing/browser` | Generación del QR del boleto y lectura en la validación del backoffice |
-| Pruebas | Vite y Vitest | Pruebas automatizadas de reglas y componentes |
-| Producción | Docker Compose y Cloudflare Tunnel | Ejecución reproducible y publicación segura del sistema |
+| Capa                     | Tecnología                            | Propósito en MuseoArte                                                 |
+| ------------------------ | ------------------------------------- | ---------------------------------------------------------------------- |
+| Lenguaje                 | TypeScript                            | Tipado de entidades, reglas de negocio y contratos entre módulos       |
+| Aplicación fullstack     | Next.js                               | Interfaz, rutas y lógica de servidor en un solo proyecto               |
+| Gestión de paquetes      | pnpm                                  | Instalación de dependencias y ejecución de tareas del proyecto         |
+| Estilos e interfaz       | Tailwind CSS y shadcn/ui              | Sistema visual consistente y componentes accesibles                    |
+| Base de datos            | PostgreSQL                            | Persistencia de la información según el esquema de la fase 2           |
+| Acceso a datos           | Drizzle ORM                           | Consultas tipadas y control de cambios del esquema                     |
+| Autenticación            | JWT con `jose` y `argon2`             | Sesiones seguras, protección de contraseñas y control por roles        |
+| Formularios y validación | React Hook Form y Zod                 | Captura de datos y validación reutilizable                             |
+| Utilidades               | `date-fns`, `lucide-react` y `sonner` | Manejo de fechas, iconografía y notificaciones                         |
+| Códigos QR               | `qrcode` y `@zxing/browser`           | Generación del QR del boleto y lectura en la validación del backoffice |
+| Pruebas                  | Vite y Vitest                         | Pruebas automatizadas de reglas y componentes                          |
+| Producción               | Docker Compose y Cloudflare Tunnel    | Ejecución reproducible y publicación segura del sistema                |
 
 ## Descripción y justificación por tecnología
 
