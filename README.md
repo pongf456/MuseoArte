@@ -73,8 +73,10 @@ docker compose down -v
 
 Se ejecutan automáticamente en el servicio `migrate` al levantar el entorno.
 El seed es idempotente: puede ejecutarse varias veces sin duplicar roles,
-tipos de entrada, idiomas ni el usuario inicial. Más detalle en
-[`database/README.md`](database/README.md).
+tipos de entrada, idiomas ni el usuario inicial. Además carga un catálogo demo
+determinista y no destructivo (ubicaciones, museos externos, obras, exposiciones
+y asociaciones) para que el portal público tenga datos visibles desde el primer
+arranque. Más detalle en [`database/README.md`](database/README.md).
 
 Reaplicar manualmente:
 

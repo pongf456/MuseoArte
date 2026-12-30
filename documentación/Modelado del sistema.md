@@ -21,7 +21,7 @@ El modelado de los actores y de la autenticación (caso de uso **Iniciar sesión
 - **`users_roles`**: asignación N:M de roles a usuarios.
 - **`guides.user_id`**: clave foránea única que vincula al guía con su usuario del sistema (relación 1:1).
 
-Con estos cambios, el esquema pasa de 14 a 17 tablas. El catálogo de roles se siembra mediante `database/seed.sql`; el usuario inicial y los catálogos por defecto también se cargan con el seed idempotente implementado en el Sprint 0 (`database/seed.ts`). El diagrama ERD actualizado (`erd-crows-foot-diagram.svg`) y el [[Diccionario de datos]] reflejan estas nuevas tablas y relaciones.
+Con estos cambios, el esquema pasa de 14 a 17 tablas. El catálogo de roles se siembra mediante `database/seed.sql`; el usuario inicial, los catálogos por defecto también se cargan con el seed idempotente implementado en el Sprint 0 (`database/seed.ts`), que además incluye el catálogo demo determinista de ubicaciones, museos externos, obras, exposiciones y asociaciones. El diagrama ERD actualizado (`erd-crows-foot-diagram.svg`) y el [[Diccionario de datos]] reflejan estas nuevas tablas y relaciones.
 
 # Diagramas del modelado del sistema
 

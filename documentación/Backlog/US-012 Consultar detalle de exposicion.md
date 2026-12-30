@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "El visitante necesita ver obras, fechas y precio antes de comprar una entrada o reservar una visita guiada."
 estimacion: 3
 dependencias: [US-011]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 2
 creada: 2026-12-29
 ---
 

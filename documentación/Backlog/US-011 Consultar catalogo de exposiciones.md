@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Es el punto de entrada público para elegir una exposición y continuar con compra o reserva."
 estimacion: 3
 dependencias: [US-002, US-004]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 2
 creada: 2026-12-29
 ---
 

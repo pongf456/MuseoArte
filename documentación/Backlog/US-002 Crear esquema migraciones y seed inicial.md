@@ -53,4 +53,5 @@ creada: 2026-12-29
 ## Notas / riesgos / decisiones pendientes
 
 - Los porcentajes iniciales de los tipos de entrada y el usuario inicial se confirman en el Sprint 0; los valores pueden parametrizarse por variables de entorno.
+- Ampliación posterior (Sprint 2): el seed incorpora además un catálogo demo determinista y no destructivo (8 ubicaciones, 3 museos externos, 30 obras, 6 exposiciones y sus asociaciones) generado en `database/seed-demo-data.ts` y sembrado mediante `database/seed-catalogo.ts`; las fechas de las exposiciones temporales son relativas al día de ejecución.
 - No existe caso de uso de gestión de usuarios; los usuarios internos se provisionan por seed o administración de base de datos.

@@ -8,8 +8,8 @@ prioridad: Should
 justificacion_prioridad: "Aporta contexto y descubrimiento al visitante, aunque los flujos de compra y reserva pueden iniciarse desde el catálogo."
 estimacion: 2
 dependencias: [US-002, US-004]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 2
 creada: 2026-12-29
 ---
 

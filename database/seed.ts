@@ -2,15 +2,32 @@ import "dotenv/config";
 import argon2 from "argon2";
 import { eq, inArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres";
-import { languages, roles, ticketTypes, users, usersRoles } from "./schema";
+import {
+  artworks,
+  exhibitions,
+  exhibitionsArtworks,
+  externalMuseums,
+  languages,
+  locations,
+  roles,
+  ticketTypes,
+  users,
+  usersRoles,
+} from "./schema";
 import { LANGUAGES, ROLES, parseSeedEnv } from "./seed-data";
+import {
+  sembrarCatalogoDemo,
+  type RepositorioCatalogoSeed,
+} from "./seed-catalogo";
+import { claveObra, generarCatalogoDemo } from "./seed-demo-data";
 
 async function seed() {
   const config = parseSeedEnv(process.env);
   const db = drizzle(config.databaseUrl);
+  const demoCatalogo = generarCatalogoDemo();
 
   try {
-    await db.transaction(async (tx) => {
+    const resumenDemo = await db.transaction(async (tx) => {
       await tx
         .insert(roles)
         .values([...ROLES])
@@ -68,9 +85,92 @@ async function seed() {
         .insert(usersRoles)
         .values(roleRows.map((role) => ({ userId: admin.id, roleId: role.id })))
         .onConflictDoNothing();
+
+      const repositorioCatalogo: RepositorioCatalogoSeed = {
+        async listarUbicaciones() {
+          const filas = await tx
+            .select({ id: locations.id, name: locations.name })
+            .from(locations);
+          return new Map(filas.map((fila) => [fila.name, fila.id]));
+        },
+        async insertarUbicaciones(ubicacionesNuevas) {
+          await tx
+            .insert(locations)
+            .values(ubicacionesNuevas)
+            .onConflictDoNothing({ target: locations.name });
+        },
+        async listarMuseosExternos() {
+          const filas = await tx
+            .select({ id: externalMuseums.id, name: externalMuseums.name })
+            .from(externalMuseums);
+          return new Map(filas.map((fila) => [fila.name, fila.id]));
+        },
+        async insertarMuseosExternos(museosNuevos) {
+          await tx
+            .insert(externalMuseums)
+            .values(museosNuevos)
+            .onConflictDoNothing({ target: externalMuseums.name });
+        },
+        async listarObras() {
+          const filas = await tx
+            .select({
+              id: artworks.id,
+              name: artworks.name,
+              author: artworks.author,
+            })
+            .from(artworks);
+          return new Map(filas.map((fila) => [claveObra(fila), fila.id]));
+        },
+        async insertarObras(obrasNuevas) {
+          await tx.insert(artworks).values(
+            obrasNuevas.map((obra) => ({
+              locationId: obra.locationId,
+              ownerMuseumId: obra.ownerMuseumId,
+              name: obra.name,
+              type: obra.type,
+              author: obra.author,
+              conservationStatus: obra.conservationStatus,
+              creationYear: obra.creationYear,
+              displayDate: obra.displayDate,
+              isOwned: obra.isOwned,
+              insuredValue: String(obra.insuredValue),
+              artisticMovement: obra.artisticMovement,
+            })),
+          );
+        },
+        async listarExposiciones() {
+          const filas = await tx
+            .select({ id: exhibitions.id, title: exhibitions.title })
+            .from(exhibitions);
+          return new Map(filas.map((fila) => [fila.title, fila.id]));
+        },
+        async insertarExposiciones(exposicionesNuevas) {
+          await tx.insert(exhibitions).values(
+            exposicionesNuevas.map((exposicion) => ({
+              title: exposicion.title,
+              type: exposicion.type,
+              startDate: exposicion.startDate,
+              endDate: exposicion.endDate,
+              ticketPrice: String(exposicion.ticketPrice),
+            })),
+          );
+        },
+        async insertarAsociaciones(asociacionesNuevas) {
+          if (asociacionesNuevas.length === 0) return;
+          await tx
+            .insert(exhibitionsArtworks)
+            .values(asociacionesNuevas)
+            .onConflictDoNothing();
+        },
+      };
+
+      return sembrarCatalogoDemo(repositorioCatalogo, demoCatalogo);
     });
 
     console.log("Seed aplicado correctamente");
+    console.log(
+      `Catálogo demo: ${resumenDemo.ubicaciones} ubicaciones, ${resumenDemo.museosExternos} museos externos, ${resumenDemo.obras} obras y ${resumenDemo.exposiciones} exposiciones nuevas`,
+    );
   } finally {
     await db.$client.end();
   }
