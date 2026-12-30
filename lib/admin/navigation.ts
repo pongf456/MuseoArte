@@ -13,6 +13,7 @@ import {
   Palette,
   ScanLine,
   Ticket,
+  Truck,
   Users,
   type LucideIcon,
 } from "lucide-react"
@@ -123,6 +124,13 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
     description: "Consulta de obras del inventario del museo.",
     icon: Frame,
     roles: ["curator", "inventory_manager"],
+  },
+  {
+    label: "Reubicar obras",
+    href: "/admin/obras/reubicar",
+    description: "Reubicación de obras en tránsito.",
+    icon: Truck,
+    roles: ["inventory_manager"],
   },
   {
     label: "Ubicaciones (consulta)",

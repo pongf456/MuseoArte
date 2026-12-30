@@ -1,9 +1,11 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
 import { io } from "next/cache"
+import Link from "next/link"
 import { CalendarClock, CircleAlert, Users } from "lucide-react"
 import { RequerirRol } from "@/components/admin/requerir-rol"
 import { Badge } from "@/components/ui/badge"
+import { buttonVariants } from "@/components/ui/button"
 import {
   Card,
   CardContent,
@@ -14,11 +16,13 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { requerirRol } from "@/modules/identidad"
 import {
+  calcularCupoRestante,
   consultarMisVisitas,
   ETIQUETAS_DIA,
   formatearHora,
+  type DatosMisVisitasDTO,
   type DiaSemana,
-  type VisitaGuiadaDTO,
+  type VisitaGuiadaAsignadaDTO,
 } from "@/modules/guias"
 
 export const metadata: Metadata = {
@@ -54,23 +58,96 @@ function ErrorCargaMisVisitas() {
   )
 }
 
+function AvisoGuiaSinConfigurar() {
+  return (
+    <div
+      role="status"
+      className="flex flex-col items-start gap-2 rounded-xl border border-border bg-muted/40 p-6 text-sm"
+    >
+      <p className="font-medium">Tu cuenta aún no está configurada como guía.</p>
+      <p className="text-muted-foreground">
+        Un operador debe registrar tu usuario como guía para que puedas recibir
+        visitas guiadas asignadas. Mientras tanto, esta lista permanece vacía.
+      </p>
+    </div>
+  )
+}
+
 function diaLegible(day: number): string {
   return ETIQUETAS_DIA[day as DiaSemana] ?? "Día no disponible"
+}
+
+function TarjetaVisita({ visita }: { visita: VisitaGuiadaAsignadaDTO }) {
+  const cupoDisponible = calcularCupoRestante(
+    visita.maxCapacity,
+    visita.boletosReservados,
+  )
+  return (
+    <Card className="h-full">
+      <CardHeader>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <CardTitle
+            role="heading"
+            aria-level={2}
+            className="text-xl font-semibold"
+          >
+            {diaLegible(visita.horario.day)}
+          </CardTitle>
+          <Badge variant="secondary">Cupo máximo {visita.maxCapacity}</Badge>
+        </div>
+        <CardDescription>
+          {visita.guia.names} {visita.guia.surnames}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <dl className="flex flex-col gap-2 text-sm">
+          <div className="flex items-center gap-2">
+            <CalendarClock aria-hidden="true" className="size-4 text-primary" />
+            <dt className="sr-only">Horario</dt>
+            <dd className="font-medium">
+              {formatearHora(visita.horario.startTime)} –{" "}
+              {formatearHora(visita.horario.endTime)}
+            </dd>
+          </div>
+          <div className="flex items-center gap-2">
+            <Users aria-hidden="true" className="size-4 text-primary" />
+            <dt className="sr-only">Reservas</dt>
+            <dd className="text-muted-foreground">
+              Reservas: {visita.boletosReservados} · Cupos disponibles:{" "}
+              {cupoDisponible} · Tour #{visita.id}
+            </dd>
+          </div>
+        </dl>
+        <div>
+          <Link
+            href={`/admin/mis-visitas/${visita.id}`}
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            Ver detalle
+          </Link>
+        </div>
+      </CardContent>
+    </Card>
+  )
 }
 
 async function ContenidoMisVisitas() {
   await io()
 
-  let visitas: VisitaGuiadaDTO[]
+  let datos: DatosMisVisitasDTO
   try {
     const sesion = await requerirRol("guide")
-    visitas = await consultarMisVisitas(sesion.id)
+    datos = await consultarMisVisitas(sesion.id)
   } catch (error) {
     console.error("No se pudieron consultar las visitas asignadas", error)
     return <ErrorCargaMisVisitas />
   }
 
-  if (visitas.length === 0) {
+  if (!datos.guia) {
+    return <AvisoGuiaSinConfigurar />
+  }
+
+  if (datos.visitas.length === 0) {
     return (
       <div
         role="status"
@@ -87,49 +164,9 @@ async function ContenidoMisVisitas() {
 
   return (
     <ul className="grid gap-4 md:grid-cols-2">
-      {visitas.map((visita) => (
+      {datos.visitas.map((visita) => (
         <li key={visita.id}>
-          <Card className="h-full">
-            <CardHeader>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle
-                  role="heading"
-                  aria-level={2}
-                  className="text-xl font-semibold"
-                >
-                  {diaLegible(visita.horario.day)}
-                </CardTitle>
-                <Badge variant="secondary">
-                  Cupo máximo {visita.maxCapacity}
-                </Badge>
-              </div>
-              <CardDescription>
-                {visita.guia.names} {visita.guia.surnames}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <dl className="flex flex-col gap-2 text-sm">
-                <div className="flex items-center gap-2">
-                  <CalendarClock
-                    aria-hidden="true"
-                    className="size-4 text-primary"
-                  />
-                  <dt className="sr-only">Horario</dt>
-                  <dd className="font-medium">
-                    {formatearHora(visita.horario.startTime)} –{" "}
-                    {formatearHora(visita.horario.endTime)}
-                  </dd>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Users aria-hidden="true" className="size-4 text-primary" />
-                  <dt className="sr-only">Cupo</dt>
-                  <dd className="text-muted-foreground">
-                    Visita guiada asignada · Tour #{visita.id}
-                  </dd>
-                </div>
-              </dl>
-            </CardContent>
-          </Card>
+          <TarjetaVisita visita={visita} />
         </li>
       ))}
     </ul>

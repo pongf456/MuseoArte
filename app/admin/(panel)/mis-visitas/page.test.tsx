@@ -74,6 +74,21 @@ const sesionOperador: UsuarioSesion = {
   roles: ["operator"],
 };
 
+const datosConVisitas = {
+  guia: { id: 4, names: "Sofía", surnames: "Vargas" },
+  visitas: [
+    {
+      id: 20,
+      guideId: 4,
+      scheduleId: 7,
+      maxCapacity: 10,
+      boletosReservados: 2,
+      guia: { id: 4, names: "Sofía", surnames: "Vargas" },
+      horario: { id: 7, day: 2, startTime: "09:00", endTime: "11:00" },
+    },
+  ],
+};
+
 async function renderizarPagina() {
   let error: unknown;
   const stream = await renderToReadableStream(<MisVisitasPage />, {
@@ -91,22 +106,14 @@ describe("página de mis visitas", () => {
     requerirRolMock.mockReset();
     consultarMisVisitasMock.mockReset();
     requerirRolMock.mockResolvedValue(sesionGuia);
-    consultarMisVisitasMock.mockResolvedValue([
-      {
-        id: 20,
-        guideId: 4,
-        scheduleId: 7,
-        maxCapacity: 10,
-        guia: { id: 4, names: "Sofía", surnames: "Vargas" },
-        horario: { id: 7, day: 2, startTime: "09:00", endTime: "11:00" },
-      },
-    ]);
+    consultarMisVisitasMock.mockResolvedValue(datosConVisitas);
   });
 
-  it("muestra las visitas asignadas al guía autenticado", async () => {
+  it("muestra las visitas asignadas con cupo, reservas y enlace al detalle", async () => {
     obtenerSesionActualMock.mockResolvedValue(sesionGuia);
 
     const { html } = await renderizarPagina();
+    const sinComentarios = html.replace(/<!--.*?-->/g, "");
 
     expect(requerirRolMock).toHaveBeenCalledWith("guide");
     expect(consultarMisVisitasMock).toHaveBeenCalledWith(10);
@@ -114,17 +121,36 @@ describe("página de mis visitas", () => {
     expect(html).toContain("Martes");
     expect(html).toContain("09:00");
     expect(html).toContain("11:00");
-    expect(html.replace(/<!--.*?-->/g, "")).toContain("Sofía Vargas");
+    expect(sinComentarios).toContain("Cupo máximo 10");
+    expect(sinComentarios).toContain("Reservas: 2");
+    expect(sinComentarios).toContain("Cupos disponibles: 8");
+    expect(sinComentarios).toContain("Sofía Vargas");
+    expect(html).toContain('href="/admin/mis-visitas/20"');
+    expect(html).toContain("Ver detalle");
     expect(html).not.toContain("Sección en construcción");
   });
 
   it("muestra estado vacío cuando el guía no tiene visitas asignadas", async () => {
     obtenerSesionActualMock.mockResolvedValue(sesionGuia);
-    consultarMisVisitasMock.mockResolvedValue([]);
+    consultarMisVisitasMock.mockResolvedValue({
+      guia: { id: 4, names: "Sofía", surnames: "Vargas" },
+      visitas: [],
+    });
 
     const { html } = await renderizarPagina();
 
     expect(html).toContain("Aún no tienes visitas guiadas asignadas.");
+  });
+
+  it("muestra aviso de configuración y lista vacía cuando el usuario no tiene registro de guía", async () => {
+    obtenerSesionActualMock.mockResolvedValue(sesionGuia);
+    consultarMisVisitasMock.mockResolvedValue({ guia: null, visitas: [] });
+
+    const { html } = await renderizarPagina();
+
+    expect(html).toContain("Tu cuenta aún no está configurada como guía.");
+    expect(html).not.toContain("Aún no tienes visitas guiadas asignadas.");
+    expect(html).not.toContain("Ver detalle");
   });
 
   it("deniega el acceso a un rol distinto de Guía", async () => {
@@ -143,5 +169,19 @@ describe("página de mis visitas", () => {
 
     expect(error).toBeInstanceOf(Error);
     expect((error as Error).message).toBe("REDIRECT:/admin/login");
+  });
+
+  it("muestra mensaje comprensible si falla la carga", async () => {
+    obtenerSesionActualMock.mockResolvedValue(sesionGuia);
+    consultarMisVisitasMock.mockRejectedValue(new Error("Falta DB"));
+    const consoleSpy = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+
+    const { html } = await renderizarPagina();
+
+    expect(html).toContain("No pudimos cargar tus visitas");
+    expect(html).not.toContain("Falta DB");
+    consoleSpy.mockRestore();
   });
 });

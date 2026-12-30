@@ -77,6 +77,26 @@ describe("caso de uso consultar bloques de trabajo", () => {
     expect(repositorio.listarToursPorGuia).not.toHaveBeenCalled()
   })
 
+  it("devuelve todos los bloques sin seleccionar si el guía aún no tiene tours", async () => {
+    const repositorio = crearRepositorio()
+    vi.mocked(repositorio.listarToursPorGuia).mockResolvedValue([])
+    const servicio = new ServicioConsultarBloquesTrabajo({
+      repositorioBloquesTrabajo: repositorio,
+    })
+
+    const resultado = await servicio.ejecutar(2)
+
+    expect(resultado.bloques).toHaveLength(2)
+    expect(
+      resultado.bloques.every(
+        (bloque) =>
+          !bloque.seleccionado &&
+          bloque.maxCapacity === null &&
+          bloque.tourId === null,
+      ),
+    ).toBe(true)
+  })
+
   it("devuelve lista vacía si no hay horarios definidos", async () => {
     const repositorio = crearRepositorio()
     vi.mocked(repositorio.listarHorarios).mockResolvedValue([])

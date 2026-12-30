@@ -8,8 +8,8 @@ prioridad: Should
 justificacion_prioridad: "Los idiomas del guía determinan las visitas que puede atender; es importante para la asignación, aunque puede completarse tras el flujo principal de guía."
 estimacion: 3
 dependencias: [US-002, US-008]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 7
 creada: 2026-12-29
 ---
 
@@ -47,14 +47,15 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un guía autenticado, cuando consulta `/admin/mis-idiomas`, entonces ve solo sus idiomas de trabajo.
-- [ ] Dado un idioma del catálogo no asignado, cuando el guía lo añade, entonces se crea la fila en `guides_languages`.
-- [ ] Dado un idioma ya asignado al guía, cuando intenta añadirlo de nuevo, entonces se rechaza sin duplicar.
-- [ ] Dado un idioma asignado, cuando el guía confirma su eliminación, entonces la fila se elimina y deja de mostrarse.
-- [ ] Dado un usuario sin rol Guía, cuando intenta acceder a Mis idiomas, entonces se rechaza.
+- [x] Dado un guía autenticado, cuando consulta `/admin/mis-idiomas`, entonces ve solo sus idiomas de trabajo.
+- [x] Dado un idioma del catálogo no asignado, cuando el guía lo añade, entonces se crea la fila en `guides_languages`.
+- [x] Dado un idioma ya asignado al guía, cuando intenta añadirlo de nuevo, entonces se rechaza sin duplicar.
+- [x] Dado un idioma asignado, cuando el guía confirma su eliminación, entonces la fila se elimina y deja de mostrarse.
+- [x] Dado un usuario sin rol Guía, cuando intenta acceder a Mis idiomas, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 
 - Eliminar un idioma no modifica tours ni reservas ya existentes; define si debe impedirse cuando existan reservas futuras asociadas a ese idioma (no hay relación directa en el esquema).
 - El catálogo `languages` se carga por seed (US-002); no existe caso de uso para gestionarlo.
+- Implementada en `/admin/mis-idiomas` (solo `guide`): lista los idiomas propios y el catálogo no asignado, añade y elimina con confirmación mediante server actions que derivan la identidad del guía desde la sesión; aviso si el usuario no tiene registro en `guides`.
 - Corresponde a UI-A17 y a los casos U40, U41 y U42.

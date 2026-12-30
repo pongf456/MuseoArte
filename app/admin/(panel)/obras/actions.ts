@@ -2,11 +2,19 @@
 
 import { revalidatePath } from "next/cache"
 import { ErrorAutorizacion, requerirRol } from "@/modules/identidad"
-import { registrarObra } from "@/modules/inventario"
+import {
+  actualizarObra,
+  eliminarObra,
+  registrarObra,
+  reubicarObra,
+} from "@/modules/inventario"
 import { registrarTransitoItemPrestamo } from "@/modules/convenios"
 import type {
+  ResultadoActualizarObraUI,
+  ResultadoEliminarObraUI,
   ResultadoRegistrarTransitoObraUI,
   ResultadoRegistroObraUI,
+  ResultadoReubicarObraUI,
 } from "@/components/admin/obras/tipos"
 
 type RespuestaSinPermiso = {
@@ -58,6 +66,58 @@ export async function registrarObraAction(
   }
 }
 
+export async function actualizarObraAction(
+  datos: unknown,
+): Promise<ResultadoActualizarObraUI> {
+  const denegado = await comprobarEncargado()
+  if (denegado) return denegado
+
+  try {
+    const resultado = await actualizarObra(datos)
+    if (resultado.ok) {
+      revalidatePath("/admin/obras")
+      revalidatePath(`/admin/obras/${resultado.obra.id}`)
+    }
+    return resultado
+  } catch (error) {
+    console.error("Error al actualizar obra", error)
+    return {
+      ok: false,
+      codigo: "error",
+      mensaje: "No se pudo actualizar la obra. Inténtalo de nuevo.",
+    }
+  }
+}
+
+export async function eliminarObraAction(
+  id: unknown,
+): Promise<ResultadoEliminarObraUI> {
+  const denegado = await comprobarEncargado()
+  if (denegado) return denegado
+
+  try {
+    const resultado = await eliminarObra({ id })
+    if (resultado.ok) {
+      revalidatePath("/admin/obras")
+      revalidatePath(`/admin/obras/${resultado.id}`)
+      revalidatePath("/admin/exposiciones")
+      for (const exposicionId of resultado.exposicionIds) {
+        revalidatePath(`/admin/exposiciones/${exposicionId}`)
+        revalidatePath(`/exposiciones/${exposicionId}`)
+      }
+      return { ok: true, id: resultado.id }
+    }
+    return resultado
+  } catch (error) {
+    console.error("Error al eliminar obra", error)
+    return {
+      ok: false,
+      codigo: "error",
+      mensaje: "No se pudo eliminar la obra. Inténtalo de nuevo.",
+    }
+  }
+}
+
 export async function registrarTransitoItemAction(
   datos: unknown,
 ): Promise<ResultadoRegistrarTransitoObraUI> {
@@ -78,6 +138,33 @@ export async function registrarTransitoItemAction(
       codigo: "error",
       mensaje:
         "No se pudo registrar el tránsito del ítem de préstamo. Inténtalo de nuevo.",
+    }
+  }
+}
+
+export async function reubicarObraAction(
+  datos: unknown,
+): Promise<ResultadoReubicarObraUI> {
+  const denegado = await comprobarEncargado()
+  if (denegado) return denegado
+
+  try {
+    const resultado = await reubicarObra(datos)
+    if (resultado.ok) {
+      revalidatePath("/admin/obras")
+      revalidatePath(`/admin/obras/${resultado.obra.id}`)
+      revalidatePath("/admin/obras/reubicar")
+      revalidatePath("/admin/ubicaciones")
+      revalidatePath("/admin/exposiciones")
+      revalidatePath("/admin/(panel)/exposiciones/[id]", "page")
+    }
+    return resultado
+  } catch (error) {
+    console.error("Error al reubicar obra", error)
+    return {
+      ok: false,
+      codigo: "error",
+      mensaje: "No se pudo reubicar la obra. Inténtalo de nuevo.",
     }
   }
 }

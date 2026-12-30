@@ -165,11 +165,34 @@ export class RepositorioGuiasDrizzle implements RepositorioGuias {
     return { ...fila, idiomas }
   }
 
+  async obtenerDetallePorUsuario(userId: number): Promise<GuiaDetalle | null> {
+    const [fila] = await obtenerDb()
+      .select({ id: guides.id })
+      .from(guides)
+      .where(eq(guides.userId, userId))
+      .limit(1)
+    if (!fila) return null
+    return this.obtenerDetalle(fila.id)
+  }
+
   async asignarIdiomas(guideId: number, languageIds: number[]): Promise<void> {
     if (languageIds.length === 0) return
     await obtenerDb()
       .insert(guidesLanguages)
       .values(languageIds.map((languageId) => ({ guideId, languageId })))
       .onConflictDoNothing()
+  }
+
+  async quitarIdioma(guideId: number, languageId: number): Promise<boolean> {
+    const eliminadas = await obtenerDb()
+      .delete(guidesLanguages)
+      .where(
+        and(
+          eq(guidesLanguages.guideId, guideId),
+          eq(guidesLanguages.languageId, languageId),
+        ),
+      )
+      .returning({ guideId: guidesLanguages.guideId })
+    return eliminadas.length > 0
   }
 }

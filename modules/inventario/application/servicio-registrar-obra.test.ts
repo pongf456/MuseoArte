@@ -58,10 +58,16 @@ function crearRepositorio(opciones?: {
   )
   const repositorio: RepositorioObras = {
     listar: vi.fn(async () => []),
+    listarEnTransito: vi.fn(async () => []),
     obtenerPorId: vi.fn(async () => null),
     existeUbicacion,
     existeMuseoExterno,
     crear,
+    actualizar: vi.fn(async () => null),
+    eliminar: vi.fn(async () => ({ estado: "no_encontrado" as const })),
+    reubicarEnTransito: vi.fn(async () => ({
+      estado: "obra_no_encontrada" as const,
+    })),
   }
   return { repositorio, crear, existeUbicacion, existeMuseoExterno }
 }

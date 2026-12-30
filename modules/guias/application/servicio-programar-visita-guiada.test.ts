@@ -48,6 +48,7 @@ function crearDependencias(opciones: {
 
   const repositorioTours: RepositorioTours = {
     listarDetalladas: vi.fn(async () => opciones.visitas ?? []),
+    obtenerDetallePorGuia: vi.fn(async () => null),
     existeDuplicado: vi.fn(async (guideId: number, scheduleId: number) =>
       opciones.existenteDuplicado ||
       (opciones.visitas ?? []).some(
@@ -73,7 +74,9 @@ function crearDependencias(opciones: {
     obtenerDetalle: vi.fn(async (id: number) =>
       (opciones.guias ?? [guia]).find((item) => item.id === id) ?? null,
     ),
+    obtenerDetallePorUsuario: vi.fn(async () => null),
     asignarIdiomas: vi.fn(async () => {}),
+    quitarIdioma: vi.fn(async () => false),
   } satisfies RepositorioGuias
 
   const repositorioHorarios = {

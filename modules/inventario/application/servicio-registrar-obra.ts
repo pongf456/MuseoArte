@@ -1,13 +1,11 @@
-import {
-  MENSAJE_MUSEO_OBRA_NO_EXISTE,
-  MENSAJE_MUSEO_OBRA_REQUERIDO,
-  MENSAJE_UBICACION_OBRA_NO_EXISTE,
-  type DatosNuevaObra,
-} from "../domain/obra"
 import type { RegistrarObra } from "../ports/in/registrar-obra"
 import type { RepositorioObras } from "../ports/out/repositorio-obras"
 import { aObraResumenDTO, type ResultadoRegistroObra } from "./dto"
 import { erroresValidacionObra, esquemaNuevaObra } from "./esquema-obra"
+import {
+  aDatosObra,
+  erroresReferenciasObra,
+} from "./validar-referencias-obra"
 
 export interface DependenciasServicioRegistrarObra {
   repositorioObras: RepositorioObras
@@ -35,52 +33,21 @@ export class ServicioRegistrarObra implements RegistrarObra {
       }
     }
 
-    const datos = parseo.data
-    const repositorio = this.dependencias.repositorioObras
-    if (!(await repositorio.existeUbicacion(datos.locationId))) {
+    const datos = aDatosObra(parseo.data)
+    const errores = await erroresReferenciasObra(
+      this.dependencias.repositorioObras,
+      datos,
+    )
+    if (errores) {
       return {
         ok: false,
         codigo: "validacion",
         mensaje: "Revisa los datos de la obra.",
-        errores: { locationId: MENSAJE_UBICACION_OBRA_NO_EXISTE },
+        errores,
       }
     }
 
-    const ownerMuseumId = datos.isOwned ? null : (datos.ownerMuseumId ?? null)
-    if (!datos.isOwned) {
-      if (ownerMuseumId === null) {
-        return {
-          ok: false,
-          codigo: "validacion",
-          mensaje: "Revisa los datos de la obra.",
-          errores: { ownerMuseumId: MENSAJE_MUSEO_OBRA_REQUERIDO },
-        }
-      }
-      if (!(await repositorio.existeMuseoExterno(ownerMuseumId))) {
-        return {
-          ok: false,
-          codigo: "validacion",
-          mensaje: "Revisa los datos de la obra.",
-          errores: { ownerMuseumId: MENSAJE_MUSEO_OBRA_NO_EXISTE },
-        }
-      }
-    }
-
-    const displayDate = datos.displayDate.trim()
-    const nuevaObra: DatosNuevaObra = {
-      locationId: datos.locationId,
-      ownerMuseumId,
-      name: datos.name,
-      type: datos.type,
-      author: datos.author,
-      conservationStatus: datos.conservationStatus,
-      creationYear: datos.creationYear,
-      displayDate: displayDate === "" ? null : displayDate,
-      isOwned: datos.isOwned,
-      insuredValue: datos.insuredValue,
-      artisticMovement: datos.artisticMovement,
-    }
-    const creada = await repositorio.crear(nuevaObra)
+    const creada = await this.dependencias.repositorioObras.crear(datos)
     return { ok: true, obra: aObraResumenDTO(creada) }
   }
 }

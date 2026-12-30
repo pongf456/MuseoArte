@@ -28,6 +28,13 @@ export interface Ubicacion {
   type: TipoUbicacion
 }
 
+export function esTipoUbicacion(valor: unknown): valor is TipoUbicacion {
+  return (
+    typeof valor === "string" &&
+    (TIPOS_UBICACION as readonly string[]).includes(valor)
+  )
+}
+
 export interface DatosUbicacion {
   name: string
   type: TipoUbicacion

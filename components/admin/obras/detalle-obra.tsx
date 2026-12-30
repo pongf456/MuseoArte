@@ -15,7 +15,9 @@ import {
   ETIQUETAS_TIPO_EXPOSICION_OBRA,
   ETIQUETAS_TIPO_OBRA,
   type ObraDetalleDTO,
+  type UbicacionDTO,
 } from "@/modules/inventario"
+import type { MuseoExternoDTO } from "@/modules/convenios"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import {
@@ -27,6 +29,22 @@ import {
 } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { formatearFecha, formatearPrecio } from "@/lib/portal/formato"
+import { EditarObra } from "./editar-obra"
+import { EliminarObra } from "./eliminar-obra"
+import type {
+  ResultadoActualizarObraUI,
+  ResultadoEliminarObraUI,
+} from "./tipos"
+
+export type EdicionObra = {
+  ubicaciones: UbicacionDTO[]
+  museosExternos: MuseoExternoDTO[]
+  accionActualizar: (datos: unknown) => Promise<ResultadoActualizarObraUI>
+}
+
+export type EliminacionObra = {
+  accionEliminar: (id: unknown) => Promise<ResultadoEliminarObraUI>
+}
 
 function Dato({
   etiqueta,
@@ -43,21 +61,49 @@ function Dato({
   )
 }
 
-function DetalleObra({ obra }: { obra: ObraDetalleDTO }) {
+function DetalleObra({
+  obra,
+  edicion,
+  eliminacion,
+}: {
+  obra: ObraDetalleDTO
+  edicion?: EdicionObra
+  eliminacion?: EliminacionObra
+}) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
-        <Link
-          href="/admin/obras"
-          className={buttonVariants({
-            variant: "ghost",
-            size: "sm",
-            className: "-ml-2 w-fit",
-          })}
-        >
-          <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" />
-          Volver a obras
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Link
+            href="/admin/obras"
+            className={buttonVariants({
+              variant: "ghost",
+              size: "sm",
+              className: "-ml-2 w-fit",
+            })}
+          >
+            <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" />
+            Volver a obras
+          </Link>
+          {(edicion || eliminacion) && (
+            <div className="flex flex-wrap items-center gap-2">
+              {edicion && (
+                <EditarObra
+                  obra={obra}
+                  ubicaciones={edicion.ubicaciones}
+                  museosExternos={edicion.museosExternos}
+                  accionActualizar={edicion.accionActualizar}
+                />
+              )}
+              {eliminacion && (
+                <EliminarObra
+                  obra={obra}
+                  accionEliminar={eliminacion.accionEliminar}
+                />
+              )}
+            </div>
+          )}
+        </div>
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline">
@@ -242,7 +288,9 @@ function DetalleObra({ obra }: { obra: ObraDetalleDTO }) {
 
       <p className="flex items-center gap-2 text-xs text-muted-foreground">
         <Frame aria-hidden="true" className="size-3.5" />
-        Consulta de solo lectura del inventario del museo.
+        {edicion
+          ? "El encargado de inventario puede actualizar o eliminar esta obra."
+          : "Consulta de solo lectura del inventario del museo."}
       </p>
     </div>
   )

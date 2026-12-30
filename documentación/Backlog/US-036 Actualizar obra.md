@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Mantener los datos del inventario actualizados (ubicación, conservación, valor) es una función esencial del encargado."
 estimacion: 3
 dependencias: [US-035]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 7
 creada: 2026-12-29
 ---
 
@@ -46,11 +46,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dada una obra existente, cuando el encargado modifica datos válidos y guarda, entonces los cambios persisten y se muestran actualizados.
-- [ ] Dado un cambio que viola la regla de propiedad, cuando se intenta guardar, entonces se rechaza.
-- [ ] Dado un valor asegurado negativo o año fuera de rango, cuando se intenta guardar, entonces se rechaza.
-- [ ] Dada una ubicación inexistente seleccionada, cuando se intenta guardar, entonces se rechaza.
-- [ ] Dado un usuario sin rol Encargado de inventario, cuando intenta actualizar una obra, entonces se rechaza.
+- [x] Dada una obra existente, cuando el encargado modifica datos válidos y guarda, entonces los cambios persisten y se muestran actualizados.
+- [x] Dado un cambio que viola la regla de propiedad, cuando se intenta guardar, entonces se rechaza.
+- [x] Dado un valor asegurado negativo o año fuera de rango, cuando se intenta guardar, entonces se rechaza.
+- [x] Dada una ubicación inexistente seleccionada, cuando se intenta guardar, entonces se rechaza.
+- [x] Dado un usuario sin rol Encargado de inventario, cuando intenta actualizar una obra, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 

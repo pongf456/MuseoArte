@@ -9,14 +9,23 @@ export {
   consultarGuias,
   registrarGuia,
 } from "./gestion-guias"
+export {
+  agregarIdiomaGuia,
+  consultarIdiomasGuia,
+  eliminarIdiomaGuia,
+} from "./gestion-idiomas-guia"
 export { consultarHorarios, registrarHorario } from "./gestion-horarios"
-export { consultarMisVisitas } from "./consulta-mis-visitas"
+export {
+  consultarMisVisitas,
+  obtenerVisitaAsignada,
+} from "./consulta-mis-visitas"
 export {
   consultarVisitasGuiadas,
   programarVisitaGuiada,
 } from "./gestion-visitas-guiadas"
 export { RepositorioGuiasDrizzle } from "./repositorio-guias-drizzle"
 export { RepositorioHorariosDrizzle } from "./repositorio-horarios-drizzle"
+export { RepositorioReservasToursDrizzle } from "./repositorio-reservas-tours-drizzle"
 export { RepositorioToursDrizzle } from "./repositorio-tours-drizzle"
 export {
   consultarToursReservables,

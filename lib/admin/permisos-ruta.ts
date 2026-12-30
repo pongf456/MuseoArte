@@ -15,6 +15,7 @@ export const ROLES_POR_RUTA: Record<string, readonly RolSistema[]> = {
   "/admin/ubicaciones": ["curator", "inventory_manager"],
   "/admin/exposiciones": ["curator"],
   "/admin/convenios": ["curator"],
+  "/admin/obras/reubicar": ["inventory_manager"],
   "/admin/obras": ["curator", "inventory_manager"],
   "/admin/mis-visitas": ["guide"],
   "/admin/mis-idiomas": ["guide"],

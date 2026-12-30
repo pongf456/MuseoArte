@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Las obras prestadas en tránsito o recepcionadas deben poder reubicarse entre salas/bóvedas para exhibirse o resguardarse."
 estimacion: 3
 dependencias: [US-024, US-034, US-035]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 7
 creada: 2026-12-29
 ---
 
@@ -46,15 +46,16 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dada una obra en tránsito y una ubicación existente, cuando el encargado la reubica, entonces `artworks.location_id` se actualiza a la ubicación destino.
-- [ ] Dada una obra cuya participación en préstamo ya fue devuelta o rechazada, cuando se intenta reubicar en esta vista, entonces el sistema lo rechaza.
-- [ ] Dada una ubicación inexistente, cuando se intenta reubicar, entonces se rechaza.
-- [ ] Dada una reubicación exitosa, cuando se consulta la obra, entonces muestra la nueva ubicación.
-- [ ] Dado un encargado autenticado, cuando consulta ubicaciones para reubicar, entonces ve solo ubicaciones existentes de tipo sala o bóveda.
-- [ ] Dado un usuario sin rol Encargado de inventario, cuando intenta reubicar, entonces se rechaza.
+- [x] Dada una obra en tránsito y una ubicación existente, cuando el encargado la reubica, entonces `artworks.location_id` se actualiza a la ubicación destino.
+- [x] Dada una obra cuya participación en préstamo ya fue devuelta o rechazada, cuando se intenta reubicar en esta vista, entonces el sistema lo rechaza.
+- [x] Dada una ubicación inexistente, cuando se intenta reubicar, entonces se rechaza.
+- [x] Dada una reubicación exitosa, cuando se consulta la obra, entonces muestra la nueva ubicación.
+- [x] Dado un encargado autenticado, cuando consulta ubicaciones para reubicar, entonces ve solo ubicaciones existentes de tipo sala o bóveda.
+- [x] Dado un usuario sin rol Encargado de inventario, cuando intenta reubicar, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 
 - No existe tabla de historial de movimientos; si se requiere trazabilidad de traslados, habría que ampliar el esquema.
-- El criterio de «obra en tránsito» se deriva de `loan_items.status` (estados distintos de `returned` y `rejected`); confirmar si se restringe solo a `in_transit`/`received`.
+- El criterio de «obra en tránsito» se deriva de `loan_items.status` activo (`requested`, `in_transit`, `received`, `verified`); una obra con al menos un ítem activo aparece una sola vez.
+- Implementada en `/admin/obras/reubicar` (solo `inventory_manager`, entrada «Reubicar obras» en la navegación); revalida `/admin/obras`, `/admin/obras/[id]`, `/admin/obras/reubicar`, `/admin/ubicaciones`, `/admin/exposiciones` y el detalle de exposición.
 - Corresponde a UI-A15 y al include U19.

@@ -11,6 +11,7 @@ import type {
   RepositorioUbicaciones,
   ResultadoEliminacionUbicacionRepositorio,
 } from "../ports/out/repositorio-ubicaciones"
+import { codigoErrorPostgres } from "./errores-postgres"
 
 function crearDb() {
   const databaseUrl = process.env.DATABASE_URL?.trim()
@@ -41,22 +42,6 @@ type FilaUbicacion = { id: number; name: string; type: string }
 
 function aUbicacion(fila: FilaUbicacion): Ubicacion {
   return { id: fila.id, name: fila.name, type: fila.type as TipoUbicacion }
-}
-
-// Los códigos vienen en el error o anidados en `cause` según el driver.
-function codigoErrorPostgres(
-  error: unknown,
-  profundidad = 0,
-): string | undefined {
-  if (profundidad > 3 || typeof error !== "object" || error === null) {
-    return undefined
-  }
-  const codigo = (error as { code?: unknown }).code
-  if (typeof codigo === "string") return codigo
-  return codigoErrorPostgres(
-    (error as { cause?: unknown }).cause,
-    profundidad + 1,
-  )
 }
 
 export class RepositorioUbicacionesDrizzle implements RepositorioUbicaciones {

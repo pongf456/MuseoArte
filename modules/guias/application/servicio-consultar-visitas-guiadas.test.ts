@@ -17,7 +17,9 @@ function crearGuias(guias: GuiaDetalle[]): RepositorioGuias {
       throw new Error("no usado")
     }),
     obtenerDetalle: vi.fn(async () => null),
+    obtenerDetallePorUsuario: vi.fn(async () => null),
     asignarIdiomas: vi.fn(async () => {}),
+    quitarIdioma: vi.fn(async () => false),
   }
 }
 
@@ -34,6 +36,7 @@ function crearHorarios(horarios: Horario[]): RepositorioHorarios {
 function crearTours(visitas: VisitaGuiadaDetalle[]): RepositorioTours {
   return {
     listarDetalladas: vi.fn(async () => visitas),
+    obtenerDetallePorGuia: vi.fn(async () => null),
     existeDuplicado: vi.fn(async () => false),
     crear: vi.fn(async () => {
       throw new Error("no usado")

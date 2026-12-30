@@ -90,6 +90,7 @@ const visitas: VisitaGuiadaDetalle[] = [
 function crearDependencias(ocupacion: Record<number, number> = {}) {
   const repositorioTours: RepositorioTours = {
     listarDetalladas: vi.fn(async () => visitas),
+    obtenerDetallePorGuia: vi.fn(async () => null),
     existeDuplicado: vi.fn(async () => false),
     crear: vi.fn(async () => visitas[0]),
   };
@@ -107,7 +108,9 @@ function crearDependencias(ocupacion: Record<number, number> = {}) {
     obtenerDetalle: vi.fn(
       async (id: number) => guias.find((guia) => guia.id === id) ?? null,
     ),
+    obtenerDetallePorUsuario: vi.fn(async () => null),
     asignarIdiomas: vi.fn(async () => {}),
+    quitarIdioma: vi.fn(async () => false),
   };
   const ocupacionTours: OcupacionTours = {
     contarOcupadosPorTour: vi.fn(async () => ocupacion),

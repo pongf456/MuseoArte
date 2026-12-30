@@ -50,12 +50,18 @@ function crearRepositorio(
 } {
   return {
     listar: vi.fn(async () => []),
+    listarEnTransito: vi.fn(async () => []),
     obtenerPorId: vi.fn(async () => resultado),
     existeUbicacion: vi.fn(async () => true),
     existeMuseoExterno: vi.fn(async () => true),
     crear: vi.fn(async () => {
       throw new Error("No usado en esta prueba")
     }),
+    actualizar: vi.fn(async () => null),
+    eliminar: vi.fn(async () => ({ estado: "no_encontrado" as const })),
+    reubicarEnTransito: vi.fn(async () => ({
+      estado: "obra_no_encontrada" as const,
+    })),
   }
 }
 

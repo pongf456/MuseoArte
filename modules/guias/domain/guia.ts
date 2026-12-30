@@ -17,6 +17,15 @@ export const MENSAJE_APELLIDOS_LARGOS =
 export const MENSAJE_IDIOMAS_REQUERIDOS = "Selecciona al menos un idioma"
 export const MENSAJE_IDIOMA_INVALIDO =
   "Selecciona idiomas válidos del catálogo"
+export const MENSAJE_IDIOMA_REQUERIDO = "Selecciona un idioma válido del catálogo."
+export const MENSAJE_IDIOMA_NO_EXISTE =
+  "El idioma seleccionado no existe en el catálogo."
+export const MENSAJE_IDIOMA_YA_ASIGNADO =
+  "Este idioma ya está asignado a tu perfil."
+export const MENSAJE_IDIOMA_NO_ASIGNADO =
+  "Este idioma no está asignado en tu lista de idiomas de trabajo."
+export const MENSAJE_GUIA_NO_VINCULADO_IDIOMAS =
+  "Tu usuario no está registrado como guía. Pide a un operador que te registre desde /admin/guias para gestionar tus idiomas."
 export const MENSAJE_GUIA_NO_ENCONTRADO = "El guía seleccionado no existe."
 
 export interface Idioma {

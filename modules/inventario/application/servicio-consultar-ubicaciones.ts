@@ -1,3 +1,4 @@
+import { esTipoUbicacion } from "../domain/ubicacion"
 import type { ConsultarUbicaciones } from "../ports/in/consultar-ubicaciones"
 import type { RepositorioUbicaciones } from "../ports/out/repositorio-ubicaciones"
 import {
@@ -17,6 +18,10 @@ export class ServicioConsultarUbicaciones implements ConsultarUbicaciones {
 
   async ejecutar(): Promise<UbicacionDTO[]> {
     const ubicaciones = await this.dependencias.repositorioUbicaciones.listar()
-    return ordenarUbicacionesDTO(ubicaciones.map(aUbicacionDTO))
+    return ordenarUbicacionesDTO(
+      ubicaciones
+        .filter((ubicacion) => esTipoUbicacion(ubicacion.type))
+        .map(aUbicacionDTO),
+    )
   }
 }

@@ -34,8 +34,12 @@ describe("navegación del backoffice", () => {
     expect(items.map((item) => item.label)).toEqual([
       "Panel",
       "Obras",
+      "Reubicar obras",
       "Ubicaciones (consulta)",
     ])
+    expect(items.find((item) => item.label === "Reubicar obras")?.href).toBe(
+      "/admin/obras/reubicar"
+    )
     expect(items.find((item) => item.label === "Ubicaciones (consulta)")?.href).toBe(
       "/admin/ubicaciones"
     )

@@ -1,6 +1,7 @@
 // Dominio de guias: entidades y reglas de negocio sin dependencias de UI ni persistencia.
 export type {
   BloqueTrabajo,
+  FiltrosBloquesTrabajo,
   SeleccionBloqueTrabajo,
 } from "./bloque-trabajo"
 export {
@@ -11,6 +12,7 @@ export {
   MENSAJE_GUIA_NO_VINCULADO,
   claveDuplicadoTour,
   construirBloquesTrabajo,
+  filtrarBloquesTrabajo,
   normalizarSeleccionBloque,
   validarSeleccionBloques,
 } from "./bloque-trabajo"
@@ -28,7 +30,12 @@ export {
   MENSAJE_APELLIDOS_LARGOS,
   MENSAJE_APELLIDOS_REQUERIDOS,
   MENSAJE_GUIA_NO_ENCONTRADO,
+  MENSAJE_GUIA_NO_VINCULADO_IDIOMAS,
   MENSAJE_IDIOMA_INVALIDO,
+  MENSAJE_IDIOMA_NO_ASIGNADO,
+  MENSAJE_IDIOMA_NO_EXISTE,
+  MENSAJE_IDIOMA_REQUERIDO,
+  MENSAJE_IDIOMA_YA_ASIGNADO,
   MENSAJE_IDIOMAS_REQUERIDOS,
   MENSAJE_NOMBRES_LARGOS,
   MENSAJE_NOMBRES_REQUERIDOS,
@@ -69,6 +76,7 @@ export {
 export type {
   DatosVisitaGuiada,
   GuiaResumen,
+  ReservaTour,
   VisitaGuiada,
   VisitaGuiadaDetalle,
 } from "./visita-guiada"
@@ -83,4 +91,5 @@ export {
   compararVisitasGuiadas,
   esVisitaGuiadaValida,
   normalizarDatosVisitaGuiada,
+  parsearIdVisitaGuiada,
 } from "./visita-guiada"

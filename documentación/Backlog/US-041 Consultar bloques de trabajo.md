@@ -8,8 +8,8 @@ prioridad: Should
 justificacion_prioridad: "Permite al guía visualizar los bloques disponibles y los que ya tiene asignados; complementa la selección de bloques."
 estimacion: 2
 dependencias: [US-008, US-021]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 7
 creada: 2026-12-29
 ---
 
@@ -44,12 +44,13 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un guía autenticado y horarios definidos, cuando abre `/admin/mi-horario`, entonces ve todos los bloques con día, hora de inicio y fin.
-- [ ] Dado un guía con bloques seleccionados, cuando consulta, entonces esos bloques aparecen marcados como seleccionados con su cupo.
-- [ ] Dado un bloque no seleccionado por el guía, cuando consulta, entonces aparece disponible para seleccionar.
-- [ ] Dado un usuario sin rol Guía, cuando intenta consultar bloques de trabajo, entonces se rechaza.
+- [x] Dado un guía autenticado y horarios definidos, cuando abre `/admin/mi-horario`, entonces ve todos los bloques con día, hora de inicio y fin.
+- [x] Dado un guía con bloques seleccionados, cuando consulta, entonces esos bloques aparecen marcados como seleccionados con su cupo.
+- [x] Dado un bloque no seleccionado por el guía, cuando consulta, entonces aparece disponible para seleccionar.
+- [x] Dado un usuario sin rol Guía, cuando intenta consultar bloques de trabajo, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 
 - La pantalla UI-A18 sirve tanto para consulta (U43) como para selección (U44/US-042); el diseño de interfaces debe reflejar ambas operaciones.
 - Los bloques de `schedules` son semanales recurrentes, no fechas específicas.
+- Implementada en `/admin/mi-horario`: bloques con día/horas y estado explícito (seleccionado con cupo o «Sin seleccionar»), filtros de cliente por día y «Solo mis bloques seleccionados» con estados vacíos diferenciados (sin horarios definidos, sin seleccionados, filtro sin resultados). El filtro no persiste en URL; no modifica el flujo de selección de US-042.

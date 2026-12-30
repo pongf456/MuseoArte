@@ -40,12 +40,21 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Spinner } from "@/components/ui/spinner"
-import type { ResultadoRegistroObraUI } from "./tipos"
+import type {
+  ResultadoActualizarObraUI,
+  ResultadoRegistroObraUI,
+} from "./tipos"
 
 type FormularioObraProps = {
   ubicaciones: UbicacionDTO[]
   museosExternos: MuseoExternoDTO[]
-  accionRegistrar: (datos: unknown) => Promise<ResultadoRegistroObraUI>
+  accionGuardar: (
+    datos: unknown,
+  ) => Promise<ResultadoRegistroObraUI | ResultadoActualizarObraUI>
+  valoresIniciales?: Partial<DatosObraFormulario>
+  textoGuardar?: string
+  mensajeErrorFallback?: string
+  onNoEncontrado?: (mensaje: string) => void
   onGuardado: (obra: ObraResumenDTO) => void
   onCancelar: () => void
 }
@@ -94,7 +103,11 @@ function AlertaError({ id, mensaje }: { id?: string; mensaje: string }) {
 function FormularioObra({
   ubicaciones,
   museosExternos,
-  accionRegistrar,
+  accionGuardar,
+  valoresIniciales,
+  textoGuardar = "Guardar obra",
+  mensajeErrorFallback = "No se pudo registrar la obra. Inténtalo de nuevo.",
+  onNoEncontrado,
   onGuardado,
   onCancelar,
 }: FormularioObraProps) {
@@ -112,7 +125,7 @@ function FormularioObra({
     formState: { errors },
   } = useForm<DatosObraFormulario>({
     resolver: zodResolver(esquemaNuevaObra),
-    defaultValues: VALORES_INICIALES,
+    defaultValues: valoresIniciales ?? VALORES_INICIALES,
   })
 
   const isOwned = useWatch({ control, name: "isOwned" })
@@ -139,7 +152,7 @@ function FormularioObra({
         setEnviando(true)
         setErrorGeneral(null)
         try {
-          const resultado = await accionRegistrar({
+          const resultado = await accionGuardar({
             ...datos,
             displayDate: datos.displayDate ?? "",
             ownerMuseumId: datos.isOwned ? null : datos.ownerMuseumId,
@@ -162,16 +175,18 @@ function FormularioObra({
               toast.error(resultado.mensaje)
               return
             }
+            if (resultado.codigo === "no_encontrado" && onNoEncontrado) {
+              onNoEncontrado(resultado.mensaje)
+              return
+            }
             setErrorGeneral(resultado.mensaje)
             toast.error(resultado.mensaje)
             return
           }
           onGuardado(resultado.obra)
         } catch {
-          const mensaje =
-            "No se pudo registrar la obra. Inténtalo de nuevo."
-          setErrorGeneral(mensaje)
-          toast.error(mensaje)
+          setErrorGeneral(mensajeErrorFallback)
+          toast.error(mensajeErrorFallback)
         } finally {
           enviandoRef.current = false
           setEnviando(false)
@@ -558,7 +573,7 @@ function FormularioObra({
               Guardando…
             </>
           ) : (
-            "Guardar obra"
+            textoGuardar
           )}
         </Button>
       </DialogFooter>

@@ -7,6 +7,7 @@ import type {
   UsuarioCandidato,
 } from "../domain/guia"
 import type {
+  ReservaTour,
   VisitaGuiada,
   VisitaGuiadaDetalle,
 } from "../domain/visita-guiada"
@@ -114,6 +115,45 @@ export function aIdiomaDTO(idioma: Idioma): IdiomaDTO {
   return { id: idioma.id, tag: idioma.tag }
 }
 
+/** Datos de la pantalla «Mis idiomas» del guía (U40 / UI-A17). */
+export interface DatosIdiomasGuiaDTO {
+  guia: GuiaOpcionDTO | null
+  idiomas: IdiomaDTO[]
+  disponibles: IdiomaDTO[]
+}
+
+export interface ErroresValidacionIdiomaGuia {
+  languageId?: string
+}
+
+export type ResultadoAgregarIdiomaGuia =
+  | { ok: true; idioma: IdiomaDTO }
+  | {
+      ok: false
+      codigo: "validacion"
+      mensaje: string
+      errores: ErroresValidacionIdiomaGuia
+    }
+  | {
+      ok: false
+      codigo: "guia_no_vinculado" | "duplicado"
+      mensaje: string
+    }
+
+export type ResultadoEliminarIdiomaGuia =
+  | { ok: true; languageId: number }
+  | {
+      ok: false
+      codigo: "validacion"
+      mensaje: string
+      errores: ErroresValidacionIdiomaGuia
+    }
+  | {
+      ok: false
+      codigo: "guia_no_vinculado" | "no_asignado"
+      mensaje: string
+    }
+
 export function aUsuarioCandidatoDTO(
   usuario: UsuarioCandidato,
 ): UsuarioCandidatoDTO {
@@ -151,6 +191,52 @@ export interface VisitaGuiadaDTO {
   maxCapacity: number
   guia: GuiaOpcionDTO
   horario: HorarioDTO
+}
+
+/** DTO de frontera: visita asignada al guía con el total de reservas. */
+export interface VisitaGuiadaAsignadaDTO extends VisitaGuiadaDTO {
+  boletosReservados: number
+}
+
+/** DTO de frontera: reserva individual asociada a un tour. */
+export interface ReservaTourDTO {
+  id: number
+  names: string
+  surnames: string
+  /** Fecha de visita `YYYY-MM-DD`. */
+  visitDate: string
+}
+
+/** Datos de la pantalla «Mis visitas» (U39 / UI-A16). */
+export interface DatosMisVisitasDTO {
+  guia: GuiaOpcionDTO | null
+  visitas: VisitaGuiadaAsignadaDTO[]
+}
+
+/** Detalle de una visita asignada con sus reservas. */
+export interface DetalleVisitaAsignadaDTO extends VisitaGuiadaAsignadaDTO {
+  reservas: ReservaTourDTO[]
+}
+
+export function aReservaTourDTO(reserva: ReservaTour): ReservaTourDTO {
+  return {
+    id: reserva.id,
+    names: reserva.names,
+    surnames: reserva.surnames,
+    visitDate: reserva.visitDate,
+  }
+}
+
+export function aVisitaGuiadaAsignadaDTO(
+  visita: VisitaGuiadaDetalle,
+  boletosReservados: number,
+): VisitaGuiadaAsignadaDTO {
+  return {
+    ...aVisitaGuiadaDTO(visita),
+    boletosReservados: Number.isFinite(boletosReservados)
+      ? Math.max(0, Math.floor(boletosReservados))
+      : 0,
+  }
 }
 
 /** Datos completos para la pantalla de visitas guiadas. */

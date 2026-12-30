@@ -1,6 +1,7 @@
 import type {
   ExposicionObra,
   ObraDetalle,
+  ObraEnTransito,
   ObraInventario,
   PrestamoObra,
   ReferenciaMuseo,
@@ -57,6 +58,51 @@ export type ResultadoRegistroObra =
       codigo: "validacion"
       mensaje: string
       errores: ErroresValidacionObra
+    }
+
+export type ResultadoActualizarObra =
+  | { ok: true; obra: ObraResumenDTO }
+  | {
+      ok: false
+      codigo: "validacion"
+      mensaje: string
+      errores: ErroresValidacionObra
+    }
+  | { ok: false; codigo: "no_encontrado"; mensaje: string }
+
+export type ResultadoEliminacionObra =
+  | { ok: true; id: number; exposicionIds: number[] }
+  | { ok: false; codigo: "no_encontrado"; mensaje: string }
+  | { ok: false; codigo: "referenciado"; mensaje: string }
+
+export interface ObraEnTransitoDTO {
+  id: number
+  name: string
+  author: string
+  location: { id: number; name: string }
+}
+
+export function aObraEnTransitoDTO(obra: ObraEnTransito): ObraEnTransitoDTO {
+  return {
+    id: obra.id,
+    name: obra.name,
+    author: obra.author,
+    location: { id: obra.location.id, name: obra.location.name },
+  }
+}
+
+export type ResultadoReubicarObra =
+  | { ok: true; obra: ObraResumenDTO }
+  | {
+      ok: false
+      codigo: "validacion"
+      mensaje: string
+      errores: ErroresValidacionObra
+    }
+  | {
+      ok: false
+      codigo: "no_encontrado" | "no_en_transito"
+      mensaje: string
     }
 
 export type ResultadoRegistroUbicacion =

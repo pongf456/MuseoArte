@@ -5,6 +5,8 @@ import type { UsuarioSesion } from "@/modules/identidad/domain/usuario"
 
 const obtenerSesionActualMock = vi.fn<() => Promise<UsuarioSesion | null>>()
 const obtenerDetalleObraMock = vi.fn()
+const consultarUbicacionesMock = vi.fn()
+const consultarMuseosExternosMock = vi.fn()
 const notFoundMock = vi.fn(() => {
   throw new Error("NEXT_NOT_FOUND")
 })
@@ -18,6 +20,7 @@ vi.mock("next/navigation", () => ({
   redirect: (url: string) => {
     throw new Error(`REDIRECT:${url}`)
   },
+  useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
 }))
 
 vi.mock("next/link", () => ({
@@ -58,8 +61,24 @@ vi.mock("@/modules/inventario", async (importOriginal) => {
     ...actual,
     obtenerDetalleObra: (...args: unknown[]) =>
       obtenerDetalleObraMock(...args),
+    consultarUbicaciones: (...args: unknown[]) =>
+      consultarUbicacionesMock(...args),
   }
 })
+
+vi.mock("@/modules/convenios", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/modules/convenios")>()
+  return {
+    ...actual,
+    consultarMuseosExternos: (...args: unknown[]) =>
+      consultarMuseosExternosMock(...args),
+  }
+})
+
+vi.mock("../actions", () => ({
+  actualizarObraAction: vi.fn(),
+  eliminarObraAction: vi.fn(),
+}))
 
 import DetalleObraPage from "./page"
 
@@ -148,7 +167,15 @@ describe("página de detalle de obra", () => {
     obtenerSesionActualMock.mockReset()
     obtenerDetalleObraMock.mockReset()
     notFoundMock.mockClear()
+    consultarUbicacionesMock.mockReset()
+    consultarMuseosExternosMock.mockReset()
     obtenerDetalleObraMock.mockResolvedValue(detalle)
+    consultarUbicacionesMock.mockResolvedValue([
+      { id: 1, name: "Sala Principal", type: "room" },
+    ])
+    consultarMuseosExternosMock.mockResolvedValue([
+      { id: 5, name: "Museo Nacional de Bellas Artes" },
+    ])
   })
 
   it("muestra el detalle completo al curador", async () => {
@@ -165,15 +192,23 @@ describe("página de detalle de obra", () => {
     expect(html).toContain("Formalizado")
     expect(html).toContain("Ítem: Verificado")
     expect(html).not.toContain("No tienes permiso para ver esta sección")
+    expect(html).not.toContain("Editar obra")
+    expect(html).not.toContain("Eliminar obra")
+    expect(consultarUbicacionesMock).not.toHaveBeenCalled()
+    expect(consultarMuseosExternosMock).not.toHaveBeenCalled()
   })
 
-  it("permite al encargado consultar el detalle", async () => {
+  it("permite al encargado consultar y editar el detalle con listas de apoyo", async () => {
     obtenerSesionActualMock.mockResolvedValue(sesionEncargado)
 
     const { html } = await renderizarPagina()
 
     expect(html).toContain("Amanecer sobre la ciénaga")
+    expect(html).toContain("Editar obra")
+    expect(html).toContain("Eliminar obra")
     expect(html).not.toContain("No tienes permiso para ver esta sección")
+    expect(consultarUbicacionesMock).toHaveBeenCalled()
+    expect(consultarMuseosExternosMock).toHaveBeenCalled()
   })
 
   it("deniega el acceso al operador", async () => {

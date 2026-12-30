@@ -118,8 +118,8 @@ export default function ObrasPage() {
             autor y filtra por tipo, corriente artística, ubicación y
             propiedad para revisar los datos artísticos y las exposiciones
             asociadas de cada obra. El encargado de inventario puede registrar
-            nuevas obras y marcar en tránsito ítems de préstamo de convenios
-            formalizados.
+            nuevas obras, actualizar los datos de las obras existentes y
+            marcar en tránsito ítems de préstamo de convenios formalizados.
           </p>
         </header>
         <Suspense fallback={<EsqueletoObras />}>

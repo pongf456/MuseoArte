@@ -45,7 +45,9 @@ function crearRepositorio(iniciales: GuiaDetalle[]) {
       throw new Error("No debería llamarse")
     }),
     obtenerDetalle,
+    obtenerDetallePorUsuario: vi.fn(async () => null),
     asignarIdiomas,
+    quitarIdioma: vi.fn(async () => false),
   }
   return { repositorio, guias, obtenerDetalle, asignarIdiomas }
 }

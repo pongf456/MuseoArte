@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "El guía necesita conocer las visitas y bloques que le fueron asignados para organizar su trabajo."
 estimacion: 3
 dependencias: [US-008, US-022, US-042]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 7
 creada: 2026-12-29
 ---
 
@@ -45,14 +45,15 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un guía autenticado con tours asignados, cuando abre `/admin/mis-visitas`, entonces ve solo sus tours con día, horario, cupo y reservas.
-- [ ] Dado un tour asignado a otro guía, cuando se intenta consultar directamente, entonces se deniega el acceso.
-- [ ] Dado un guía sin tours, cuando abre la pantalla, entonces ve un estado vacío claro.
-- [ ] Dado un guía con una reserva creada por el operador o por el visitante, cuando consulta sus visitas, entonces la visita reservada está visible.
-- [ ] Dado un usuario sin rol Guía, cuando intenta acceder a Mis visitas, entonces se rechaza.
+- [x] Dado un guía autenticado con tours asignados, cuando abre `/admin/mis-visitas`, entonces ve solo sus tours con día, horario, cupo y reservas.
+- [x] Dado un tour asignado a otro guía, cuando se intenta consultar directamente, entonces se deniega el acceso.
+- [x] Dado un guía sin tours, cuando abre la pantalla, entonces ve un estado vacío claro.
+- [x] Dado un guía con una reserva creada por el operador o por el visitante, cuando consulta sus visitas, entonces la visita reservada está visible.
+- [x] Dado un usuario sin rol Guía, cuando intenta acceder a Mis visitas, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 
 - En el esquema no existe fecha puntual para el tour; los bloques son semanales (`schedules.day`). Las visitas reservadas tienen `tickets.visit_date`.
 - La notificación al guía (U51) se refleja como visibilidad de la visita; no hay bandeja de notificaciones en el esquema.
+- Implementada en `/admin/mis-visitas` (listado con cupo máximo y conteo de `tickets` por `tour_id`, aviso cuando el usuario no tiene registro en `guides`) y detalle `/admin/mis-visitas/[id]` con horario, cupo, reservas y datos básicos; tours ajenos, inexistentes o ids inválidos devuelven 404; solo rol `guide`.
 - Corresponde a UI-A16.

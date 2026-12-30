@@ -19,7 +19,9 @@ function crearRepositorio(datos: {
     obtenerUsuario: vi.fn(async () => null),
     crear: vi.fn(async () => throwSinUso()),
     obtenerDetalle: vi.fn(async () => null),
+    obtenerDetallePorUsuario: vi.fn(async () => null),
     asignarIdiomas: vi.fn(async () => {}),
+    quitarIdioma: vi.fn(async () => false),
   }
 }
 

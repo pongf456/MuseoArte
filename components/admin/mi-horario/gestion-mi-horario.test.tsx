@@ -99,7 +99,102 @@ describe("gestión de mi horario", () => {
     expect(
       screen.queryByRole("button", { name: "Guardar bloques seleccionados" }),
     ).toBeNull()
-    expect(screen.queryByRole("checkbox")).toBeNull()
+    expect(
+      screen.queryByRole("checkbox", { name: /^Seleccionar / }),
+    ).toBeNull()
+  })
+
+  it("lista todos los disponibles con estado sin seleccionar cuando no hay seleccionados", () => {
+    renderGestion(
+      datos({
+        bloques: crearBloques().map((bloque) => ({
+          ...bloque,
+          seleccionado: false,
+          maxCapacity: null,
+          tourId: null,
+        })),
+      }),
+    )
+
+    expect(screen.getAllByText("Sin seleccionar")).toHaveLength(2)
+    expect(screen.queryByText("Seleccionado")).toBeNull()
+    expect(
+      screen.getAllByRole("checkbox", { name: /^Seleccionar / }),
+    ).toHaveLength(2)
+    expect(screen.getByText("0 de 2 bloques seleccionados")).toBeTruthy()
+  })
+
+  it("filtra los bloques por día", () => {
+    renderGestion()
+
+    fireEvent.change(screen.getByLabelText("Día"), {
+      target: { value: "2" },
+    })
+
+    const items = screen.getAllByRole("listitem")
+    expect(items).toHaveLength(1)
+    expect(within(items[0]).getByText("Martes")).toBeTruthy()
+    expect(screen.getByText(/Mostrando 1 de 2/)).toBeTruthy()
+
+    fireEvent.change(screen.getByLabelText("Día"), {
+      target: { value: "todos" },
+    })
+    expect(screen.getAllByRole("listitem")).toHaveLength(2)
+  })
+
+  it("filtra solo los bloques seleccionados por el guía", () => {
+    renderGestion()
+
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: "Solo mis bloques seleccionados" }),
+    )
+
+    const items = screen.getAllByRole("listitem")
+    expect(items).toHaveLength(1)
+    expect(within(items[0]).getByText("Martes")).toBeTruthy()
+    expect(within(items[0]).getByText("Seleccionado")).toBeTruthy()
+    expect(
+      screen.queryByRole("checkbox", { name: /^Seleccionar / }),
+    ).toBeNull()
+    expect(screen.getByText("1 de 2 bloques seleccionados · Mostrando 1 de 2")).toBeTruthy()
+  })
+
+  it("muestra estado vacío específico cuando el filtro de día no devuelve bloques y permite limpiar", () => {
+    renderGestion()
+
+    fireEvent.change(screen.getByLabelText("Día"), {
+      target: { value: "5" },
+    })
+
+    expect(
+      screen.getByText("No hay bloques de trabajo para los filtros seleccionados"),
+    ).toBeTruthy()
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0)
+
+    fireEvent.click(screen.getByRole("button", { name: "Limpiar filtros" }))
+    expect(screen.getAllByRole("listitem")).toHaveLength(2)
+  })
+
+  it("muestra estado vacío cuando se filtran los seleccionados y aún no hay ninguno", () => {
+    renderGestion(
+      datos({
+        bloques: crearBloques().map((bloque) => ({
+          ...bloque,
+          seleccionado: false,
+          maxCapacity: null,
+          tourId: null,
+        })),
+      }),
+    )
+
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: "Solo mis bloques seleccionados" }),
+    )
+
+    expect(
+      screen.getByText("Aún no tienes bloques de trabajo seleccionados"),
+    ).toBeTruthy()
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0)
   })
 
   it("lista bloques ordenados y marca los seleccionados con su cupo", () => {
@@ -185,7 +280,9 @@ describe("gestión de mi horario", () => {
     expect(accionMock).toHaveBeenCalledWith({
       bloques: [{ scheduleId: 8, maxCapacity: 15 }],
     })
-    expect(screen.queryByRole("checkbox")).toBeNull()
+    expect(
+      screen.queryByRole("checkbox", { name: /^Seleccionar / }),
+    ).toBeNull()
     expect(
       screen.getByText("Ya seleccionaste todos los bloques disponibles."),
     ).toBeTruthy()

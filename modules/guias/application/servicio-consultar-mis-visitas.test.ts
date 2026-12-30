@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest"
 import type { GuiaDetalle } from "../domain/guia"
 import type { VisitaGuiadaDetalle } from "../domain/visita-guiada"
 import type { RepositorioGuias } from "../ports/out/repositorio-guias"
+import type { RepositorioReservasTours } from "../ports/out/repositorio-reservas-tours"
 import type { RepositorioTours } from "../ports/out/repositorio-tours"
 import { ServicioConsultarMisVisitas } from "./servicio-consultar-mis-visitas"
 
@@ -53,22 +54,44 @@ const visitas: VisitaGuiadaDetalle[] = [
   },
 ]
 
-function crearServicio(visitasMock = visitas) {
+function crearServicio(
+  visitasMock = visitas,
+  reservas: Record<number, number> = { 20: 3, 22: 1 },
+  guiasMock = guias,
+) {
   const repositorioGuias = {
-    listarDetalladas: vi.fn(async () => guias),
+    listarDetalladas: vi.fn(async () => guiasMock),
   } as unknown as RepositorioGuias
   const repositorioTours = {
     listarDetalladas: vi.fn(async () => visitasMock),
   } as unknown as RepositorioTours
-  return new ServicioConsultarMisVisitas({ repositorioGuias, repositorioTours })
+  const repositorioReservasTours = {
+    contarPorTour: vi.fn(async () => reservas),
+    listarPorTour: vi.fn(async () => []),
+  } as unknown as RepositorioReservasTours
+  return {
+    servicio: new ServicioConsultarMisVisitas({
+      repositorioGuias,
+      repositorioTours,
+      repositorioReservasTours,
+    }),
+    repositorioReservasTours,
+  }
 }
 
 describe("ServicioConsultarMisVisitas", () => {
   it("lista solo las visitas del guía del usuario, ordenadas por día y hora", async () => {
-    const visitasAsignadas = await crearServicio().ejecutar(10)
+    const { servicio } = crearServicio()
 
-    expect(visitasAsignadas.map((visita) => visita.id)).toEqual([20, 22])
-    expect(visitasAsignadas[0]).toMatchObject({
+    const resultado = await servicio.ejecutar(10)
+
+    expect(resultado.guia).toEqual({
+      id: 4,
+      names: "Sofía",
+      surnames: "Vargas",
+    })
+    expect(resultado.visitas.map((visita) => visita.id)).toEqual([20, 22])
+    expect(resultado.visitas[0]).toMatchObject({
       id: 20,
       guideId: 4,
       maxCapacity: 10,
@@ -77,13 +100,52 @@ describe("ServicioConsultarMisVisitas", () => {
     })
   })
 
-  it("devuelve lista vacía cuando el usuario no tiene guía vinculado", async () => {
-    expect(await crearServicio().ejecutar(99)).toEqual([])
+  it("incluye el conteo de reservas de operador y visitante por tour", async () => {
+    const { servicio, repositorioReservasTours } = crearServicio(visitas, {
+      20: 3,
+      22: 1,
+    })
+
+    const resultado = await servicio.ejecutar(10)
+
+    expect(repositorioReservasTours.contarPorTour).toHaveBeenCalledWith([
+      20, 22,
+    ])
+    expect(resultado.visitas.map((visita) => visita.boletosReservados)).toEqual(
+      [3, 1],
+    )
   })
 
-  it("devuelve lista vacía para un identificador inválido", async () => {
-    expect(await crearServicio().ejecutar(0)).toEqual([])
-    expect(await crearServicio().ejecutar(-3)).toEqual([])
+  it("usa cero reservas para tours sin boletos en el mapa", async () => {
+    const { servicio } = crearServicio(visitas, {})
+
+    const resultado = await servicio.ejecutar(10)
+
+    expect(resultado.visitas.map((visita) => visita.boletosReservados)).toEqual(
+      [0, 0],
+    )
+  })
+
+  it("devuelve guía nulo y lista vacía cuando el usuario no tiene guía vinculado", async () => {
+    const { servicio } = crearServicio()
+
+    expect(await servicio.ejecutar(99)).toEqual({ guia: null, visitas: [] })
+  })
+
+  it("devuelve guía nulo para un identificador inválido", async () => {
+    const { servicio } = crearServicio()
+
+    expect(await servicio.ejecutar(0)).toEqual({ guia: null, visitas: [] })
+    expect(await servicio.ejecutar(-3)).toEqual({ guia: null, visitas: [] })
+  })
+
+  it("devuelve guía con lista vacía cuando el guía no tiene tours asignados", async () => {
+    const { servicio } = crearServicio(visitas.filter((v) => v.guideId !== 4))
+
+    const resultado = await servicio.ejecutar(10)
+
+    expect(resultado.guia).toMatchObject({ id: 4 })
+    expect(resultado.visitas).toEqual([])
   })
 
   it("omite visitas con cupo máximo inválido", async () => {
@@ -99,8 +161,10 @@ describe("ServicioConsultarMisVisitas", () => {
       },
     ]
 
-    const resultado = await crearServicio(conVisitaInvalida).ejecutar(10)
+    const { servicio } = crearServicio(conVisitaInvalida)
 
-    expect(resultado.map((visita) => visita.id)).toEqual([20, 22])
+    const resultado = await servicio.ejecutar(10)
+
+    expect(resultado.visitas.map((visita) => visita.id)).toEqual([20, 22])
   })
 })

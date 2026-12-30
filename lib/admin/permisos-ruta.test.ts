@@ -23,6 +23,9 @@ describe("permisos de rutas administrativas", () => {
       "curator",
       "inventory_manager",
     ])
+    expect(rolesRequeridosParaRuta("/admin/obras/reubicar")).toEqual([
+      "inventory_manager",
+    ])
     expect(rolesRequeridosParaRuta("/admin/obras")).toEqual([
       "curator",
       "inventory_manager",
@@ -80,5 +83,20 @@ describe("permisos de rutas administrativas", () => {
     )
     expect(puedeAccederRuta(["operator"], "/admin/obras")).toBe(false)
     expect(puedeAccederRuta(["guide"], "/admin/obras/12")).toBe(false)
+  })
+
+  it("restringe la reubicación de obras solo al encargado de inventario", () => {
+    expect(rolesRequeridosParaRuta("/admin/obras/reubicar")).toEqual([
+      "inventory_manager",
+    ])
+    expect(
+      puedeAccederRuta(["inventory_manager"], "/admin/obras/reubicar"),
+    ).toBe(true)
+    expect(puedeAccederRuta(["curator"], "/admin/obras/reubicar")).toBe(false)
+    expect(puedeAccederRuta(["operator"], "/admin/obras/reubicar")).toBe(false)
+    expect(puedeAccederRuta(["guide"], "/admin/obras/reubicar")).toBe(false)
+    expect(puedeAccederRuta(["inventory_manager"], "/admin/obras/12")).toBe(
+      true,
+    )
   })
 })

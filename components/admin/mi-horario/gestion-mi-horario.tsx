@@ -5,6 +5,7 @@ import {
   CalendarClock,
   CircleAlert,
   CircleCheck,
+  FilterXIcon,
 } from "lucide-react"
 import {
   esquemaSeleccionBloquesTrabajo,
@@ -14,8 +15,11 @@ import {
 } from "@/modules/guias/application"
 import {
   compararHorarios,
+  DIAS_SEMANA,
   ETIQUETAS_DIA,
+  filtrarBloquesTrabajo,
   MENSAJE_BLOQUE_REQUERIDO,
+  type DiaSemana,
 } from "@/modules/guias/domain"
 import { FormField } from "@/components/form-field"
 import { Badge } from "@/components/ui/badge"
@@ -40,6 +44,9 @@ type GestionMiHorarioProps = {
 }
 
 type EstadoSeleccion = Record<number, { marcado: boolean; cupo: string }>
+
+const ESTILO_SELECT =
+  "h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm dark:bg-input/30"
 
 function etiquetaBloque(horario: HorarioDTO): string {
   return `${ETIQUETAS_DIA[horario.day]} de ${horario.startTime} a ${
@@ -66,9 +73,23 @@ function GestionMiHorario({
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null)
   const [mensajeExito, setMensajeExito] = useState<string | null>(null)
   const [enviando, setEnviando] = useState(false)
+  const [diaFiltro, setDiaFiltro] = useState<DiaSemana | "todos">("todos")
+  const [soloSeleccionados, setSoloSeleccionados] = useState(false)
 
   const disponibles = bloques.filter((bloque) => !bloque.seleccionado)
   const seleccionados = bloques.length - disponibles.length
+  const hayFiltros = diaFiltro !== "todos" || soloSeleccionados
+  const bloquesVisibles = filtrarBloquesTrabajo(bloques, {
+    dia: diaFiltro === "todos" ? undefined : diaFiltro,
+    soloSeleccionados,
+  })
+  const disponiblesVisibles = bloquesVisibles.filter(
+    (bloque) => !bloque.seleccionado,
+  ).length
+  const limpiarFiltros = () => {
+    setDiaFiltro("todos")
+    setSoloSeleccionados(false)
+  }
 
   const alternarBloque = (scheduleId: number, marcado: boolean) => {
     setSeleccion((actual) => ({
@@ -250,6 +271,58 @@ function GestionMiHorario({
             asistentes para cada uno.
           </CardDescription>
         </CardHeader>
+        <div
+          role="search"
+          aria-label="Filtrar bloques de trabajo"
+          className="flex flex-col gap-3 border-b p-4 sm:flex-row sm:flex-wrap sm:items-end"
+        >
+          <div className="flex flex-col gap-2 sm:w-56">
+            <Label htmlFor="filtro-mi-horario-dia">Día</Label>
+            <select
+              id="filtro-mi-horario-dia"
+              value={diaFiltro}
+              onChange={(event) =>
+                setDiaFiltro(
+                  event.target.value === "todos"
+                    ? "todos"
+                    : (Number(event.target.value) as DiaSemana),
+                )
+              }
+              className={ESTILO_SELECT}
+            >
+              <option value="todos">Todos los días</option>
+              {DIAS_SEMANA.map((dia) => (
+                <option key={dia} value={String(dia)}>
+                  {ETIQUETAS_DIA[dia]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex items-center gap-2 sm:pb-1.5">
+            <Checkbox
+              id="filtro-mi-horario-solo-seleccionados"
+              checked={soloSeleccionados}
+              onCheckedChange={(valor) => setSoloSeleccionados(valor)}
+            />
+            <Label
+              htmlFor="filtro-mi-horario-solo-seleccionados"
+              className="cursor-pointer font-normal"
+            >
+              Solo mis bloques seleccionados
+            </Label>
+          </div>
+          {hayFiltros && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={limpiarFiltros}
+            >
+              <FilterXIcon aria-hidden="true" data-icon="inline-start" />
+              Limpiar filtros
+            </Button>
+          )}
+        </div>
         <form noValidate onSubmit={onSubmit}>
           {mensajeExito && (
             <div
@@ -277,8 +350,33 @@ function GestionMiHorario({
             </div>
           )}
 
+          {bloquesVisibles.length === 0 ? (
+            <div className="flex flex-col items-start gap-2 p-6">
+              {soloSeleccionados && seleccionados === 0 ? (
+                <>
+                  <p className="font-medium">
+                    Aún no tienes bloques de trabajo seleccionados
+                  </p>
+                  <p className="max-w-md text-sm leading-6 text-muted-foreground">
+                    Selecciona un bloque disponible para que aparezca en esta
+                    vista.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="font-medium">
+                    No hay bloques de trabajo para los filtros seleccionados
+                  </p>
+                  <p className="max-w-md text-sm leading-6 text-muted-foreground">
+                    Prueba con otro día o limpia los filtros para ver todos los
+                    bloques.
+                  </p>
+                </>
+              )}
+            </div>
+          ) : (
           <ul className="divide-y">
-            {bloques.map((bloque) => {
+            {bloquesVisibles.map((bloque) => {
               const horario = bloque.horario
               const etiqueta = etiquetaBloque(horario)
               const estado = seleccion[horario.id]
@@ -299,11 +397,13 @@ function GestionMiHorario({
                         />
                       </span>
                       <p className="font-medium">{ETIQUETAS_DIA[horario.day]}</p>
-                      {bloque.seleccionado && (
+                      {bloque.seleccionado ? (
                         <Badge variant="secondary">
                           <CircleCheck aria-hidden="true" />
                           Seleccionado
                         </Badge>
+                      ) : (
+                        <Badge variant="outline">Sin seleccionar</Badge>
                       )}
                     </div>
                     <p className="text-sm tabular-nums text-muted-foreground">
@@ -365,15 +465,23 @@ function GestionMiHorario({
               )
             })}
           </ul>
+          )}
 
           <div className="flex flex-col gap-3 border-t px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">
               {seleccionados} de {bloques.length}{" "}
               {bloques.length === 1 ? "bloque seleccionado" : "bloques seleccionados"}
+              {hayFiltros
+                ? ` · Mostrando ${bloquesVisibles.length} de ${bloques.length}`
+                : ""}
             </p>
             {disponibles.length === 0 ? (
               <p className="text-sm text-muted-foreground">
                 Ya seleccionaste todos los bloques disponibles.
+              </p>
+            ) : disponiblesVisibles === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                No hay bloques sin seleccionar con los filtros aplicados.
               </p>
             ) : (
               <Button type="submit" disabled={enviando}>

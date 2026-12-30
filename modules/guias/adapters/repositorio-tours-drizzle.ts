@@ -108,6 +108,35 @@ export class RepositorioToursDrizzle implements RepositorioTours {
     return filas.map(aVisitaGuiadaDetalle)
   }
 
+  async obtenerDetallePorGuia(
+    id: number,
+    guideId: number,
+  ): Promise<VisitaGuiadaDetalle | null> {
+    if (
+      !Number.isInteger(id) ||
+      id <= 0 ||
+      !Number.isInteger(guideId) ||
+      guideId <= 0
+    ) {
+      return null
+    }
+    const [fila] = await obtenerDb()
+      .select({
+        ...columnas,
+        guiaNames: guides.names,
+        guiaSurnames: guides.surnames,
+        day: schedules.day,
+        startTime: schedules.startTime,
+        endTime: schedules.endTime,
+      })
+      .from(tours)
+      .innerJoin(guides, eq(tours.guideId, guides.id))
+      .innerJoin(schedules, eq(tours.scheduleId, schedules.id))
+      .where(and(eq(tours.id, id), eq(tours.guideId, guideId)))
+      .limit(1)
+    return fila ? aVisitaGuiadaDetalle(fila) : null
+  }
+
   async existeDuplicado(
     guideId: number,
     scheduleId: number,

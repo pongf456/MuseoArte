@@ -1,8 +1,12 @@
 // Puertos de entrada de inventario: interfaces consumidas por adaptadores de entrada.
+export type { ActualizarObra } from "./actualizar-obra"
 export type { ActualizarUbicacion } from "./actualizar-ubicacion"
 export type { ConsultarDetalleObra } from "./consultar-detalle-obra"
 export type { ConsultarObras } from "./consultar-obras"
+export type { ConsultarObrasEnTransito } from "./consultar-obras-en-transito"
 export type { ConsultarUbicaciones } from "./consultar-ubicaciones"
+export type { EliminarObra } from "./eliminar-obra"
 export type { EliminarUbicacion } from "./eliminar-ubicacion"
 export type { RegistrarObra } from "./registrar-obra"
 export type { RegistrarUbicacion } from "./registrar-ubicacion"
+export type { ReubicarObra } from "./reubicar-obra"

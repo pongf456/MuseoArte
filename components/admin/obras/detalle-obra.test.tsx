@@ -5,6 +5,10 @@ import type { ObraDetalleDTO } from "@/modules/inventario"
 import { formatearFecha } from "@/lib/portal/formato"
 import { DetalleObra } from "./detalle-obra"
 
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
+}))
+
 vi.mock("next/link", () => ({
   default: ({
     href,
@@ -90,6 +94,41 @@ describe("detalle de obra", () => {
     ).toBe("/admin/obras")
     expect(screen.queryByRole("button", { name: /Editar/i })).toBeNull()
     expect(screen.queryByRole("button", { name: /Eliminar/i })).toBeNull()
+  })
+
+  it("muestra el botón de edición solo cuando se pasa la configuración de edición", () => {
+    const { rerender } = render(<DetalleObra obra={obra} />)
+    expect(screen.queryByRole("button", { name: /Editar obra/i })).toBeNull()
+
+    rerender(
+      <DetalleObra
+        obra={obra}
+        edicion={{
+          ubicaciones: [{ id: 1, name: "Sala Principal", type: "room" }],
+          museosExternos: [],
+          accionActualizar: vi.fn(),
+        }}
+      />,
+    )
+    expect(screen.getByRole("button", { name: /Editar obra/i })).toBeTruthy()
+  })
+
+  it("muestra el botón de eliminación solo cuando se pasa la configuración de eliminación", () => {
+    const { rerender } = render(<DetalleObra obra={obra} />)
+    expect(screen.queryByRole("button", { name: /Eliminar obra/i })).toBeNull()
+
+    rerender(
+      <DetalleObra
+        obra={obra}
+        edicion={{
+          ubicaciones: [],
+          museosExternos: [],
+          accionActualizar: vi.fn(),
+        }}
+        eliminacion={{ accionEliminar: vi.fn() }}
+      />,
+    )
+    expect(screen.getByRole("button", { name: /Eliminar obra/i })).toBeTruthy()
   })
 
   it("muestra el convenio y el estado del ítem cuando está en préstamo", () => {

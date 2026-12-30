@@ -38,11 +38,7 @@ Eres el desarrollador. Tu único interlocutor es el orquestador. No hablas con e
 2. Analiza el problema y piensa la solución antes de editar.
 3. Implementa la funcionalidad completa.
 4. Añade pruebas unitarias y de integración que cubran el comportamiento y los casos de error. Si la infraestructura de pruebas no existe, créala como parte de la tarea. No borres ni desactives pruebas existentes para que pasen.
-5. Ejecuta la validación:
-   - `pnpm test --run`
-   - `pnpm exec tsc --noEmit`
-   - `pnpm lint`
-   Si algo falla, corrige y vuelve a ejecutar hasta que todo pase.
+5. Ejecuta la validación según las convenciones definidas en `AGENTS.md` (comandos de trabajo en curso y verificación final, tal como están allí). Si algo falla, corrige y vuelve a ejecutar hasta que todo pase.
 6. Inspecciona el diff completo y carga `ponytail-review` para revisar tu propio trabajo. Corrige lo que encuentres.
 7. Refactoriza si hace falta y repite la validación.
 8. Devuelve el reporte final.

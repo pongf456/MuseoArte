@@ -33,6 +33,15 @@ export interface VisitaGuiadaDetalle extends VisitaGuiada {
   horario: Horario
 }
 
+/** Reserva (boleto con tour asignado) visible en el detalle del guía. */
+export interface ReservaTour {
+  id: number
+  names: string
+  surnames: string
+  /** Fecha de visita `YYYY-MM-DD`. */
+  visitDate: string
+}
+
 /** Error de clave única `(guide_id, schedule_id)` detectado al persistir. */
 export class ErrorVisitaGuiadaDuplicada extends Error {
   constructor() {
@@ -80,6 +89,13 @@ export function esVisitaGuiadaValida(
     visita.maxCapacity > 0 &&
     esHorarioValido(visita.horario)
   )
+}
+
+/** Convierte un id de tour en entero positivo; null si es inválido. */
+export function parsearIdVisitaGuiada(valor: unknown): number | null {
+  if (typeof valor !== "string" || !/^[1-9]\d*$/.test(valor)) return null
+  const id = Number(valor)
+  return Number.isSafeInteger(id) ? id : null
 }
 
 /** Ordena por día, hora de inicio, apellidos/nombres del guía e id. */

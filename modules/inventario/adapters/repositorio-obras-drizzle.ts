@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm"
+import { and, asc, eq, inArray } from "drizzle-orm"
 import { drizzle } from "drizzle-orm/postgres"
 import {
   artworks,
@@ -10,17 +10,25 @@ import {
   locations,
 } from "@/database/schema"
 import {
+  ESTADOS_ITEM_PRESTAMO_OBRA_EN_TRANSITO,
   esTipoObra,
   type DatosNuevaObra,
   type EstadoConvenio,
   type EstadoItemPrestamo,
   type ExposicionObra,
   type ObraDetalle,
+  type ObraEnTransito,
   type ObraInventario,
   type PrestamoObra,
   type TipoExposicionObra,
 } from "../domain/obra"
-import type { RepositorioObras } from "../ports/out/repositorio-obras"
+import { esTipoUbicacion } from "../domain/ubicacion"
+import type {
+  RepositorioObras,
+  ResultadoEliminacionObraRepositorio,
+  ResultadoReubicacionObraRepositorio,
+} from "../ports/out/repositorio-obras"
+import { codigoErrorPostgres } from "./errores-postgres"
 
 function crearDb() {
   const databaseUrl = process.env.DATABASE_URL?.trim()
@@ -148,6 +156,30 @@ export class RepositorioObrasDrizzle implements RepositorioObras {
     return filas.map(aObraInventario)
   }
 
+  async listarEnTransito(): Promise<ObraEnTransito[]> {
+    const filas = await obtenerDb()
+      .selectDistinct({
+        id: artworks.id,
+        name: artworks.name,
+        author: artworks.author,
+        locationId: locations.id,
+        locationName: locations.name,
+      })
+      .from(loanItems)
+      .innerJoin(artworks, eq(loanItems.artworkId, artworks.id))
+      .innerJoin(locations, eq(artworks.locationId, locations.id))
+      .where(
+        inArray(loanItems.status, [...ESTADOS_ITEM_PRESTAMO_OBRA_EN_TRANSITO]),
+      )
+      .orderBy(asc(artworks.name), asc(artworks.id))
+    return filas.map((fila) => ({
+      id: fila.id,
+      name: fila.name,
+      author: fila.author,
+      location: { id: fila.locationId, name: fila.locationName },
+    }))
+  }
+
   async existeUbicacion(id: number): Promise<boolean> {
     const filas = await obtenerDb()
       .select({ id: locations.id })
@@ -204,6 +236,141 @@ export class RepositorioObrasDrizzle implements RepositorioObras {
       }
       return aObraInventario(fila)
     })
+  }
+
+  async actualizar(
+    id: number,
+    datos: DatosNuevaObra,
+  ): Promise<ObraInventario | null> {
+    const db = obtenerDb()
+    return db.transaction(async (tx) => {
+      const [actualizacion] = await tx
+        .update(artworks)
+        .set({
+          locationId: datos.locationId,
+          ownerMuseumId: datos.ownerMuseumId,
+          name: datos.name,
+          type: datos.type,
+          author: datos.author,
+          conservationStatus: datos.conservationStatus,
+          creationYear: datos.creationYear,
+          displayDate: datos.displayDate,
+          isOwned: datos.isOwned,
+          insuredValue: datos.insuredValue.toFixed(2),
+          artisticMovement: datos.artisticMovement,
+        })
+        .where(eq(artworks.id, id))
+        .returning({ id: artworks.id })
+      if (!actualizacion) return null
+
+      const [fila] = await tx
+        .select(columnasObra)
+        .from(artworks)
+        .innerJoin(locations, eq(artworks.locationId, locations.id))
+        .leftJoin(
+          externalMuseums,
+          eq(artworks.ownerMuseumId, externalMuseums.id),
+        )
+        .where(eq(artworks.id, actualizacion.id))
+        .limit(1)
+      if (!fila) {
+        throw new Error("No se pudo recuperar la obra actualizada")
+      }
+      return aObraInventario(fila)
+    })
+  }
+
+  async eliminar(id: number): Promise<ResultadoEliminacionObraRepositorio> {
+    try {
+      const db = obtenerDb()
+      return await db.transaction(
+        async (tx): Promise<ResultadoEliminacionObraRepositorio> => {
+          const filasExposiciones = await tx
+            .select({ exhibitionId: exhibitionsArtworks.exhibitionId })
+            .from(exhibitionsArtworks)
+            .where(eq(exhibitionsArtworks.artworkId, id))
+          const [fila] = await tx
+            .delete(artworks)
+            .where(eq(artworks.id, id))
+            .returning({ id: artworks.id })
+          if (!fila) return { estado: "no_encontrado" }
+          return {
+            estado: "eliminado",
+            exposicionIds: filasExposiciones.map(
+              (filaExposicion) => filaExposicion.exhibitionId,
+            ),
+          }
+        },
+      )
+    } catch (error) {
+      // `loan_items.artwork_id` tiene ON DELETE RESTRICT: Postgres rechaza el borrado.
+      if (codigoErrorPostgres(error) === "23503") {
+        return { estado: "referenciado" }
+      }
+      throw error
+    }
+  }
+
+  async reubicarEnTransito(
+    id: number,
+    locationId: number,
+  ): Promise<ResultadoReubicacionObraRepositorio> {
+    const db = obtenerDb()
+    return db.transaction(
+      async (tx): Promise<ResultadoReubicacionObraRepositorio> => {
+        const [obra] = await tx
+          .select({ id: artworks.id })
+          .from(artworks)
+          .where(eq(artworks.id, id))
+          .limit(1)
+        if (!obra) return { estado: "obra_no_encontrada" }
+
+        const [itemActivo] = await tx
+          .select({ artworkId: loanItems.artworkId })
+          .from(loanItems)
+          .where(
+            and(
+              eq(loanItems.artworkId, id),
+              inArray(loanItems.status, [
+                ...ESTADOS_ITEM_PRESTAMO_OBRA_EN_TRANSITO,
+              ]),
+            ),
+          )
+          .limit(1)
+        if (!itemActivo) return { estado: "no_en_transito" }
+
+        const [ubicacion] = await tx
+          .select({ id: locations.id, type: locations.type })
+          .from(locations)
+          .where(eq(locations.id, locationId))
+          .limit(1)
+        if (!ubicacion || !esTipoUbicacion(ubicacion.type)) {
+          return { estado: "ubicacion_no_encontrada" }
+        }
+
+        const [actualizacion] = await tx
+          .update(artworks)
+          .set({ locationId })
+          .where(eq(artworks.id, id))
+          .returning({ id: artworks.id })
+        if (!actualizacion) return { estado: "obra_no_encontrada" }
+
+        const [fila] = await tx
+          .select(columnasObra)
+          .from(artworks)
+          .innerJoin(locations, eq(artworks.locationId, locations.id))
+          .leftJoin(
+            externalMuseums,
+            eq(artworks.ownerMuseumId, externalMuseums.id),
+          )
+          .where(eq(artworks.id, id))
+          .limit(1)
+        if (!fila) {
+          throw new Error("No se pudo recuperar la obra reubicada")
+        }
+        return { estado: "reubicada", obra: aObraInventario(fila) }
+      },
+    )
   }
 
   async obtenerPorId(id: number): Promise<ObraDetalle | null> {

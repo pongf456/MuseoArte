@@ -35,7 +35,9 @@ function crearRepositorio(usuarios: EstadoUsuarioGuia[]) {
     obtenerUsuario,
     crear,
     obtenerDetalle: vi.fn(async () => null),
+    obtenerDetallePorUsuario: vi.fn(async () => null),
     asignarIdiomas: vi.fn(async () => {}),
+    quitarIdioma: vi.fn(async () => false),
   }
   return { repositorio, usuarios, guias, obtenerUsuario, crear }
 }

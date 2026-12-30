@@ -38,4 +38,23 @@ describe("caso de uso consultar ubicaciones", () => {
 
     expect(await servicio.ejecutar()).toEqual([])
   })
+
+  it("descarta ubicaciones de tipo distinto a sala o bóveda", async () => {
+    const servicio = new ServicioConsultarUbicaciones({
+      repositorioUbicaciones: crearRepositorio([
+        { id: 2, name: "Sala central", type: "room" },
+        {
+          id: 3,
+          name: "Depósito",
+          type: "deposit" as "room",
+        },
+        { id: 1, name: "Bóveda norte", type: "vault" },
+      ]),
+    })
+
+    expect(await servicio.ejecutar()).toEqual([
+      { id: 1, name: "Bóveda norte", type: "vault" },
+      { id: 2, name: "Sala central", type: "room" },
+    ])
+  })
 })

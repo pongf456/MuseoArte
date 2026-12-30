@@ -9,10 +9,18 @@ import { RequerirRol } from "@/components/admin/requerir-rol"
 import { buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
+  consultarUbicaciones,
   obtenerDetalleObra,
   parsearIdObra,
   type ObraDetalleDTO,
+  type UbicacionDTO,
 } from "@/modules/inventario"
+import {
+  consultarMuseosExternos,
+  type MuseoExternoDTO,
+} from "@/modules/convenios"
+import { obtenerSesionActual } from "@/modules/identidad"
+import { actualizarObraAction, eliminarObraAction } from "../actions"
 
 export const metadata: Metadata = {
   title: "Detalle de obra",
@@ -71,9 +79,23 @@ async function ContenidoDetalleObra({ params }: { params: Params }) {
 
   await io()
 
+  const sesion = await obtenerSesionActual()
+  const esEncargadoInventario =
+    sesion?.roles.includes("inventory_manager") ?? false
+
   let obra: ObraDetalleDTO | null
+  let ubicaciones: UbicacionDTO[] = []
+  let museosExternos: MuseoExternoDTO[] = []
   try {
     obra = await obtenerDetalleObra(idNumerico)
+    if (obra && esEncargadoInventario) {
+      const [ubicacionesCargadas, museosCargados] = await Promise.all([
+        consultarUbicaciones(),
+        consultarMuseosExternos(),
+      ])
+      ubicaciones = ubicacionesCargadas
+      museosExternos = museosCargados
+    }
   } catch (error) {
     console.error("No se pudo consultar el detalle de la obra", error)
     return <ErrorCargaObra />
@@ -81,7 +103,25 @@ async function ContenidoDetalleObra({ params }: { params: Params }) {
 
   if (!obra) notFound()
 
-  return <DetalleObra obra={obra} />
+  return (
+    <DetalleObra
+      obra={obra}
+      edicion={
+        esEncargadoInventario
+          ? {
+              ubicaciones,
+              museosExternos,
+              accionActualizar: actualizarObraAction,
+            }
+          : undefined
+      }
+      eliminacion={
+        esEncargadoInventario
+          ? { accionEliminar: eliminarObraAction }
+          : undefined
+      }
+    />
+  )
 }
 
 export default function DetalleObraPage({ params }: { params: Params }) {

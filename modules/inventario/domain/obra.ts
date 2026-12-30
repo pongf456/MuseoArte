@@ -105,6 +105,18 @@ export {
 } from "@/modules/convenios/domain/prestamo"
 
 export const MENSAJE_OBRA_NO_ENCONTRADA = "La obra ya no está disponible."
+export const MENSAJE_OBRA_NO_EN_TRANSITO =
+  "Solo se pueden reubicar obras en tránsito con un préstamo activo."
+export const MENSAJE_OBRA_CON_PRESTAMO =
+  "No se puede eliminar la obra porque pertenece a un préstamo."
+
+/** Estados de ítem de préstamo que mantienen a la obra en tránsito. */
+export const ESTADOS_ITEM_PRESTAMO_OBRA_EN_TRANSITO = [
+  "requested",
+  "in_transit",
+  "received",
+  "verified",
+] as const satisfies readonly EstadoItemPrestamo[]
 
 export interface ReferenciaUbicacion {
   id: number
@@ -156,6 +168,14 @@ export interface PrestamoObra {
 export interface ObraDetalle extends ObraInventario {
   exposiciones: ExposicionObra[]
   prestamos: PrestamoObra[]
+}
+
+/** Obra con algún ítem de préstamo activo, lista para reubicar. */
+export interface ObraEnTransito {
+  id: number
+  name: string
+  author: string
+  location: ReferenciaUbicacion
 }
 
 export interface FiltrosObras {

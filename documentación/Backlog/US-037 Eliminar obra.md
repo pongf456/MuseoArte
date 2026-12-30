@@ -8,8 +8,8 @@ prioridad: Should
 justificacion_prioridad: "Permite depurar registros erróneos del inventario, pero debe estar restringida para no perder trazabilidad de obras en préstamo o exposiciones."
 estimacion: 3
 dependencias: [US-035]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 7
 creada: 2026-12-29
 ---
 
@@ -46,10 +46,10 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dada una obra sin ítems de préstamo, cuando el encargado confirma su eliminación, entonces la obra y sus asociaciones en `exhibitions_artworks` se eliminan.
-- [ ] Dada una obra referenciada en `loan_items`, cuando se intenta eliminar, entonces el sistema lo bloquea mostrando el motivo.
-- [ ] Dada la acción de eliminar, cuando el usuario cancela la confirmación, entonces la obra permanece sin cambios.
-- [ ] Dado un usuario sin rol Encargado de inventario, cuando intenta eliminar una obra, entonces se rechaza.
+- [x] Dada una obra sin ítems de préstamo, cuando el encargado confirma su eliminación, entonces la obra y sus asociaciones en `exhibitions_artworks` se eliminan.
+- [x] Dada una obra referenciada en `loan_items`, cuando se intenta eliminar, entonces el sistema lo bloquea mostrando el motivo.
+- [x] Dada la acción de eliminar, cuando el usuario cancela la confirmación, entonces la obra permanece sin cambios.
+- [x] Dado un usuario sin rol Encargado de inventario, cuando intenta eliminar una obra, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 

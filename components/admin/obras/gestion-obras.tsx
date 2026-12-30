@@ -309,7 +309,7 @@ function GestionObras({
             <FormularioObra
               ubicaciones={ubicaciones}
               museosExternos={museosExternos}
-              accionRegistrar={accionRegistrarObra}
+              accionGuardar={accionRegistrarObra}
               onGuardado={manejarGuardado}
               onCancelar={() => setFormularioAbierto(false)}
             />

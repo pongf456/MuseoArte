@@ -5,6 +5,7 @@ import {
   MENSAJE_BLOQUES_REPETIDOS,
   claveDuplicadoTour,
   construirBloquesTrabajo,
+  filtrarBloquesTrabajo,
   normalizarSeleccionBloque,
   validarSeleccionBloques,
 } from "./bloque-trabajo"
@@ -90,5 +91,33 @@ describe("dominio bloques de trabajo", () => {
       maxCapacity: 12,
       tourId: 9,
     })
+  })
+
+  it("filtra bloques por día y por seleccionados", () => {
+    const bloques = construirBloquesTrabajo(horarios, [
+      { id: 9, guideId: 4, scheduleId: 3, maxCapacity: 12 },
+    ])
+
+    expect(
+      filtrarBloquesTrabajo(bloques, { dia: 1 }).map((b) => b.horario.id),
+    ).toEqual([2, 1])
+    expect(
+      filtrarBloquesTrabajo(bloques, { soloSeleccionados: true }).map(
+        (b) => b.horario.id,
+      ),
+    ).toEqual([3])
+    expect(
+      filtrarBloquesTrabajo(bloques, {
+        dia: 5,
+        soloSeleccionados: true,
+      }).map((b) => b.horario.id),
+    ).toEqual([3])
+    expect(
+      filtrarBloquesTrabajo(bloques, {
+        dia: 1,
+        soloSeleccionados: true,
+      }),
+    ).toEqual([])
+    expect(filtrarBloquesTrabajo(bloques, {})).toHaveLength(3)
   })
 })

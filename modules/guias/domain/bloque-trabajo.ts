@@ -2,6 +2,7 @@
 import {
   compararHorarios,
   esHorarioValido,
+  type DiaSemana,
   type Horario,
 } from "./horario"
 import {
@@ -30,6 +31,11 @@ export interface BloqueTrabajo {
   seleccionado: boolean
   maxCapacity: number | null
   tourId: number | null
+}
+
+export interface FiltrosBloquesTrabajo {
+  dia?: DiaSemana
+  soloSeleccionados?: boolean
 }
 
 function esEnteroPositivo(valor: unknown): valor is number {
@@ -78,6 +84,20 @@ export function validarSeleccionBloques(
 /** Clave de duplicado `(guide_id, schedule_id)` de `tours`. */
 export function claveDuplicadoTour(guideId: number, scheduleId: number): string {
   return `${guideId}|${scheduleId}`
+}
+
+/** Filtra bloques de trabajo por día y/o solo los ya seleccionados por el guía. */
+export function filtrarBloquesTrabajo<T extends BloqueTrabajo>(
+  bloques: readonly T[],
+  filtros: FiltrosBloquesTrabajo,
+): T[] {
+  return bloques.filter((bloque) => {
+    if (filtros.dia !== undefined && bloque.horario.day !== filtros.dia) {
+      return false
+    }
+    if (filtros.soloSeleccionados && !bloque.seleccionado) return false
+    return true
+  })
 }
 
 /** Combina horarios y tours del guía en bloques ordenados por día y hora. */

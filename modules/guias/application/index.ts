@@ -10,23 +10,31 @@ export type {
   DatosBloquesTrabajoDTO,
   DatosGestionGuiasDTO,
   DatosGestionVisitasGuiadasDTO,
+  DatosIdiomasGuiaDTO,
+  DatosMisVisitasDTO,
   DatosToursReservablesDTO,
+  DetalleVisitaAsignadaDTO,
   ErroresValidacionBloquesTrabajo,
   ErroresValidacionAsignacionIdiomas,
   ErroresValidacionGuia,
   ErroresValidacionHorario,
+  ErroresValidacionIdiomaGuia,
   ErroresValidacionVisitaGuiada,
   GuiaDTO,
   GuiaOpcionDTO,
   HorarioDTO,
   IdiomaDTO,
+  ReservaTourDTO,
+  ResultadoAgregarIdiomaGuia,
   ResultadoAsignacionIdiomas,
+  ResultadoEliminarIdiomaGuia,
   ResultadoProgramarVisitaGuiada,
   ResultadoRegistroGuia,
   ResultadoRegistroHorario,
   ResultadoSeleccionBloquesTrabajo,
   TourReservaDTO,
   UsuarioCandidatoDTO,
+  VisitaGuiadaAsignadaDTO,
   VisitaGuiadaDTO,
 } from "./dto"
 export {
@@ -35,12 +43,18 @@ export {
   aGuiaOpcionDTO,
   aHorarioDTO,
   aIdiomaDTO,
+  aReservaTourDTO,
   aTourReservaDTO,
   aUsuarioCandidatoDTO,
+  aVisitaGuiadaAsignadaDTO,
   aVisitaGuiadaCreadaDTO,
   aVisitaGuiadaDTO,
   calcularCupoRestante,
 } from "./dto"
+export type {
+  IdiomaGuiaFormulario,
+} from "./esquema-idioma-guia"
+export { esquemaIdiomaGuia } from "./esquema-idioma-guia"
 export type {
   SeleccionBloquesFormulario,
 } from "./esquema-seleccion-bloques-trabajo"
@@ -53,8 +67,14 @@ export type { RegistroGuiaFormulario } from "./esquema-registro-guia"
 export { esquemaRegistroGuia } from "./esquema-registro-guia"
 export type { RegistroHorarioFormulario } from "./esquema-registro-horario"
 export { esquemaRegistroHorario } from "./esquema-registro-horario"
+export type { DependenciasServicioAgregarIdiomaGuia } from "./servicio-agregar-idioma-guia"
+export { ServicioAgregarIdiomaGuia } from "./servicio-agregar-idioma-guia"
 export type { DependenciasServicioAsignarIdiomasGuia } from "./servicio-asignar-idiomas-guia"
 export { ServicioAsignarIdiomasGuia } from "./servicio-asignar-idiomas-guia"
+export type { DependenciasServicioConsultarIdiomasGuia } from "./servicio-consultar-idiomas-guia"
+export { ServicioConsultarIdiomasGuia } from "./servicio-consultar-idiomas-guia"
+export type { DependenciasServicioEliminarIdiomaGuia } from "./servicio-eliminar-idioma-guia"
+export { ServicioEliminarIdiomaGuia } from "./servicio-eliminar-idioma-guia"
 export type { DependenciasServicioConsultarBloquesTrabajo } from "./servicio-consultar-bloques-trabajo"
 export { ServicioConsultarBloquesTrabajo } from "./servicio-consultar-bloques-trabajo"
 export type { DependenciasServicioConsultarIdiomasReserva } from "./servicio-consultar-idiomas"
@@ -70,6 +90,8 @@ export {
 } from "./servicio-consultar-tours-reservables"
 export type { DependenciasServicioConsultarMisVisitas } from "./servicio-consultar-mis-visitas"
 export { ServicioConsultarMisVisitas } from "./servicio-consultar-mis-visitas"
+export type { DependenciasServicioObtenerVisitaAsignada } from "./servicio-obtener-visita-asignada"
+export { ServicioObtenerVisitaAsignada } from "./servicio-obtener-visita-asignada"
 export type { DependenciasServicioConsultarVisitasGuiadas } from "./servicio-consultar-visitas-guiadas"
 export { ServicioConsultarVisitasGuiadas } from "./servicio-consultar-visitas-guiadas"
 export type { DependenciasServicioProgramarVisitaGuiada } from "./servicio-programar-visita-guiada"

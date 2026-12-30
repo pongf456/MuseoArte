@@ -7,6 +7,7 @@ import {
   MENSAJE_GUIA_REQUERIDO,
   MENSAJE_HORARIO_REQUERIDO,
   normalizarDatosVisitaGuiada,
+  parsearIdVisitaGuiada,
   type VisitaGuiadaDetalle,
 } from "./visita-guiada"
 
@@ -91,6 +92,15 @@ describe("dominio de visitas guiadas", () => {
         },
       }),
     ).toBe(false)
+  })
+
+  it("convierte un id de tour válido y rechaza inválidos", () => {
+    expect(parsearIdVisitaGuiada("12")).toBe(12)
+    expect(parsearIdVisitaGuiada("0")).toBeNull()
+    expect(parsearIdVisitaGuiada("01")).toBeNull()
+    expect(parsearIdVisitaGuiada("abc")).toBeNull()
+    expect(parsearIdVisitaGuiada("1.5")).toBeNull()
+    expect(parsearIdVisitaGuiada(12)).toBeNull()
   })
 
   it("ordena por día, hora de inicio, guía e id", () => {

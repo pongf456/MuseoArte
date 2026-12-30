@@ -1,6 +1,11 @@
-import type { ObraDetalleDTO, ObraResumenDTO } from "../application/dto"
+import type {
+  ObraDetalleDTO,
+  ObraEnTransitoDTO,
+  ObraResumenDTO,
+} from "../application/dto"
 import { ServicioConsultarDetalleObra } from "../application/servicio-consultar-detalle-obra"
 import { ServicioConsultarObras } from "../application/servicio-consultar-obras"
+import { ServicioConsultarObrasEnTransito } from "../application/servicio-consultar-obras-en-transito"
 import type { FiltrosObrasEntrada } from "../domain/obra"
 import type { RepositorioObras } from "../ports/out/repositorio-obras"
 import { RepositorioObrasDrizzle } from "./repositorio-obras-drizzle"
@@ -12,6 +17,10 @@ export function consultarObras(
   filtros?: FiltrosObrasEntrada,
 ): Promise<ObraResumenDTO[]> {
   return new ServicioConsultarObras({ repositorioObras }).ejecutar(filtros)
+}
+
+export function consultarObrasEnTransito(): Promise<ObraEnTransitoDTO[]> {
+  return new ServicioConsultarObrasEnTransito({ repositorioObras }).ejecutar()
 }
 
 export function obtenerDetalleObra(

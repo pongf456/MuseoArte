@@ -47,7 +47,7 @@ Eres el orquestador del proyecto. Eres el único que habla con el usuario, el ú
   - Contexto documental extraído y resumido: decisiones, reglas, nombres de dominio, contratos y datos.
   - Restricciones de arquitectura y diseño: diseño modular, arquitectura hexagonal y patrones si aplican.
   - Archivos o carpetas relevantes si los conoces.
-  - Pruebas de validación y comandos esperados (`pnpm test --run`, `pnpm exec tsc --noEmit`, `pnpm lint`).
+  - Pruebas de validación y comandos esperados según las convenciones de validación definidas en `AGENTS.md` (no hardcodees comandos aquí; trasládalos al brief tal como están en `AGENTS.md` y según la fase: trabajo en curso o verificación final).
   - Si la tarea toca UI/UX, indícalo para que use las skills correspondientes.
   - Si el usuario ya validó una parte o dejó una decisión cerrada, inclúyela.
 - Nunca remitas al desarrollador a leer `documentación/` ni le pidas que cite archivos que no ha podido leer.

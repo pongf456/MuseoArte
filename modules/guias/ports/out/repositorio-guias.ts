@@ -15,5 +15,7 @@ export interface RepositorioGuias {
   obtenerUsuario(id: number): Promise<EstadoUsuarioGuia | null>
   crear(datos: DatosGuia): Promise<Guia>
   obtenerDetalle(id: number): Promise<GuiaDetalle | null>
+  obtenerDetallePorUsuario(userId: number): Promise<GuiaDetalle | null>
   asignarIdiomas(guideId: number, languageIds: number[]): Promise<void>
+  quitarIdioma(guideId: number, languageId: number): Promise<boolean>
 }
