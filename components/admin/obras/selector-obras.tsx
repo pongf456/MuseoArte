@@ -4,8 +4,8 @@ import { Frame, SearchX } from "lucide-react"
 import {
   ETIQUETAS_PROPIEDAD_OBRA,
   ETIQUETAS_TIPO_OBRA,
-  type ObraResumenDTO,
-} from "@/modules/inventario"
+} from "@/modules/inventario/domain"
+import type { ObraResumenDTO } from "@/modules/inventario/application"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"

@@ -6,7 +6,7 @@ import { Check, X } from "lucide-react"
 import type {
   EstadoItemPrestamo,
   RespuestaSolicitudPrestamo,
-} from "@/modules/convenios"
+} from "@/modules/convenios/domain"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,

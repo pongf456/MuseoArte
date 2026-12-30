@@ -6,7 +6,7 @@ import {
   ETIQUETAS_TIPO_OBRA,
   PROPIEDADES_OBRA,
   TIPOS_OBRA,
-} from "@/modules/inventario"
+} from "@/modules/inventario/domain"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"

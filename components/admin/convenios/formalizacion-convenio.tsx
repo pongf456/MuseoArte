@@ -5,10 +5,12 @@ import { toast } from "sonner"
 import { Check } from "lucide-react"
 import {
   MENSAJE_FECHA_FIRMA_PRESTAMO_INVALIDA,
+  type EstadoConvenio,
+} from "@/modules/convenios/domain"
+import {
   erroresValidacionFormalizacionPrestamo,
   esquemaFormalizacionConvenio,
-  type EstadoConvenio,
-} from "@/modules/convenios"
+} from "@/modules/convenios/application"
 import { DatePicker } from "@/components/date-picker"
 import { Button } from "@/components/ui/button"
 import {

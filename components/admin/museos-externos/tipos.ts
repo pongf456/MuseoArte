@@ -1,7 +1,7 @@
 import type {
   ErroresValidacionMuseoExterno,
   MuseoExternoDTO,
-} from "@/modules/convenios"
+} from "@/modules/convenios/application"
 
 export type ResultadoRegistroMuseoExternoUI =
   | { ok: true; museo: MuseoExternoDTO }

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react"
 import { toast } from "sonner"
 import { Truck } from "lucide-react"
-import type { ItemPrestamoPendienteDTO } from "@/modules/convenios"
+import type { ItemPrestamoPendienteDTO } from "@/modules/convenios/application"
 import {
   AlertDialog,
   AlertDialogAction,

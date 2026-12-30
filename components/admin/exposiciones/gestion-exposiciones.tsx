@@ -18,10 +18,12 @@ import {
 import {
   TIPOS_EXPOSICION,
   compararExposicionesPorInicio,
+} from "@/modules/catalogo/domain"
+import {
   esquemaExposicion,
   type DatosExposicionFormulario,
   type ExposicionDTO,
-} from "@/modules/catalogo"
+} from "@/modules/catalogo/application"
 import { DatePicker } from "@/components/date-picker"
 import { FormField } from "@/components/form-field"
 import {

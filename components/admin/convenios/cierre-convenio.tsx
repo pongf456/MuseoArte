@@ -7,9 +7,11 @@ import {
   ETIQUETAS_ESTADO_ITEM_PRESTAMO,
   obtenerItemsPendientesCierre,
   type EstadoConvenio,
-  type ItemPrestamoDetalleDTO,
-  type ItemPrestamoPendienteCierreDTO,
-} from "@/modules/convenios"
+} from "@/modules/convenios/domain"
+import type {
+  ItemPrestamoDetalleDTO,
+  ItemPrestamoPendienteCierreDTO,
+} from "@/modules/convenios/application"
 import {
   AlertDialog,
   AlertDialogAction,

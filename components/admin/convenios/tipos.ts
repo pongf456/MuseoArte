@@ -1,14 +1,16 @@
 import type {
   AccionItemPrestamo,
+  EstadoConvenio,
+  EstadoItemPrestamo,
+  RespuestaSolicitudPrestamo,
+} from "@/modules/convenios/domain"
+import type {
   ErroresValidacionCierrePrestamo,
   ErroresValidacionFormalizacionPrestamo,
   ErroresValidacionRespuestaPrestamo,
   ErroresValidacionSolicitudPrestamo,
-  EstadoConvenio,
-  EstadoItemPrestamo,
   ItemPrestamoPendienteCierreDTO,
-  RespuestaSolicitudPrestamo,
-} from "@/modules/convenios"
+} from "@/modules/convenios/application"
 
 export type ResultadoSolicitudPrestamoUI =
   | { ok: true; convenioId: number }

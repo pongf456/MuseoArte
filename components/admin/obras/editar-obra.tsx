@@ -8,8 +8,8 @@ import type {
   DatosObraFormulario,
   ObraResumenDTO,
   UbicacionDTO,
-} from "@/modules/inventario"
-import type { MuseoExternoDTO } from "@/modules/convenios"
+} from "@/modules/inventario/application"
+import type { MuseoExternoDTO } from "@/modules/convenios/application"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,

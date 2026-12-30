@@ -8,13 +8,15 @@ import {
   ETIQUETAS_PROPIEDAD_OBRA,
   ETIQUETAS_TIPO_OBRA,
   compararObras,
-  type ObraResumenDTO,
-  type UbicacionDTO,
-} from "@/modules/inventario"
+} from "@/modules/inventario/domain"
+import type {
+  ObraResumenDTO,
+  UbicacionDTO,
+} from "@/modules/inventario/application"
 import type {
   ItemPrestamoPendienteDTO,
   MuseoExternoDTO,
-} from "@/modules/convenios"
+} from "@/modules/convenios/application"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"

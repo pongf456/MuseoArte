@@ -7,11 +7,9 @@ import { ArrowLeft, CircleAlert, Frame, Plus, Unlink } from "lucide-react"
 import type {
   DetalleExposicionGestionDTO,
   ObraAsignadaDTO,
-} from "@/modules/catalogo"
-import {
-  ETIQUETAS_PROPIEDAD_OBRA,
-  type ObraResumenDTO,
-} from "@/modules/inventario"
+} from "@/modules/catalogo/application"
+import { ETIQUETAS_PROPIEDAD_OBRA } from "@/modules/inventario/domain"
+import type { ObraResumenDTO } from "@/modules/inventario/application"
 import {
   ETIQUETAS_TIPO_EXPOSICION,
   ETIQUETAS_TIPO_OBRA,

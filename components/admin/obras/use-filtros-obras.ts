@@ -5,10 +5,10 @@ import {
   filtrarObras,
   normalizarFiltrosObras,
   normalizarTextoObra,
-  type ObraResumenDTO,
   type PropiedadObra,
   type TipoObra,
-} from "@/modules/inventario"
+} from "@/modules/inventario/domain"
+import type { ObraResumenDTO } from "@/modules/inventario/application"
 
 export type FiltroTipoObra = "todos" | TipoObra
 export type FiltroPropiedadObra = "todas" | PropiedadObra

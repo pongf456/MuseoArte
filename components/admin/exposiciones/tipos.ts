@@ -1,7 +1,7 @@
 import type {
   ErroresValidacionExposicion,
   ExposicionDTO,
-} from "@/modules/catalogo"
+} from "@/modules/catalogo/application"
 
 export type ResultadoRegistroExposicionUI =
   | { ok: true; exposicion: ExposicionDTO }

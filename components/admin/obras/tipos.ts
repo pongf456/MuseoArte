@@ -1,7 +1,7 @@
 import type {
   ErroresValidacionObra,
   ObraResumenDTO,
-} from "@/modules/inventario"
+} from "@/modules/inventario/application"
 
 export type ResultadoRegistroObraUI =
   | { ok: true; obra: ObraResumenDTO }

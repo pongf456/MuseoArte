@@ -19,7 +19,7 @@ import {
   formatearRangoFechas,
 } from "@/lib/portal/formato"
 import { INFORMACION_MUSEO } from "@/lib/portal/informacion-museo"
-import type { ExposicionDetalle } from "@/modules/catalogo"
+import type { ExposicionDetalle } from "@/modules/catalogo/domain"
 import { EstadoSinObras } from "./estado-detalle-exposicion"
 
 function DetalleExposicion({ exposicion }: { exposicion: ExposicionDetalle }) {

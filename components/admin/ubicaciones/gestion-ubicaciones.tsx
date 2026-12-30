@@ -18,11 +18,13 @@ import {
   ETIQUETAS_TIPO_UBICACION,
   TIPOS_UBICACION,
   compararUbicaciones,
+  type TipoUbicacion,
+} from "@/modules/inventario/domain"
+import {
   esquemaUbicacion,
   type DatosUbicacionFormulario,
-  type TipoUbicacion,
   type UbicacionDTO,
-} from "@/modules/inventario"
+} from "@/modules/inventario/application"
 import { FormField } from "@/components/form-field"
 import {
   AlertDialog,

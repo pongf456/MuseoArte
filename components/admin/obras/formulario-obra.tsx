@@ -8,14 +8,16 @@ import { CircleAlert } from "lucide-react"
 import {
   ETIQUETAS_TIPO_OBRA,
   TIPOS_OBRA,
-  esquemaNuevaObra,
   esTipoObra,
+} from "@/modules/inventario/domain"
+import {
+  esquemaNuevaObra,
   type DatosObraFormulario,
   type ErroresValidacionObra,
   type ObraResumenDTO,
   type UbicacionDTO,
-} from "@/modules/inventario"
-import type { MuseoExternoDTO } from "@/modules/convenios"
+} from "@/modules/inventario/application"
+import type { MuseoExternoDTO } from "@/modules/convenios/application"
 import { FormField } from "@/components/form-field"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"

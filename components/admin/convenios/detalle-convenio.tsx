@@ -11,11 +11,11 @@ import {
   Palette,
 } from "lucide-react"
 import type {
-  ConvenioDetalleDTO,
   EstadoConvenio,
   EstadoItemPrestamo,
   RespuestaSolicitudPrestamo,
-} from "@/modules/convenios"
+} from "@/modules/convenios/domain"
+import type { ConvenioDetalleDTO } from "@/modules/convenios/application"
 import { formatearFecha, formatearFechaHora } from "@/lib/portal/formato"
 import { buttonVariants } from "@/components/ui/button"
 import {

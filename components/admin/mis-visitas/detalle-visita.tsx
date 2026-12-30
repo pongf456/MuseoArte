@@ -18,12 +18,14 @@ import {
 } from "@/components/ui/table"
 import { formatearFecha } from "@/lib/portal/formato"
 import {
-  calcularCupoRestante,
   ETIQUETAS_DIA,
   formatearHora,
-  type DetalleVisitaAsignadaDTO,
   type DiaSemana,
-} from "@/modules/guias"
+} from "@/modules/guias/domain"
+import {
+  calcularCupoRestante,
+  type DetalleVisitaAsignadaDTO,
+} from "@/modules/guias/application"
 
 type DetalleVisitaProps = {
   visita: DetalleVisitaAsignadaDTO

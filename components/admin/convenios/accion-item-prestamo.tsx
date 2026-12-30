@@ -3,10 +3,8 @@
 import { useRef, useState } from "react"
 import { toast } from "sonner"
 import { BadgeCheck, PackageCheck, RotateCcw } from "lucide-react"
-import type {
-  AccionItemPrestamo,
-  ItemPrestamoDetalleDTO,
-} from "@/modules/convenios"
+import type { AccionItemPrestamo } from "@/modules/convenios/domain"
+import type { ItemPrestamoDetalleDTO } from "@/modules/convenios/application"
 import {
   AlertDialog,
   AlertDialogAction,

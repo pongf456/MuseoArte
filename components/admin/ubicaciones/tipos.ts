@@ -1,7 +1,7 @@
 import type {
   ErroresValidacionUbicacion,
   UbicacionDTO,
-} from "@/modules/inventario"
+} from "@/modules/inventario/application"
 
 export type ResultadoRegistroUbicacionUI =
   | { ok: true; ubicacion: UbicacionDTO }

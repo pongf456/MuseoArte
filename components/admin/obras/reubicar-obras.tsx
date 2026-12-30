@@ -4,7 +4,10 @@ import { useRef, useState } from "react"
 import Link from "next/link"
 import { toast } from "sonner"
 import { CircleAlert, MapPin, Truck } from "lucide-react"
-import type { ObraEnTransitoDTO, UbicacionDTO } from "@/modules/inventario"
+import type {
+  ObraEnTransitoDTO,
+  UbicacionDTO,
+} from "@/modules/inventario/application"
 import { FormField } from "@/components/form-field"
 import { Button } from "@/components/ui/button"
 import {

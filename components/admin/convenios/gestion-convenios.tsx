@@ -16,18 +16,18 @@ import {
   PlusIcon,
   SearchX,
 } from "lucide-react"
-import type { ExposicionDTO } from "@/modules/catalogo"
-import type {
-  ConvenioListadoDTO,
-  DatosSolicitudPrestamoFormulario,
-  FiltrosConvenios as FiltrosConveniosValor,
-  MuseoExternoDTO,
-} from "@/modules/convenios"
+import type { ExposicionDTO } from "@/modules/catalogo/application"
 import {
   compararConveniosPorInicio,
+  type FiltrosConvenios as FiltrosConveniosValor,
+} from "@/modules/convenios/domain"
+import {
   esquemaSolicitudPrestamo,
-} from "@/modules/convenios"
-import type { ObraResumenDTO } from "@/modules/inventario"
+  type ConvenioListadoDTO,
+  type DatosSolicitudPrestamoFormulario,
+  type MuseoExternoDTO,
+} from "@/modules/convenios/application"
+import type { ObraResumenDTO } from "@/modules/inventario/application"
 import { DatePicker } from "@/components/date-picker"
 import { FormField } from "@/components/form-field"
 import { formatearFecha } from "@/lib/portal/formato"

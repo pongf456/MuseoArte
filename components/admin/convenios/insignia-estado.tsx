@@ -3,7 +3,7 @@ import {
   ETIQUETAS_ESTADO_ITEM_PRESTAMO,
   type EstadoConvenio,
   type EstadoItemPrestamo,
-} from "@/modules/convenios"
+} from "@/modules/convenios/domain"
 import { Badge } from "@/components/ui/badge"
 
 type VarianteBadge = "default" | "secondary" | "destructive" | "outline"

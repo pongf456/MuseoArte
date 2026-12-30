@@ -13,12 +13,12 @@ import {
   SearchX,
   Trash2Icon,
 } from "lucide-react"
+import { compararMuseosExternos } from "@/modules/convenios/domain"
 import {
-  compararMuseosExternos,
   esquemaMuseoExterno,
   type DatosMuseoExternoFormulario,
   type MuseoExternoDTO,
-} from "@/modules/convenios"
+} from "@/modules/convenios/application"
 import { FormField } from "@/components/form-field"
 import {
   AlertDialog,

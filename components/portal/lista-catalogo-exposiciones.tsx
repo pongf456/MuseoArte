@@ -1,4 +1,4 @@
-import type { ExposicionCatalogo } from "@/modules/catalogo"
+import type { ExposicionCatalogo } from "@/modules/catalogo/domain"
 import {
   EstadoCatalogoVacio,
   EstadoSinResultados,

@@ -2,13 +2,13 @@
 
 import Link from "next/link"
 import { FilterXIcon, SearchIcon } from "lucide-react"
-import type { ExposicionDTO } from "@/modules/catalogo"
+import type { ExposicionDTO } from "@/modules/catalogo/application"
 import {
   ESTADOS_CONVENIO,
   ETIQUETAS_ESTADO_CONVENIO,
   type FiltrosConvenios as FiltrosConveniosValor,
-  type MuseoExternoDTO,
-} from "@/modules/convenios"
+} from "@/modules/convenios/domain"
+import type { MuseoExternoDTO } from "@/modules/convenios/application"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
