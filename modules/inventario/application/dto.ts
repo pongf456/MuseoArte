@@ -36,6 +36,29 @@ export interface ErroresValidacionUbicacion {
   type?: string
 }
 
+export interface ErroresValidacionObra {
+  name?: string
+  author?: string
+  type?: string
+  artisticMovement?: string
+  conservationStatus?: string
+  creationYear?: string
+  displayDate?: string
+  insuredValue?: string
+  isOwned?: string
+  locationId?: string
+  ownerMuseumId?: string
+}
+
+export type ResultadoRegistroObra =
+  | { ok: true; obra: ObraResumenDTO }
+  | {
+      ok: false
+      codigo: "validacion"
+      mensaje: string
+      errores: ErroresValidacionObra
+    }
+
 export type ResultadoRegistroUbicacion =
   | { ok: true; ubicacion: UbicacionDTO }
   | {
@@ -75,11 +98,11 @@ export interface ObraResumenDTO {
   insuredValue: number
   isOwned: boolean
   location: { id: number; name: string }
+  ownerMuseum: ReferenciaMuseo | null
 }
 
 /** DTO de detalle: obra con propietario, exposiciones y préstamos asociados. */
 export interface ObraDetalleDTO extends ObraResumenDTO {
-  ownerMuseum: ReferenciaMuseo | null
   exposiciones: ExposicionObra[]
   prestamos: PrestamoObra[]
 }
@@ -97,13 +120,15 @@ export function aObraResumenDTO(obra: ObraInventario): ObraResumenDTO {
     insuredValue: obra.insuredValue,
     isOwned: obra.isOwned,
     location: { id: obra.location.id, name: obra.location.name },
+    ownerMuseum: obra.ownerMuseum
+      ? { id: obra.ownerMuseum.id, name: obra.ownerMuseum.name }
+      : null,
   }
 }
 
 export function aObraDetalleDTO(obra: ObraDetalle): ObraDetalleDTO {
   return {
     ...aObraResumenDTO(obra),
-    ownerMuseum: obra.ownerMuseum,
     exposiciones: obra.exposiciones.map((exposicion) => ({ ...exposicion })),
     prestamos: obra.prestamos.map((prestamo) => ({
       ...prestamo,

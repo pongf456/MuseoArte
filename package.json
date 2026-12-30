@@ -6,9 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint --cache --cache-location node_modules/.cache/eslint/",
+    "lint:changed": "node scripts/verificar-cambios.mjs lint",
     "test": "vitest",
+    "test:changed": "node scripts/verificar-cambios.mjs pruebas",
     "typecheck": "tsc --noEmit",
+    "check:changed": "pnpm test:changed && pnpm lint:changed && pnpm typecheck",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx database/migrate.ts",
     "db:seed": "tsx database/seed.ts"

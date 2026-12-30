@@ -9,6 +9,66 @@ export const ETIQUETAS_TIPO_OBRA: Record<TipoObra, string> = {
   photography: "Fotografía",
 }
 
+export const MAX_LONGITUD_NOMBRE_OBRA = 200
+export const MAX_LONGITUD_AUTOR_OBRA = 150
+export const MAX_LONGITUD_CORRIENTE_OBRA = 100
+export const MAX_LONGITUD_ESTADO_CONSERVACION_OBRA = 30
+export const ANIO_OBRA_MINIMO = 1
+export const ANIO_OBRA_MAXIMO = 9999
+export const MAX_VALOR_ASEGURADO_OBRA = 9_999_999_999.99
+
+export const MENSAJE_NOMBRE_OBRA_REQUERIDO = "Ingresa el nombre de la obra"
+export const MENSAJE_NOMBRE_OBRA_LARGO =
+  "El nombre no puede superar los 200 caracteres"
+export const MENSAJE_AUTOR_OBRA_REQUERIDO = "Ingresa el autor de la obra"
+export const MENSAJE_AUTOR_OBRA_LARGO =
+  "El autor no puede superar los 150 caracteres"
+export const MENSAJE_CORRIENTE_OBRA_REQUERIDA =
+  "Ingresa la corriente artística de la obra"
+export const MENSAJE_CORRIENTE_OBRA_LARGA =
+  "La corriente artística no puede superar los 100 caracteres"
+export const MENSAJE_ESTADO_CONSERVACION_OBRA_REQUERIDO =
+  "Ingresa el estado de conservación de la obra"
+export const MENSAJE_ESTADO_CONSERVACION_OBRA_LARGO =
+  "El estado de conservación no puede superar los 30 caracteres"
+export const MENSAJE_TIPO_OBRA_INVALIDO =
+  "Selecciona un tipo de obra válido (Pintura, Escultura o Fotografía)."
+export const MENSAJE_ANIO_OBRA_INVALIDO =
+  "Ingresa un año de creación entre 1 y 9999."
+export const MENSAJE_VALOR_ASEGURADO_INVALIDO =
+  "Ingresa un valor asegurado mayor o igual a 0."
+export const MENSAJE_VALOR_ASEGURADO_EXCESIVO =
+  "El valor asegurado no puede superar 9999999999.99."
+export const MENSAJE_FECHA_EXHIBICION_INVALIDA =
+  "Ingresa una fecha de exhibición válida."
+export const MENSAJE_PROPIEDAD_OBRA_REQUERIDA =
+  "Indica si la obra es propia o prestada."
+export const MENSAJE_PROPIEDAD_OBRA_INVALIDA =
+  "Una obra propia no debe tener museo externo."
+export const MENSAJE_UBICACION_OBRA_REQUERIDA =
+  "Selecciona una ubicación para la obra."
+export const MENSAJE_UBICACION_OBRA_NO_EXISTE =
+  "La ubicación seleccionada ya no está disponible."
+export const MENSAJE_MUSEO_OBRA_REQUERIDO =
+  "Selecciona el museo externo propietario de la obra prestada."
+export const MENSAJE_MUSEO_OBRA_NO_EXISTE =
+  "El museo externo seleccionado ya no está disponible."
+
+export interface DatosNuevaObra {
+  locationId: number
+  ownerMuseumId: number | null
+  name: string
+  type: TipoObra
+  author: string
+  conservationStatus: string
+  creationYear: number
+  /** Fecha `YYYY-MM-DD` o null si no tiene fecha de exhibición. */
+  displayDate: string | null
+  isOwned: boolean
+  insuredValue: number
+  artisticMovement: string
+}
+
 export const PROPIEDADES_OBRA = ["owned", "borrowed"] as const
 
 export type PropiedadObra = (typeof PROPIEDADES_OBRA)[number]
@@ -30,46 +90,19 @@ export const ETIQUETAS_TIPO_EXPOSICION_OBRA: Record<
   temporary: "Temporal",
 }
 
-export const ESTADOS_CONVENIO = [
-  "requested",
-  "approved",
-  "rejected",
-  "formalized",
-  "closed",
-] as const
-
-export type EstadoConvenio = (typeof ESTADOS_CONVENIO)[number]
-
-export const ETIQUETAS_ESTADO_CONVENIO: Record<EstadoConvenio, string> = {
-  requested: "Solicitado",
-  approved: "Aprobado",
-  rejected: "Rechazado",
-  formalized: "Formalizado",
-  closed: "Cerrado",
-}
-
-export const ESTADOS_ITEM_PRESTAMO = [
-  "requested",
-  "in_transit",
-  "received",
-  "verified",
-  "returned",
-  "rejected",
-] as const
-
-export type EstadoItemPrestamo = (typeof ESTADOS_ITEM_PRESTAMO)[number]
-
-export const ETIQUETAS_ESTADO_ITEM_PRESTAMO: Record<
+import type {
+  EstadoConvenio,
   EstadoItemPrestamo,
-  string
-> = {
-  requested: "Solicitado",
-  in_transit: "En tránsito",
-  received: "Recibido",
-  verified: "Verificado",
-  returned: "Devuelto",
-  rejected: "Rechazado",
-}
+} from "@/modules/convenios/domain/prestamo"
+
+export {
+  ESTADOS_CONVENIO,
+  ESTADOS_ITEM_PRESTAMO,
+  ETIQUETAS_ESTADO_CONVENIO,
+  ETIQUETAS_ESTADO_ITEM_PRESTAMO,
+  type EstadoConvenio,
+  type EstadoItemPrestamo,
+} from "@/modules/convenios/domain/prestamo"
 
 export const MENSAJE_OBRA_NO_ENCONTRADA = "La obra ya no está disponible."
 
@@ -246,4 +279,37 @@ export function compararObras(
   const nombre = a.name.localeCompare(b.name, "es")
   if (nombre !== 0) return nombre
   return a.id - b.id
+}
+
+export function esAnioObraValido(valor: number): boolean {
+  return (
+    Number.isInteger(valor) &&
+    valor >= ANIO_OBRA_MINIMO &&
+    valor <= ANIO_OBRA_MAXIMO
+  )
+}
+
+export function esValorAseguradoValido(valor: number): boolean {
+  return (
+    Number.isFinite(valor) &&
+    valor >= 0 &&
+    valor <= MAX_VALOR_ASEGURADO_OBRA
+  )
+}
+
+/** Valida una fecha `YYYY-MM-DD` existente en el calendario. */
+export function esFechaExhibicionValida(valor: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(valor)) return false
+  const fecha = new Date(`${valor}T00:00:00.000Z`)
+  if (Number.isNaN(fecha.getTime())) return false
+  return fecha.toISOString().slice(0, 10) === valor
+}
+
+/** Regla de propiedad: propia sin museo externo; prestada con museo externo. */
+export function esPropiedadObraValida(
+  isOwned: boolean,
+  ownerMuseumId: number | null,
+): boolean {
+  if (isOwned) return ownerMuseumId === null
+  return ownerMuseumId !== null && Number.isInteger(ownerMuseumId) && ownerMuseumId > 0
 }

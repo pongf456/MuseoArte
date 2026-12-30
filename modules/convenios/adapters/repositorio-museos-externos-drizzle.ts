@@ -1,5 +1,4 @@
 import { and, asc, eq, ne } from "drizzle-orm"
-import { drizzle } from "drizzle-orm/postgres"
 import { externalMuseums } from "@/database/schema"
 import {
   ErrorNombreMuseoDuplicado,
@@ -10,45 +9,11 @@ import type {
   RepositorioMuseosExternos,
   ResultadoEliminacionMuseoExternoRepositorio,
 } from "../ports/out/repositorio-museos-externos"
-
-function crearDb() {
-  const databaseUrl = process.env.DATABASE_URL?.trim()
-  if (!databaseUrl) {
-    throw new Error(
-      "Falta la variable de entorno DATABASE_URL: no se puede consultar la base de datos",
-    )
-  }
-  return drizzle(databaseUrl)
-}
-
-type ClienteDb = ReturnType<typeof crearDb>
-
-let cliente: ClienteDb | null = null
-
-function obtenerDb(): ClienteDb {
-  if (!cliente) cliente = crearDb()
-  return cliente
-}
+import { codigoErrorPostgres, obtenerDb } from "./cliente-drizzle"
 
 const columnas = {
   id: externalMuseums.id,
   name: externalMuseums.name,
-}
-
-// Los códigos vienen en el error o anidados en `cause` según el driver.
-function codigoErrorPostgres(
-  error: unknown,
-  profundidad = 0,
-): string | undefined {
-  if (profundidad > 3 || typeof error !== "object" || error === null) {
-    return undefined
-  }
-  const codigo = (error as { code?: unknown }).code
-  if (typeof codigo === "string") return codigo
-  return codigoErrorPostgres(
-    (error as { cause?: unknown }).cause,
-    profundidad + 1,
-  )
 }
 
 export class RepositorioMuseosExternosDrizzle

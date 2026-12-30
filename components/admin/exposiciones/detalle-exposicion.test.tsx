@@ -85,6 +85,7 @@ const obras: ObraResumenDTO[] = [
     insuredValue: 900000,
     isOwned: true,
     location: { id: 1, name: "Sala Principal" },
+    ownerMuseum: null,
   },
   {
     id: 2,
@@ -98,6 +99,7 @@ const obras: ObraResumenDTO[] = [
     insuredValue: 250000,
     isOwned: false,
     location: { id: 2, name: "Bóveda Norte" },
+    ownerMuseum: { id: 5, name: "Museo Nacional de Bellas Artes" },
   },
   {
     id: 3,
@@ -111,6 +113,7 @@ const obras: ObraResumenDTO[] = [
     insuredValue: 500000,
     isOwned: true,
     location: { id: 1, name: "Sala Principal" },
+    ownerMuseum: null,
   },
 ]
 

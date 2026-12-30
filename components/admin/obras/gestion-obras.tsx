@@ -1,15 +1,30 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
-import { EyeIcon, Frame, SearchX } from "lucide-react"
+import { toast } from "sonner"
+import { EyeIcon, Frame, PlusIcon, SearchX } from "lucide-react"
 import {
   ETIQUETAS_PROPIEDAD_OBRA,
   ETIQUETAS_TIPO_OBRA,
+  compararObras,
   type ObraResumenDTO,
+  type UbicacionDTO,
 } from "@/modules/inventario"
+import type {
+  ItemPrestamoPendienteDTO,
+  MuseoExternoDTO,
+} from "@/modules/convenios"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 import {
   Empty,
   EmptyContent,
@@ -28,21 +43,47 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { FiltrosObras } from "./filtros-obras"
+import { FormularioObra } from "./formulario-obra"
+import { TransitoPrestamos } from "./transito-prestamos"
+import type {
+  ResultadoRegistrarTransitoObraUI,
+  ResultadoRegistroObraUI,
+} from "./tipos"
 import { useFiltrosObras } from "./use-filtros-obras"
 
 type GestionObrasProps = {
   obrasIniciales: ObraResumenDTO[]
   esEncargadoInventario: boolean
+  ubicaciones?: UbicacionDTO[]
+  museosExternos?: MuseoExternoDTO[]
+  itemsPendientesIniciales?: ItemPrestamoPendienteDTO[]
+  accionRegistrarObra?: (datos: unknown) => Promise<ResultadoRegistroObraUI>
+  accionRegistrarTransito?: (
+    datos: unknown,
+  ) => Promise<ResultadoRegistrarTransitoObraUI>
 }
 
-/** Consulta de solo lectura del inventario de obras. */
+/** Consulta y registro del inventario de obras. */
 function GestionObras({
   obrasIniciales,
   esEncargadoInventario,
+  ubicaciones = [],
+  museosExternos = [],
+  itemsPendientesIniciales = [],
+  accionRegistrarObra,
+  accionRegistrarTransito,
 }: GestionObrasProps) {
-  const estado = useFiltrosObras(obrasIniciales)
+  const [obras, setObras] = useState<ObraResumenDTO[]>(() => [
+    ...obrasIniciales,
+  ])
+  const [formularioAbierto, setFormularioAbierto] = useState(false)
+  const estado = useFiltrosObras(obras)
   const { filtradas, hayFiltros, limpiarFiltros } = estado
-  const total = obrasIniciales.length
+  const total = obras.length
+  const puedeRegistrar = esEncargadoInventario && Boolean(accionRegistrarObra)
+  const puedeTransitar =
+    esEncargadoInventario && Boolean(accionRegistrarTransito)
+  const sinUbicaciones = ubicaciones.length === 0
 
   const cantidad = hayFiltros
     ? `${filtradas.length} de ${total} ${
@@ -50,8 +91,59 @@ function GestionObras({
       }`
     : `${total} ${total === 1 ? "obra" : "obras"}`
 
+  const manejarGuardado = (obra: ObraResumenDTO) => {
+    setObras((actuales) =>
+      [...actuales.filter((actual) => actual.id !== obra.id), obra].sort(
+        compararObras,
+      ),
+    )
+    setFormularioAbierto(false)
+    toast.success(`Se registró «${obra.name}».`)
+  }
+
   return (
     <div className="flex flex-col gap-4">
+      {puedeRegistrar && (
+        <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-1">
+            <p className="text-sm font-medium">Registro de obras</p>
+            <p className="max-w-2xl text-sm text-muted-foreground">
+              Añade obras propias o prestadas indicando sus datos artísticos,
+              valor asegurado y ubicación actual.
+            </p>
+          </div>
+          <div className="flex flex-col items-start gap-1 sm:items-end">
+            <Button
+              type="button"
+              onClick={() => setFormularioAbierto(true)}
+              disabled={sinUbicaciones}
+              aria-describedby={
+                sinUbicaciones ? "obras-sin-ubicaciones" : undefined
+              }
+            >
+              <PlusIcon aria-hidden="true" data-icon="inline-start" />
+              Nueva obra
+            </Button>
+            {sinUbicaciones && (
+              <p
+                id="obras-sin-ubicaciones"
+                className="max-w-xs text-xs text-muted-foreground sm:text-right"
+              >
+                No hay ubicaciones registradas. Un curador debe crear al menos
+                una sala o bóveda en{" "}
+                <Link
+                  href="/admin/ubicaciones"
+                  className="underline underline-offset-4 hover:text-foreground"
+                >
+                  Ubicaciones
+                </Link>
+                .
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
       <FiltrosObras idPrefijo="obras" estado={estado} />
 
       <p aria-live="polite" className="text-sm text-muted-foreground">
@@ -68,25 +160,32 @@ function GestionObras({
               <EmptyTitle>Aún no hay obras registradas</EmptyTitle>
               <EmptyDescription>
                 {esEncargadoInventario
-                  ? "Cuando el museo registre obras en el inventario aparecerán aquí para su consulta."
+                  ? "Registra la primera obra del inventario indicando sus datos artísticos, valor asegurado y ubicación."
                   : "Cuando el museo registre obras en el inventario aparecerán aquí."}
               </EmptyDescription>
             </EmptyHeader>
-            {esEncargadoInventario && (
+            {puedeRegistrar && (
               <EmptyContent>
-                <Button
-                  type="button"
-                  disabled
-                  aria-describedby="registro-obras-proximamente"
-                >
-                  Registrar primera obra
-                </Button>
-                <p
-                  id="registro-obras-proximamente"
-                  className="text-xs text-muted-foreground"
-                >
-                  El registro de obras estará disponible próximamente.
-                </p>
+                {sinUbicaciones ? (
+                  <p className="text-sm text-muted-foreground">
+                    No hay ubicaciones registradas. Un curador debe registrar
+                    al menos una sala o bóveda antes de añadir obras.
+                  </p>
+                ) : (
+                  <Button
+                    type="button"
+                    onClick={() => setFormularioAbierto(true)}
+                  >
+                    <PlusIcon aria-hidden="true" data-icon="inline-start" />
+                    Registrar primera obra
+                  </Button>
+                )}
+                {museosExternos.length === 0 && (
+                  <p className="text-xs text-muted-foreground">
+                    Para registrar obras prestadas, un curador debe gestionar
+                    primero los museos externos.
+                  </p>
+                )}
               </EmptyContent>
             )}
           </Empty>
@@ -184,6 +283,39 @@ function GestionObras({
           </Table>
         )}
       </Card>
+
+      {puedeTransitar && accionRegistrarTransito && (
+        <TransitoPrestamos
+          itemsIniciales={itemsPendientesIniciales}
+          accionRegistrar={accionRegistrarTransito}
+        />
+      )}
+
+      {puedeRegistrar && formularioAbierto && accionRegistrarObra && (
+        <Dialog
+          open
+          onOpenChange={(abierto) => {
+            if (!abierto) setFormularioAbierto(false)
+          }}
+        >
+          <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>Nueva obra</DialogTitle>
+              <DialogDescription>
+                Registra una obra propia o prestada indicando sus datos
+                artísticos, valor asegurado y ubicación actual.
+              </DialogDescription>
+            </DialogHeader>
+            <FormularioObra
+              ubicaciones={ubicaciones}
+              museosExternos={museosExternos}
+              accionRegistrar={accionRegistrarObra}
+              onGuardado={manejarGuardado}
+              onCancelar={() => setFormularioAbierto(false)}
+            />
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   )
 }

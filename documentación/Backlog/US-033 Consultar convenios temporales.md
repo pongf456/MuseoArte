@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Permite dar seguimiento a los convenios y consultar el estado de las obras prestadas durante todo su ciclo."
 estimacion: 3
 dependencias: [US-027]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 6
 creada: 2026-12-29
 ---
 
@@ -44,11 +44,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un curador autenticado, cuando abre `/admin/convenios`, entonces ve los convenios con su estado y datos principales.
-- [ ] Dado un convenio existente, cuando el curador abre su detalle, entonces ve sus ítems con estado y fechas.
-- [ ] Dado el listado, cuando el curador filtra por estado o museo, entonces solo ve los convenios que coinciden.
-- [ ] Dado un convenio en estado `closed`, cuando se abre su detalle, entonces no muestra acciones de modificación.
-- [ ] Dado un usuario sin rol Curador, cuando intenta consultar convenios, entonces se rechaza.
+- [x] Dado un curador autenticado, cuando abre `/admin/convenios`, entonces ve los convenios con su estado y datos principales.
+- [x] Dado un convenio existente, cuando el curador abre su detalle, entonces ve sus ítems con estado y fechas.
+- [x] Dado el listado, cuando el curador filtra por estado o museo, entonces solo ve los convenios que coinciden.
+- [x] Dado un convenio en estado `closed`, cuando se abre su detalle, entonces no muestra acciones de modificación.
+- [x] Dado un usuario sin rol Curador, cuando intenta consultar convenios, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 

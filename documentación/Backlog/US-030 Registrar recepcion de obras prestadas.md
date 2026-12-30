@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Las obras prestadas deben registrarse como recibidas y verificadas antes de exhibirse o devolverse."
 estimacion: 5
 dependencias: [US-029, US-034, US-035]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 6
 creada: 2026-12-29
 ---
 
@@ -46,12 +46,12 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un convenio `formalized` y un ítem `requested` o `in_transit`, cuando el curador registra recepción, entonces el ítem pasa a `received` con `received_at` registrado.
-- [ ] Dado un ítem `received`, cuando el curador registra la verificación, entonces el ítem pasa a `verified`.
-- [ ] Dado un convenio no formalizado, cuando se intenta registrar recepción, entonces el sistema lo rechaza.
-- [ ] Dado un ítem `rejected`, cuando se intenta recibir, entonces el sistema lo rechaza.
-- [ ] Dado un ítem recibido, cuando se consulta el detalle del convenio, entonces se muestra su estado y fecha de recepción.
-- [ ] Dado un usuario sin rol Curador, cuando intenta registrar recepción, entonces se rechaza.
+- [x] Dado un convenio `formalized` y un ítem `requested` o `in_transit`, cuando el curador registra recepción, entonces el ítem pasa a `received` con `received_at` registrado.
+- [x] Dado un ítem `received`, cuando el curador registra la verificación, entonces el ítem pasa a `verified`.
+- [x] Dado un convenio no formalizado, cuando se intenta registrar recepción, entonces el sistema lo rechaza.
+- [x] Dado un ítem `rejected`, cuando se intenta recibir, entonces el sistema lo rechaza.
+- [x] Dado un ítem recibido, cuando se consulta el detalle del convenio, entonces se muestra su estado y fecha de recepción.
+- [x] Dado un usuario sin rol Curador, cuando intenta registrar recepción, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 

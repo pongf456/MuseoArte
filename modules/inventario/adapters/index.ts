@@ -6,5 +6,6 @@ export {
   eliminarUbicacion,
   registrarUbicacion,
 } from "./gestion-ubicaciones"
+export { registrarObra } from "./gestion-obras"
 export { RepositorioObrasDrizzle } from "./repositorio-obras-drizzle"
 export { RepositorioUbicacionesDrizzle } from "./repositorio-ubicaciones-drizzle"

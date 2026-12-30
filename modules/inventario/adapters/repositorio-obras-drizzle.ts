@@ -11,6 +11,7 @@ import {
 } from "@/database/schema"
 import {
   esTipoObra,
+  type DatosNuevaObra,
   type EstadoConvenio,
   type EstadoItemPrestamo,
   type ExposicionObra,
@@ -145,6 +146,64 @@ export class RepositorioObrasDrizzle implements RepositorioObras {
       )
       .orderBy(asc(artworks.name), asc(artworks.id))
     return filas.map(aObraInventario)
+  }
+
+  async existeUbicacion(id: number): Promise<boolean> {
+    const filas = await obtenerDb()
+      .select({ id: locations.id })
+      .from(locations)
+      .where(eq(locations.id, id))
+      .limit(1)
+    return filas.length > 0
+  }
+
+  async existeMuseoExterno(id: number): Promise<boolean> {
+    const filas = await obtenerDb()
+      .select({ id: externalMuseums.id })
+      .from(externalMuseums)
+      .where(eq(externalMuseums.id, id))
+      .limit(1)
+    return filas.length > 0
+  }
+
+  async crear(datos: DatosNuevaObra): Promise<ObraInventario> {
+    const db = obtenerDb()
+    return db.transaction(async (tx) => {
+      const [insercion] = await tx
+        .insert(artworks)
+        .values({
+          locationId: datos.locationId,
+          ownerMuseumId: datos.ownerMuseumId,
+          name: datos.name,
+          type: datos.type,
+          author: datos.author,
+          conservationStatus: datos.conservationStatus,
+          creationYear: datos.creationYear,
+          displayDate: datos.displayDate,
+          isOwned: datos.isOwned,
+          insuredValue: datos.insuredValue.toFixed(2),
+          artisticMovement: datos.artisticMovement,
+        })
+        .returning({ id: artworks.id })
+      if (!insercion) {
+        throw new Error("No se pudo registrar la obra en la base de datos")
+      }
+
+      const [fila] = await tx
+        .select(columnasObra)
+        .from(artworks)
+        .innerJoin(locations, eq(artworks.locationId, locations.id))
+        .leftJoin(
+          externalMuseums,
+          eq(artworks.ownerMuseumId, externalMuseums.id),
+        )
+        .where(eq(artworks.id, insercion.id))
+        .limit(1)
+      if (!fila) {
+        throw new Error("No se pudo recuperar la obra registrada")
+      }
+      return aObraInventario(fila)
+    })
   }
 
   async obtenerPorId(id: number): Promise<ObraDetalle | null> {

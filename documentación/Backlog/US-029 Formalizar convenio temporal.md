@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "La formalización habilita el tránsito y recepción de las obras prestadas."
 estimacion: 3
 dependencias: [US-028]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 6
 creada: 2026-12-29
 ---
 
@@ -46,11 +46,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un convenio `approved` y una fecha de firma válida, cuando el curador formaliza, entonces el estado pasa a `formalized` y `signed_at` queda con la fecha ingresada.
-- [ ] Dado un convenio `requested`, `rejected`, `formalized` o `closed`, cuando se intenta formalizar, entonces se rechaza.
-- [ ] Dada una fecha de firma faltante o inválida, cuando se intenta formalizar, entonces el convenio permanece en `approved`.
-- [ ] Dado un convenio formalizado, cuando se consulta el detalle, entonces se muestra la fecha de formalización y se habilitan las acciones siguientes.
-- [ ] Dado un usuario sin rol Curador, cuando intenta formalizar, entonces se rechaza.
+- [x] Dado un convenio `approved` y una fecha de firma válida, cuando el curador formaliza, entonces el estado pasa a `formalized` y `signed_at` queda con la fecha ingresada.
+- [x] Dado un convenio `requested`, `rejected`, `formalized` o `closed`, cuando se intenta formalizar, entonces se rechaza.
+- [x] Dada una fecha de firma faltante o inválida, cuando se intenta formalizar, entonces el convenio permanece en `approved`.
+- [x] Dado un convenio formalizado, cuando se consulta el detalle, entonces se muestra la fecha de formalización y se habilitan las acciones siguientes.
+- [x] Dado un usuario sin rol Curador, cuando intenta formalizar, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 

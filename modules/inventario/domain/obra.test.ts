@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest"
 import {
   compararObras,
+  esAnioObraValido,
+  esFechaExhibicionValida,
   esIdObraValido,
   esPropiedadObra,
+  esPropiedadObraValida,
   esTipoObra,
+  esValorAseguradoValido,
   filtrarObras,
   normalizarFiltrosObras,
   normalizarTextoObra,
@@ -108,6 +112,29 @@ describe("dominio de obras del inventario", () => {
     expect(parsearIdObra("0")).toBeNull()
     expect(parsearIdObra("abc")).toBeNull()
     expect(parsearIdObra("-3")).toBeNull()
+  })
+
+  it("valida reglas de alta de obra: año, valor, fecha y propiedad", () => {
+    expect(esAnioObraValido(1)).toBe(true)
+    expect(esAnioObraValido(9999)).toBe(true)
+    expect(esAnioObraValido(0)).toBe(false)
+    expect(esAnioObraValido(10000)).toBe(false)
+    expect(esAnioObraValido(1984.5)).toBe(false)
+
+    expect(esValorAseguradoValido(0)).toBe(true)
+    expect(esValorAseguradoValido(1234.56)).toBe(true)
+    expect(esValorAseguradoValido(-0.01)).toBe(false)
+    expect(esValorAseguradoValido(Number.NaN)).toBe(false)
+    expect(esValorAseguradoValido(Number.POSITIVE_INFINITY)).toBe(false)
+
+    expect(esFechaExhibicionValida("2026-02-28")).toBe(true)
+    expect(esFechaExhibicionValida("2026-02-30")).toBe(false)
+    expect(esFechaExhibicionValida("2026-2-8")).toBe(false)
+
+    expect(esPropiedadObraValida(true, null)).toBe(true)
+    expect(esPropiedadObraValida(true, 5)).toBe(false)
+    expect(esPropiedadObraValida(false, 5)).toBe(true)
+    expect(esPropiedadObraValida(false, null)).toBe(false)
   })
 
   it("ordena por nombre y desempata por id", () => {

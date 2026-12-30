@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "El convenio no puede avanzar sin registrar si el museo externo aprueba o rechaza la solicitud."
 estimacion: 3
 dependencias: [US-027]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 6
 creada: 2026-12-29
 ---
 
@@ -46,11 +46,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un convenio `requested`, cuando el curador registra aprobación, entonces el convenio pasa a `approved` y sus ítems siguen en `requested`.
-- [ ] Dado un convenio `requested`, cuando el curador registra rechazo, entonces el convenio y todos sus ítems pasan a `rejected`.
-- [ ] Dado un convenio en `approved`, `rejected`, `formalized` o `closed`, cuando se intenta registrar respuesta, entonces el sistema lo rechaza.
-- [ ] Dado un convenio rechazado, cuando se consulta su detalle, entonces no se ofrecen acciones posteriores.
-- [ ] Dado un rechazo, cuando se consultan los ítems, entonces todos aparecen como `rejected`.
+- [x] Dado un convenio `requested`, cuando el curador registra aprobación, entonces el convenio pasa a `approved` y sus ítems siguen en `requested`.
+- [x] Dado un convenio `requested`, cuando el curador registra rechazo, entonces el convenio y todos sus ítems pasan a `rejected`.
+- [x] Dado un convenio en `approved`, `rejected`, `formalized` o `closed`, cuando se intenta registrar respuesta, entonces el sistema lo rechaza.
+- [x] Dado un convenio rechazado, cuando se consulta su detalle, entonces no se ofrecen acciones posteriores.
+- [x] Dado un rechazo, cuando se consultan los ítems, entonces todos aparecen como `rejected`.
 
 ## Notas / riesgos / decisiones pendientes
 

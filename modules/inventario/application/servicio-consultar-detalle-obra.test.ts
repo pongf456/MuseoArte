@@ -51,6 +51,11 @@ function crearRepositorio(
   return {
     listar: vi.fn(async () => []),
     obtenerPorId: vi.fn(async () => resultado),
+    existeUbicacion: vi.fn(async () => true),
+    existeMuseoExterno: vi.fn(async () => true),
+    crear: vi.fn(async () => {
+      throw new Error("No usado en esta prueba")
+    }),
   }
 }
 

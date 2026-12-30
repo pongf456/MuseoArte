@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Finaliza formalmente el préstamo y deja el convenio en estado de solo consulta."
 estimacion: 3
 dependencias: [US-031]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 6
 creada: 2026-12-29
 ---
 
@@ -45,11 +45,11 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un convenio `formalized` con todos sus ítems en `returned`, cuando el curador confirma el cierre, entonces el convenio pasa a `closed`.
-- [ ] Dado un convenio con al menos un ítem no devuelto, cuando se intenta cerrar, entonces el sistema lo bloquea indicando las obras pendientes.
-- [ ] Dado un convenio en `requested`, `approved` o `rejected`, cuando se intenta cerrar, entonces se rechaza.
-- [ ] Dado un convenio `closed`, cuando se consulta su detalle, entonces solo se permite lectura.
-- [ ] Dado un usuario sin rol Curador, cuando intenta cerrar un convenio, entonces se rechaza.
+- [x] Dado un convenio `formalized` con todos sus ítems en `returned`, cuando el curador confirma el cierre, entonces el convenio pasa a `closed`.
+- [x] Dado un convenio con al menos un ítem no devuelto, cuando se intenta cerrar, entonces el sistema lo bloquea indicando las obras pendientes.
+- [x] Dado un convenio en `requested`, `approved` o `rejected`, cuando se intenta cerrar, entonces se rechaza.
+- [x] Dado un convenio `closed`, cuando se consulta su detalle, entonces solo se permite lectura.
+- [x] Dado un usuario sin rol Curador, cuando intenta cerrar un convenio, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 

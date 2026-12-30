@@ -42,6 +42,11 @@ function crearRepositorio(
   return {
     listar: vi.fn(async () => lista),
     obtenerPorId: vi.fn(async () => null),
+    existeUbicacion: vi.fn(async () => true),
+    existeMuseoExterno: vi.fn(async () => true),
+    crear: vi.fn(async () => {
+      throw new Error("No usado en esta prueba")
+    }),
   }
 }
 
@@ -60,7 +65,9 @@ describe("caso de uso consultar obras", () => {
       name: "Amanecer sobre la ciénaga",
       location: { id: 1, name: "Sala Principal" },
     })
-    expect(resultado[0]).not.toHaveProperty("ownerMuseum")
+    expect(resultado[0]).toMatchObject({
+      ownerMuseum: { id: 5, name: "Museo Nacional" },
+    })
   })
 
   it("aplica búsqueda normalizada y filtros combinados", async () => {

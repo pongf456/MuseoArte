@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Cierra el ciclo físico del préstamo y es requisito para poder cerrar el convenio temporal."
 estimacion: 5
 dependencias: [US-030]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 6
 creada: 2026-12-29
 ---
 
@@ -45,12 +45,12 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un ítem `received` o `verified`, cuando el curador registra su devolución, entonces el estado pasa a `returned` y se guarda `returned_at`.
-- [ ] Dado un ítem sin `received_at`, cuando se intenta devolver, entonces el sistema lo rechaza.
-- [ ] Dada una fecha de devolución anterior a la recepción, cuando se intenta guardar, entonces se rechaza.
-- [ ] Dado un ítem ya `returned`, cuando se intenta devolver nuevamente, entonces se rechaza.
-- [ ] Dado un convenio `closed`, cuando se intenta devolver un ítem, entonces se rechaza.
-- [ ] Dado un usuario sin rol Curador, cuando intenta registrar devolución, entonces se rechaza.
+- [x] Dado un ítem `received` o `verified`, cuando el curador registra su devolución, entonces el estado pasa a `returned` y se guarda `returned_at`.
+- [x] Dado un ítem sin `received_at`, cuando se intenta devolver, entonces el sistema lo rechaza.
+- [x] Dada una fecha de devolución anterior a la recepción, cuando se intenta guardar, entonces se rechaza.
+- [x] Dado un ítem ya `returned`, cuando se intenta devolver nuevamente, entonces se rechaza.
+- [x] Dado un convenio `closed`, cuando se intenta devolver un ítem, entonces se rechaza.
+- [x] Dado un usuario sin rol Curador, cuando intenta registrar devolución, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 

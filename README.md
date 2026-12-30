@@ -117,8 +117,13 @@ mantenimiento y verificar periódicamente la restauración.
 pnpm install
 pnpm dev
 # validaciones
-pnpm typecheck
-pnpm lint
-pnpm test --run
+pnpm typecheck            # typecheck incremental completo
+pnpm lint                 # ESLint completo con caché
+pnpm test --run           # suite completa de Vitest
 pnpm build
+
+# validaciones acotadas a los archivos cambiados/no rastreados
+pnpm test:changed         # solo pruebas relacionadas con el código cambiado
+pnpm lint:changed         # solo ESLint sobre código cambiado
+pnpm check:changed        # test:changed + lint:changed + typecheck
 ```

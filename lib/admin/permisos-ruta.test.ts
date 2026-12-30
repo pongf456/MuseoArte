@@ -62,6 +62,15 @@ describe("permisos de rutas administrativas", () => {
     expect(puedeAccederRuta(["desconocido"], "/admin/taquilla")).toBe(false)
   })
 
+  it("protege también el detalle dinámico de convenios para Curador", () => {
+    expect(rolesRequeridosParaRuta("/admin/convenios/7")).toEqual(["curator"])
+    expect(puedeAccederRuta(["curator"], "/admin/convenios/7")).toBe(true)
+    expect(puedeAccederRuta(["operator"], "/admin/convenios/7")).toBe(false)
+    expect(
+      puedeAccederRuta(["inventory_manager"], "/admin/convenios/7"),
+    ).toBe(false)
+  })
+
   it("permite consultar obras a curador y encargado y rechaza a operador y guía", () => {
     expect(puedeAccederRuta(["curator"], "/admin/obras")).toBe(true)
     expect(puedeAccederRuta(["curator"], "/admin/obras/12")).toBe(true)

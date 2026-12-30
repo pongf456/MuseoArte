@@ -5,6 +5,9 @@ import type { UsuarioSesion } from "@/modules/identidad/domain/usuario"
 
 const obtenerSesionActualMock = vi.fn<() => Promise<UsuarioSesion | null>>()
 const consultarObrasMock = vi.fn()
+const consultarUbicacionesMock = vi.fn()
+const consultarMuseosExternosMock = vi.fn()
+const consultarItemsPendientesTransitoMock = vi.fn()
 
 vi.mock("next/cache", () => ({
   io: async () => {},
@@ -53,8 +56,28 @@ vi.mock("@/modules/inventario", async (importOriginal) => {
   return {
     ...actual,
     consultarObras: () => consultarObrasMock(),
+    consultarUbicaciones: () => consultarUbicacionesMock(),
   }
 })
+
+vi.mock("@/modules/convenios", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/modules/convenios")>()
+  return {
+    ...actual,
+    consultarMuseosExternos: () => consultarMuseosExternosMock(),
+    consultarItemsPendientesTransito: () =>
+      consultarItemsPendientesTransitoMock(),
+  }
+})
+
+vi.mock("./actions", () => ({
+  registrarObraAction: vi.fn(),
+  registrarTransitoItemAction: vi.fn(),
+}))
+
+vi.mock("sonner", () => ({
+  toast: { success: vi.fn(), error: vi.fn() },
+}))
 
 import ObrasPage from "./page"
 
@@ -115,6 +138,17 @@ const obras = [
   },
 ]
 
+const itemPendiente = {
+  loanAgreementId: 7,
+  artworkId: 12,
+  artworkName: "Obra en préstamo",
+  artworkAuthor: "Autora externa",
+  externalMuseumName: "Museo Nacional de Bellas Artes",
+  exhibitionTitle: "Luz y materia",
+  startDate: "2026-01-01",
+  endDate: "2026-05-01",
+}
+
 async function renderizarPagina() {
   let error: unknown
   const stream = await renderToReadableStream(<ObrasPage />, {
@@ -130,10 +164,21 @@ describe("página de obras", () => {
   beforeEach(() => {
     obtenerSesionActualMock.mockReset()
     consultarObrasMock.mockReset()
+    consultarUbicacionesMock.mockReset()
+    consultarMuseosExternosMock.mockReset()
+    consultarItemsPendientesTransitoMock.mockReset()
     consultarObrasMock.mockResolvedValue(obras)
+    consultarUbicacionesMock.mockResolvedValue([
+      { id: 1, name: "Sala Principal", type: "room" },
+      { id: 2, name: "Bóveda Norte", type: "vault" },
+    ])
+    consultarMuseosExternosMock.mockResolvedValue([
+      { id: 5, name: "Museo Nacional de Bellas Artes" },
+    ])
+    consultarItemsPendientesTransitoMock.mockResolvedValue([itemPendiente])
   })
 
-  it("muestra las obras al curador autenticado", async () => {
+  it("muestra las obras en solo lectura al curador autenticado", async () => {
     obtenerSesionActualMock.mockResolvedValue(sesionCurador)
 
     const { html } = await renderizarPagina()
@@ -146,29 +191,53 @@ describe("página de obras", () => {
     expect(html).toContain("Callejón sin sombra")
     expect(html).toContain("Prestada")
     expect(html).toContain("Buscar por nombre o autor")
+    expect(html).not.toContain("Nueva obra")
+    expect(html).not.toContain("Tránsito de obras prestadas")
+    expect(html).not.toContain("Registrar primera obra")
     expect(html).not.toContain("No tienes permiso para ver esta sección")
+    expect(consultarUbicacionesMock).not.toHaveBeenCalled()
+    expect(consultarMuseosExternosMock).not.toHaveBeenCalled()
+    expect(consultarItemsPendientesTransitoMock).not.toHaveBeenCalled()
   })
 
-  it("muestra las obras al encargado de inventario", async () => {
+  it("muestra registro de obra y tránsito al encargado de inventario", async () => {
     obtenerSesionActualMock.mockResolvedValue(sesionEncargado)
 
     const { html } = await renderizarPagina()
 
     expect(html).toContain("Amanecer sobre la ciénaga")
     expect(html).toContain("Callejón sin sombra")
-    expect(html).not.toContain("Registrar primera obra")
+    expect(html).toContain("Nueva obra")
+    expect(html).toContain("Tránsito de obras prestadas")
+    expect(html).toContain("Obra en préstamo")
     expect(html).not.toContain("No tienes permiso para ver esta sección")
+    expect(consultarUbicacionesMock).toHaveBeenCalled()
+    expect(consultarMuseosExternosMock).toHaveBeenCalled()
+    expect(consultarItemsPendientesTransitoMock).toHaveBeenCalled()
   })
 
-  it("muestra estado vacío con acceso informativo para el encargado", async () => {
+  it("muestra estado vacío con registro para el encargado", async () => {
     obtenerSesionActualMock.mockResolvedValue(sesionEncargado)
     consultarObrasMock.mockResolvedValue([])
+    consultarItemsPendientesTransitoMock.mockResolvedValue([])
 
     const { html } = await renderizarPagina()
 
     expect(html).toContain("Aún no hay obras registradas")
     expect(html).toContain("Registrar primera obra")
-    expect(html).toContain("El registro de obras estará disponible próximamente.")
+    expect(html).toContain("No hay obras pendientes de tránsito")
+  })
+
+  it("indica prerrequisitos cuando faltan ubicaciones o museos externos", async () => {
+    obtenerSesionActualMock.mockResolvedValue(sesionEncargado)
+    consultarObrasMock.mockResolvedValue([])
+    consultarUbicacionesMock.mockResolvedValue([])
+    consultarMuseosExternosMock.mockResolvedValue([])
+
+    const { html } = await renderizarPagina()
+
+    expect(html).toContain("No hay ubicaciones registradas")
+    expect(html).toContain("museos externos")
   })
 
   it("muestra error de carga si falla la consulta", async () => {

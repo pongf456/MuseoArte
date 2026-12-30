@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "El inventario de obras es la base del catálogo, de las exposiciones y de los convenios de préstamo."
 estimacion: 5
 dependencias: [US-002, US-008, US-023, US-024]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 6
 creada: 2026-12-29
 ---
 
@@ -50,13 +50,13 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dado un encargado autenticado y una ubicación existente, cuando registra una obra propia con datos válidos, entonces se crea en `artworks` con `owner_museum_id` nulo.
-- [ ] Dado un encargado autenticado y un museo externo, cuando registra una obra prestada, entonces se crea con `is_owned = false` y el `owner_museum_id` seleccionado.
-- [ ] Dado un intento de guardar una obra propia con museo externo o prestada sin museo, entonces el sistema lo rechaza.
-- [ ] Dado un tipo, año o valor asegurado inválido, cuando se intenta guardar, entonces se rechaza con validación.
-- [ ] Dado un ítem `requested` de un convenio `formalized`, cuando el encargado registra el tránsito, entonces el ítem pasa a `in_transit`.
-- [ ] Dado un encargado autenticado, cuando consulta ubicaciones durante el registro, entonces puede seleccionar salas y bóvedas existentes.
-- [ ] Dado un usuario sin rol Encargado de inventario, cuando intenta registrar una obra, entonces se rechaza.
+- [x] Dado un encargado autenticado y una ubicación existente, cuando registra una obra propia con datos válidos, entonces se crea en `artworks` con `owner_museum_id` nulo.
+- [x] Dado un encargado autenticado y un museo externo, cuando registra una obra prestada, entonces se crea con `is_owned = false` y el `owner_museum_id` seleccionado.
+- [x] Dado un intento de guardar una obra propia con museo externo o prestada sin museo, entonces el sistema lo rechaza.
+- [x] Dado un tipo, año o valor asegurado inválido, cuando se intenta guardar, entonces se rechaza con validación.
+- [x] Dado un ítem `requested` de un convenio `formalized`, cuando el encargado registra el tránsito, entonces el ítem pasa a `in_transit`.
+- [x] Dado un encargado autenticado, cuando consulta ubicaciones durante el registro, entonces puede seleccionar salas y bóvedas existentes.
+- [x] Dado un usuario sin rol Encargado de inventario, cuando intenta registrar una obra, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 

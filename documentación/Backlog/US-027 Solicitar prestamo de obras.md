@@ -8,8 +8,8 @@ prioridad: Must
 justificacion_prioridad: "Inicia el ciclo de convenios temporales, requisito para exhibir obras prestadas por otros museos."
 estimacion: 5
 dependencias: [US-023, US-025, US-035]
-estado: Backlog
-sprint:
+estado: Completada
+sprint: 6
 creada: 2026-12-29
 ---
 
@@ -49,14 +49,15 @@ creada: 2026-12-29
 
 ## Criterios de aceptación
 
-- [ ] Dados museo, exposición, fechas válidas y al menos una obra, cuando el curador guarda la solicitud, entonces se crea `loan_agreements` en `requested` con sus `loan_items` en `requested`.
-- [ ] Dado un convenio ya existente para la misma exposición y museo, cuando se intenta crear otro, entonces el sistema lo rechaza.
-- [ ] Dadas fechas con `end_date <= start_date`, cuando se intenta guardar, entonces se rechaza.
-- [ ] Dado un convenio creado, cuando el curador abre su detalle, entonces ve museo, exposición, fechas y obras solicitadas.
-- [ ] Dado un usuario sin rol Curador, cuando intenta solicitar préstamos, entonces se rechaza.
+- [x] Dados museo, exposición, fechas válidas y al menos una obra, cuando el curador guarda la solicitud, entonces se crea `loan_agreements` en `requested` con sus `loan_items` en `requested`.
+- [x] Dado un convenio ya existente para la misma exposición y museo, cuando se intenta crear otro, entonces el sistema lo rechaza.
+- [x] Dadas fechas con `end_date <= start_date`, cuando se intenta guardar, entonces se rechaza.
+- [x] Dado un convenio creado, cuando el curador abre su detalle, entonces ve museo, exposición, fechas y obras solicitadas.
+- [x] Dado un usuario sin rol Curador, cuando intenta solicitar préstamos, entonces se rechaza.
 
 ## Notas / riesgos / decisiones pendientes
 
 - El esquema no restringe que la exposición sea temporal ni que las obras pertenezcan al museo externo; se recomienda validarlo en la capa de aplicación.
+- Decisión implementada (sprint 6): se rechaza la solicitud si la exposición no es temporal y se exige que cada obra seleccionada sea prestada (`is_owned = false`) y pertenezca al museo externo elegido.
 - `signed_at` permanece nulo hasta formalizar (US-029).
 - Corresponde a UI-A12 y a los includes U15, U23 y U35.

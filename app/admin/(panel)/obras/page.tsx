@@ -6,7 +6,22 @@ import { GestionObras } from "@/components/admin/obras/gestion-obras"
 import { RequerirRol } from "@/components/admin/requerir-rol"
 import { Skeleton } from "@/components/ui/skeleton"
 import { obtenerSesionActual } from "@/modules/identidad"
-import { consultarObras, type ObraResumenDTO } from "@/modules/inventario"
+import {
+  consultarObras,
+  consultarUbicaciones,
+  type ObraResumenDTO,
+  type UbicacionDTO,
+} from "@/modules/inventario"
+import {
+  consultarItemsPendientesTransito,
+  consultarMuseosExternos,
+  type ItemPrestamoPendienteDTO,
+  type MuseoExternoDTO,
+} from "@/modules/convenios"
+import {
+  registrarObraAction,
+  registrarTransitoItemAction,
+} from "./actions"
 
 export const metadata: Metadata = {
   title: "Obras",
@@ -50,8 +65,22 @@ async function ContenidoObras() {
     sesion?.roles.includes("inventory_manager") ?? false
 
   let obras: ObraResumenDTO[]
+  let ubicaciones: UbicacionDTO[] = []
+  let museosExternos: MuseoExternoDTO[] = []
+  let itemsPendientes: ItemPrestamoPendienteDTO[] = []
   try {
     obras = await consultarObras()
+    if (esEncargadoInventario) {
+      const [ubicacionesCargadas, museosCargados, itemsCargados] =
+        await Promise.all([
+          consultarUbicaciones(),
+          consultarMuseosExternos(),
+          consultarItemsPendientesTransito(),
+        ])
+      ubicaciones = ubicacionesCargadas
+      museosExternos = museosCargados
+      itemsPendientes = itemsCargados
+    }
   } catch (error) {
     console.error("No se pudieron consultar las obras", error)
     return <ErrorCargaObras />
@@ -61,6 +90,11 @@ async function ContenidoObras() {
     <GestionObras
       obrasIniciales={obras}
       esEncargadoInventario={esEncargadoInventario}
+      ubicaciones={ubicaciones}
+      museosExternos={museosExternos}
+      itemsPendientesIniciales={itemsPendientes}
+      accionRegistrarObra={registrarObraAction}
+      accionRegistrarTransito={registrarTransitoItemAction}
     />
   )
 }
@@ -83,7 +117,9 @@ export default function ObrasPage() {
             Consulta el inventario de obras del museo. Busca por nombre o
             autor y filtra por tipo, corriente artística, ubicación y
             propiedad para revisar los datos artísticos y las exposiciones
-            asociadas de cada obra.
+            asociadas de cada obra. El encargado de inventario puede registrar
+            nuevas obras y marcar en tránsito ítems de préstamo de convenios
+            formalizados.
           </p>
         </header>
         <Suspense fallback={<EsqueletoObras />}>

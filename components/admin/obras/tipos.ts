@@ -1,0 +1,28 @@
+import type {
+  ErroresValidacionObra,
+  ObraResumenDTO,
+} from "@/modules/inventario"
+
+export type ResultadoRegistroObraUI =
+  | { ok: true; obra: ObraResumenDTO }
+  | {
+      ok: false
+      codigo: "validacion"
+      mensaje: string
+      errores: ErroresValidacionObra
+    }
+  | { ok: false; codigo: "sin_permiso" | "error"; mensaje: string }
+
+export type ResultadoRegistrarTransitoObraUI =
+  | { ok: true; loanAgreementId: number; artworkId: number }
+  | {
+      ok: false
+      codigo:
+        | "validacion"
+        | "no_encontrado"
+        | "convenio_no_formalizado"
+        | "item_no_solicitado"
+        | "sin_permiso"
+        | "error"
+      mensaje: string
+    }

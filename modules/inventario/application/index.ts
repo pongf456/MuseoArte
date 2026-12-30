@@ -1,10 +1,12 @@
 // Aplicación de inventario: casos de uso y servicios.
 export type {
+  ErroresValidacionObra,
   ErroresValidacionUbicacion,
   ObraDetalleDTO,
   ObraResumenDTO,
   ResultadoActualizacionUbicacion,
   ResultadoEliminacionUbicacion,
+  ResultadoRegistroObra,
   ResultadoRegistroUbicacion,
   UbicacionDTO,
 } from "./dto"
@@ -15,6 +17,11 @@ export {
   ordenarObrasDTO,
   ordenarUbicacionesDTO,
 } from "./dto"
+export type { DatosObraFormulario } from "./esquema-obra"
+export {
+  erroresValidacionObra,
+  esquemaNuevaObra,
+} from "./esquema-obra"
 export type { DatosUbicacionFormulario } from "./esquema-ubicacion"
 export {
   erroresValidacionUbicacion,
@@ -30,5 +37,7 @@ export type { DependenciasServicioConsultarUbicaciones } from "./servicio-consul
 export { ServicioConsultarUbicaciones } from "./servicio-consultar-ubicaciones"
 export type { DependenciasServicioEliminarUbicacion } from "./servicio-eliminar-ubicacion"
 export { ServicioEliminarUbicacion } from "./servicio-eliminar-ubicacion"
+export type { DependenciasServicioRegistrarObra } from "./servicio-registrar-obra"
+export { ServicioRegistrarObra } from "./servicio-registrar-obra"
 export type { DependenciasServicioRegistrarUbicacion } from "./servicio-registrar-ubicacion"
 export { ServicioRegistrarUbicacion } from "./servicio-registrar-ubicacion"
